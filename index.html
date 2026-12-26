@@ -33,7 +33,8 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 13px;border-r
 
 <style>
 .sky{position:relative;margin:0 calc(50% - 50vw) 22px;height:clamp(270px,46vh,400px);overflow:hidden;background:var(--deep)}
-.sky svg{position:absolute;inset:0;width:100%;height:100%}.sky div{position:absolute;left:max(16px,calc(50vw - 484px));top:26px}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}#gtop{position:absolute;left:max(16px,calc(50vw - 484px));bottom:16px;margin:0;background:var(--deep);border-radius:12px;padding:10px 14px;font-size:18px;font-weight:700;line-height:1.3;max-width:min(420px,calc(100vw - 32px));overflow-wrap:anywhere}#gtop:empty{display:none}#aim[hidden]{display:none}
+.sky div{position:absolute;left:max(16px,calc(50vw - 484px));top:26px}
 .plan{list-style:none;margin:0 0 24px;padding:0}.plan li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--up)}
 .plan input{flex:none;width:28px;min-height:28px;height:28px;accent-color:var(--hot);padding:0}.plan label{flex:1;margin:0}.plan small{display:block;font-size:14px;color:var(--soft)}
 .plan a{color:var(--ice);padding:10px 0}
@@ -42,16 +43,26 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 13px;border-r
 </style>
 <main>
 <section id="s-heute">
- <div class="sky"><svg viewBox="0 0 800 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+ <div class="sky"><svg viewBox="0 0 800 400" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
  <g fill="#fff4ef" id="stars"></g>
  <clipPath id="c"><circle cx="610" cy="370" r="215"/></clipPath>
  <circle cx="610" cy="370" r="215" fill="#ff6b57"/>
  <g clip-path="url(#c)"><path d="M380 250q120 50 240 8t230 22v44q-120-30-230 4T380 306z" fill="#ff8f78"/><path d="M380 350q150 34 260-6t220 20v60H380z" fill="#e24f45"/><circle cx="545" cy="222" r="19" fill="#e24f45"/><circle cx="672" cy="300" r="30" fill="#d9463f"/><path d="M660 130a245 245 0 0 1 60 420h200V100z" fill="#7d2440" opacity=".6"/></g>
  <path d="M330 330Q430 110 690 118" fill="none" stroke="#bfeeee" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>
- <g transform="translate(452 185) rotate(52)"><path d="M0-34q15 15 15 38v18h-30V4q0-23 15-38z" fill="#fff4ef"/><path d="M0-34q15 15 15 38v18H3z" fill="#cdb6c8"/><circle cy="-4" r="6" fill="#21122b"/><path d="M-15 8l-12 18h12zM15 8l12 18H15z" fill="#bfeeee"/><path d="M-8 22H8L0 44z" fill="#ff6b57"/></g>
- </svg><div><h1>Reisetag <span id="day">1</span></h1><p id="prog"></p></div></div>
+ <g id="aim" hidden><circle cx="690" cy="118" r="13" fill="none" stroke="#bfeeee" stroke-width="2.5"/><circle cx="690" cy="118" r="5" fill="#bfeeee"/></g>
+ <g id="ship" transform="translate(452 185) rotate(52)"><path d="M0-34q15 15 15 38v18h-30V4q0-23 15-38z" fill="#fff4ef"/><path d="M0-34q15 15 15 38v18H3z" fill="#cdb6c8"/><circle cy="-4" r="6" fill="#21122b"/><path d="M-15 8l-12 18h12zM15 8l12 18H15z" fill="#bfeeee"/><path d="M-8 22H8L0 44z" fill="#ff6b57"/></g>
+ </svg><div><h1>Reisetag <span id="day">1</span></h1><p id="prog"></p></div><p id="gtop"></p></div>
  <p id="hint"></p>
  <div id="brem" hidden><p id="bremt"></p><button id="bremb">Jetzt sichern</button></div>
+<style>
+.goal{padding:12px 0 16px;border-bottom:1px solid var(--up)}.goal .top{display:flex;gap:12px;align-items:baseline}.goal .top b{flex:1;font-size:19px;overflow-wrap:anywhere}.goal .top span{flex:none;font-size:22px;font-weight:700;color:var(--ice)}
+.bar{height:12px;border-radius:6px;background:var(--up);overflow:hidden;margin:8px 0;max-width:620px}.bar i{display:block;height:100%;background:var(--hot);border-radius:6px}.goal p{margin:0;color:var(--soft)}.goal .row{margin:8px 0 0}
+#gf{margin-top:12px}
+</style>
+ <h2 style="margin-top:26px">Ziele</h2><div id="goals"></div><p id="gmsg" aria-live="polite"></p>
+ <details id="gd"><summary id="gs">Neues Ziel</summary><form id="gf"><label>Worauf freust du dich?<input id="gn" maxlength="60" placeholder="Zum Beispiel: Halbzeit"></label><label>Wann ist es so weit?<input id="gt" type="date"></label>
+ <div class="row"><button type="button" data-in="7">In 7 Tagen</button><button type="button" data-in="30">In 30 Tagen</button><button type="button" data-in="100">In 100 Tagen</button><button type="button" data-in="365">In einem Jahr</button></div>
+ <div class="row"><button class="go">Speichern</button><button type="button" id="gx" hidden>Abbrechen</button></div></form></details>
  <style>#week{margin:26px 0}#week a{color:var(--ice);display:inline-block;padding:10px 16px 10px 0}#week p{margin-bottom:6px}#nextup{color:var(--soft)}</style>
  <div id="week"><h2 id="wname"></h2><p id="wtask"></p><div id="wlinks"></div><p id="nextup"></p></div>
  <h2>Dein Tagesplan</h2><ul class="plan" id="plan"></ul>
@@ -71,7 +82,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 13px;border-r
  <input type="file" id="bfile" accept=".json,.txt,application/json,text/plain" hidden aria-label="Sicherungsdatei wählen">
  <div id="bask" aria-live="polite"></div><p id="bmsg" aria-live="polite"></p>
  <details id="btxt" class="how"><summary>Lieber als Text</summary><label>Sicherungstext<textarea id="bak"></textarea></label><div class="row"><button id="bout">Text erstellen und kopieren</button><button id="bin">Aus Text laden</button></div></details></details>
- <p class="soft" style="font-size:14px">Version 1.8</p>
+ <p class="soft" style="font-size:14px">Version 1.9</p>
 </section>
 
 <section id="s-test" hidden>
@@ -204,7 +215,7 @@ const SUR=[
  neu:()=>({w:[]}),ok:s=>Array.isArray(s.w)&&s.w.length<37&&ints(s.w,s.w.length,0,35)&&new Set(s.w).size==s.w.length&&s.w.every((x,i)=>!i||kn(x,s.w[i-1])),
  zeig:s=>{const l=s.w.at(-1);let free=0;const h=Array.from({length:36},(_,i)=>{const n=s.w.indexOf(i),o=n<0&&s.w.length&&kn(l,i);if(o)free++;return cell(i,n<0?'':n+1,i===l?'h':o?'f':'',`Feld ${i+1}${n<0?'':', Zug '+(n+1)}`)}).join('');return`<div class="gr" style="grid-template-columns:repeat(6,1fr)">${h}</div><p class="soft">${s.w.length} von 36 Feldern${s.w.length&&s.w.length<36&&!free?'. Sackgasse, geh ein paar Züge zurück.':''}</p>`},
  zug:(s,a)=>{const l=s.w.at(-1);if(a===l)s.w.pop();else if(!s.w.includes(a)&&(!s.w.length||kn(l,a)))s.w.push(a)},fertig:s=>s.w.length==36?'Alle 36 Felder besucht. Stark!':''}];
-const KEY='bordtraining-v1',base=()=>({start:key(),project:'',rules:'',think:'',log:{},rt:[],math:1,mrun:0,span:4,bw:false,pn:6,pal:null,sud:null,non:null,x:{},cards:[],nd:{d:'',n:0},dr:{q:'',a:''},bk:'',hab:[],off:[]});
+const KEY='bordtraining-v1',base=()=>({start:key(),project:'',rules:'',think:'',log:{},rt:[],math:1,mrun:0,span:4,bw:false,pn:6,pal:null,sud:null,non:null,x:{},cards:[],nd:{d:'',n:0},dr:{q:'',a:''},bk:'',hab:[],off:[],goals:[]});
 let S=base();
 const isO=x=>x&&typeof x=='object'&&!Array.isArray(x),isD=k=>/^\d{4}-\d\d-\d\d$/.test(k),num=(x,a,b,d)=>Number.isFinite(x)?Math.min(b,Math.max(a,x)):d;
 function clean(o){const s=base();if(!isO(o))return s;
@@ -221,6 +232,7 @@ function clean(o){const s=base();if(!isO(o))return s;
  if(isO(o.nd)&&isD(o.nd.d))s.nd={d:o.nd.d,n:num(o.nd.n,0,999,0)};
  if(isD(o.bk))s.bk=o.bk;
  if(Array.isArray(o.hab))s.hab=o.hab.filter(h=>isO(h)&&/^[a-z0-9]{1,20}$/.test(h.id)&&typeof h.n=='string'&&h.n.trim()).slice(0,10).map(h=>({id:h.id,n:h.n.slice(0,60)}));
+ if(Array.isArray(o.goals))s.goals=o.goals.filter(g=>isO(g)&&typeof g.n=='string'&&g.n.trim()&&isD(g.d)&&isD(g.s)).slice(0,20).map((g,i)=>({id:i+1,n:g.n.slice(0,60),d:g.d,s:g.s}));
  if(Array.isArray(o.off))s.off=o.off.filter(x=>typeof x=='string');
  if(s.project.trim()&&!s.hab.some(h=>h.id=='proj'))s.hab.push({id:'proj',n:s.project.trim().slice(0,60)});s.project='';
  if(isO(o.dr)&&typeof o.dr.q=='string'&&typeof o.dr.a=='string')s.dr={q:o.dr.q,a:o.dr.a};
@@ -257,6 +269,24 @@ const PLAN=[['test','Reaktionstest','2 Minuten, immer gleich','#test'],['kopf','
 $('stars').innerHTML=Array.from({length:60},(_,i)=>`<circle cx="${i*137%800}" cy="${i*89%390}" r="${i%7?1:2}" opacity="${.4+i%5*.13}"/>`).join('');
 function advice(){const l=S.rt.at(-1);
  return S.rt.length>5&&l.d==key()&&l.m>1.2*med(S.rt.slice(0,5).map(r=>r.m))?'Deine Reaktion ist heute deutlich langsamer als zu Beginn. Heute nur Routine, keine großen Entscheidungen. Schlaf, Licht und Bewegung gehen vor. (Faustregel, keine Diagnose.)':'Nimm dir nur den heutigen Tag vor.'}
+/* Ziele: n Name, d Zieltag, s Tag des Anlegens. Ab 60 Tagen in Etappen von rund 30 Tagen geteilt. */
+let gEd=null;
+const dist=(a,b)=>{const u=k=>{const p=k.split('-');return Date.UTC(p[0],p[1]-1,p[2])};return Math.round((u(b)-u(a))/864e5)},tg=n=>n==1?'1 Tag':n.toLocaleString('de-DE')+' Tage';
+function goals(){const t=key(),a=[...S.goals].sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0),on=a.filter(g=>g.d>=t),past=a.filter(g=>g.d<t).reverse(),nx=on[0];
+ const pct=g=>{const all=dist(g.s,g.d);return all<1?1:Math.min(1,Math.max(0,dist(g.s,t)/all))};
+ const btn=g=>`<div class="row"><button data-ge="${g.id}">Ändern</button><button data-gr="${g.id}">Entfernen</button></div>`;
+ const et=g=>{const all=dist(g.s,g.d),k=Math.round(all/30),p=Math.max(0,dist(g.s,t));if(all<60||p>=all)return'';let i=1;while(i<k&&Math.round(all*i/k)<=p)i++;const left=Math.round(all*i/k)-p;return`Etappe ${i} von ${k}, noch ${tg(left)}. `};
+ $('goals').innerHTML=on.map(g=>{const n=dist(t,g.d);return`<div class="goal"><div class="top"><b>${esc(g.n)}</b><span>${n?tg(n):'Heute!'}</span></div><div class="bar"><i style="width:${pct(g)*100}%"></i></div><p>${et(g)}${n?'Am '+de(g.d):'Es ist so weit.'}</p>${btn(g)}</div>`}).join('')+past.map(g=>`<div class="goal"><div class="top"><b>${esc(g.n)}</b><span>✓</span></div><p>Erreicht am ${de(g.d)}</p>${btn(g)}</div>`).join('')||'<p class="soft">Noch kein Ziel. Ein Datum, auf das du dich freust, macht eine lange Strecke greifbar.</p>';
+ const n=nx&&dist(t,nx.d);$('gtop').textContent=nx?(n?`Noch ${tg(n)}: ${nx.n}`:`Heute: ${nx.n}`):'';
+ $('aim').toggleAttribute('hidden',!nx);if(nx){const u=.5+.42*pct(nx),v=1-u,x=v*v*330+2*u*v*430+u*u*690,y=v*v*330+2*u*v*110+u*u*118,dx=2*v*100+2*u*260,dy=-2*v*220+2*u*8;$('ship').setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(dy,dx)*180/Math.PI+90).toFixed(1)})`)}else $('ship').setAttribute('transform','translate(452 185) rotate(52)')}
+const gForm=g=>{gEd=g?g.id:null;$('gs').textContent=g?'Ziel ändern':'Neues Ziel';$('gn').value=g?g.n:'';$('gt').value=g?g.d:'';$('gx').hidden=!g};
+$('gf').onclick=e=>{const n=+e.target.dataset.in;if(n)$('gt').value=back(-n)};
+$('gf').onsubmit=e=>{e.preventDefault();const n=$('gn').value.trim(),d=$('gt').value,m=x=>{$('gmsg').textContent=x};if(!n||!isD(d))return m('Bitte Namen und Datum angeben.');if(d<=key())return m('Das Datum muss in der Zukunft liegen.');
+ if(gEd){const g=S.goals.find(g=>g.id==gEd);if(g){if(g.d<key())g.s=key();g.n=n;g.d=d}}else{if(S.goals.length>19)return m('Mehr als 20 Ziele gehen nicht. Entferne zuerst ein altes.');S.goals.push({id:Math.max(0,...S.goals.map(g=>g.id))+1,n,d,s:key()})}
+ m('Gespeichert.');gForm();$('gd').open=false;save();today()};
+$('gx').onclick=()=>{gForm();$('gd').open=false};
+$('goals').onclick=e=>{const{ge,gr}=e.target.dataset;if(ge){gForm(S.goals.find(g=>g.id==ge));$('gmsg').textContent='';$('gd').open=true;$('gn').focus()}
+ if(gr){const i=S.goals.findIndex(g=>g.id==gr),g=S.goals[i];S.goals.splice(i,1);if(gEd==gr)gForm();save();today();$('gmsg').innerHTML='Ziel entfernt. <button id="gu">Rückgängig</button>';$('gu').onclick=()=>{S.goals.splice(i,0,g);$('gmsg').textContent='';save();today()}}};
 const plan=()=>{const a=PLAN.filter(p=>!S.off.includes(p[0])),h=S.hab.map(h=>[h.id,h.n,'eigene Gewohnheit','']),i=a.findIndex(p=>p[0]=='log');return i<0?[...a,...h]:[...a.slice(0,i),...h,...a.slice(i)]};
 function week7(PL){const ds=[6,5,4,3,2,1,0].map(back),t=key(),wd=k=>['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(k+'T12:00').getDay()],ok=ds.filter(k=>k>=S.start).length;
  $('hg').innerHTML='<span></span>'+ds.map(k=>`<span class="d${k==t?' t':''}">${wd(k)}</span>`).join('')+PL.map(p=>`<span>${esc(p[1]).replace('Reaktionstest','Reaktions&shy;test').replace('Tagesrückblick','Tages&shy;rückblick')}<br><small class="soft">${ds.filter(k=>k>=S.start&&S.log[k]?.done[p[0]]).length} von ${ok}</small></span>`+ds.map(k=>{const y=!!S.log[k]?.done[p[0]];return`<button data-h="${p[0]}" data-t="${k}" class="${y?'y':''}" aria-pressed="${y}" aria-label="${esc(p[1])}, ${de(k)}" ${k<S.start?'disabled':''}>${y?'✓':''}</button>`}).join('')).join('')}
@@ -269,7 +299,7 @@ $('hl').onchange=e=>{const o=e.target.dataset.o;if(o){S.off=e.target.checked?S.o
 function today(){bShow();const kd=due().length,PL=plan(),d=S.log[key()]?.done||{},n=PL.filter(p=>d[p[0]]).length;
  $('day').textContent=dayNo();week();
  $('prog').textContent=!PL.length?'Heute ist nichts geplant':n==PL.length?'Alles erledigt':`${n} von ${PL.length} erledigt`;$('hint').textContent=advice();
- week7(PL);$('plan').innerHTML=PL.map(p=>`<li><input type="checkbox" id="p-${p[0]}" ${d[p[0]]?'checked':''}><label for="p-${p[0]}">${esc(p[1])}<small>${p[0]=='karten'?(kd?kn2(kd)+' fällig':S.cards.length?'heute nichts mehr fällig':'noch keine Karten angelegt'):p[2]}</small></label>${p[3]?`<a href="${p[3]}">Öffnen</a>`:''}</li>`).join('')}
+ goals();week7(PL);$('plan').innerHTML=PL.map(p=>`<li><input type="checkbox" id="p-${p[0]}" ${d[p[0]]?'checked':''}><label for="p-${p[0]}">${esc(p[1])}<small>${p[0]=='karten'?(kd?kn2(kd)+' fällig':S.cards.length?'heute nichts mehr fällig':'noch keine Karten angelegt'):p[2]}</small></label>${p[3]?`<a href="${p[3]}">Öffnen</a>`:''}</li>`).join('')}
 $('plan').onchange=e=>{const id=e.target.id;ent(key()).done[id.slice(2)]=e.target.checked;save();today();$(id).focus()};
 const tick=k=>{ent(key()).done[k]=true;save();today()};
 $('start').onchange=e=>{if(isD(e.target.value)){S.start=e.target.value;save();today()}};
@@ -537,7 +567,7 @@ $('bout').onclick=async()=>{$('bak').value=pack();try{await navigator.clipboard.
 $('bin').onclick=()=>{bAsk($('bak').value);$('bmsg').scrollIntoView({block:'center'})};
 
 /* Start */
-function all(){$('start').value=S.start;habL();$('hmsg').textContent='';$('old').hidden=!oldT();sel=-1;und=[];placed='';today();rtShow();mNew();nLv();pal();story();S.sud?(sud(),sStat()):sudNew(40);S.non?nonS():nonNew(8);kQ=[];kOpen=false;$('kund').textContent='';kForm();kDraw()}
+function all(){$('start').value=S.start;habL();$('hmsg').textContent='';gForm();$('gmsg').textContent='';$('old').hidden=!oldT();sel=-1;und=[];placed='';today();rtShow();mNew();nLv();pal();story();S.sud?(sud(),sStat()):sudNew(40);S.non?nonS():nonNew(8);kQ=[];kOpen=false;$('kund').textContent='';kForm();kDraw()}
 function route(){const v=['heute','test','training','raetsel','lernen'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'heute';rtStop();nStop();
  for(const x of v)$('s-'+x).hidden=x!=h;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h=='heute')today();if(h=='lernen')kDraw();scrollTo(0,0)}
 try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
