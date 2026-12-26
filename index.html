@@ -6,7 +6,7 @@
 <style>
 :root{color-scheme:dark;--bg:#21122b;--deep:#170b20;--up:#38223f;--ink:#fff4ef;--soft:#d3bfd0;--hot:#ff6b57;--ice:#bfeeee}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
+html{scroll-padding-top:72px}html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0}h2{font-size:28px;line-height:1.1;margin:0 0 8px}h3{font-size:19px;margin:0 0 6px}
 p{margin:0 0 14px;max-width:66ch}.soft{color:var(--soft)}
@@ -69,11 +69,11 @@ main>section:not(#s-heute){padding-top:26px}
 </section>
 
 <section id="s-training" hidden>
-<style>.ex{padding:4px 0 26px;border-bottom:1px solid var(--up);margin-bottom:24px}.ex form{display:flex;gap:8px;max-width:420px}.ex form button{flex:none}.loci{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 20px;margin-bottom:14px}.loci b{display:block;font-size:20px}</style>
+<style>.ex{padding:4px 0 26px;border-bottom:1px solid var(--up);margin-bottom:24px}.ex form{display:flex;gap:8px;max-width:420px}.ex form button{flex:none}.loci{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 20px;margin-bottom:14px}.loci b{display:block;font-size:20px}.loci h3{grid-column:1/-1;margin:12px 0 0;color:var(--ice)}.loci label{margin:0}.loci .yes{border:2px solid var(--ice)}.loci .no{border:2px solid var(--hot)}</style>
  <div id="foc-t"></div>
  <div class="ex" data-x="math"><h2>Kopfrechnen</h2><p class="soft" id="mlv"></p><div class="big" id="mq"></div><form id="mf"><input id="ma" inputmode="numeric" autocomplete="off" aria-label="Ergebnis"><button class="go">Prüfen</button></form><p id="mr" aria-live="polite"></p></div>
  <div class="ex" data-x="span"><h2>Zahlenfolge</h2><p class="soft" id="nlv"></p><div class="big" id="nq" aria-live="polite">· · ·</div><div class="row"><button id="ngo" class="go">Folge zeigen</button><button id="nback" aria-pressed="false">Rückwärts</button></div><form id="nf"><input id="na" inputmode="numeric" autocomplete="off" aria-label="Zahlenfolge" disabled><button>Prüfen</button></form><p id="nr" aria-live="polite"></p></div>
- <div class="ex" data-x="pal"><h2>Gedächtnispalast</h2><p>Geh in Gedanken durch deine Wohnung und lege an jedem Ort ein auffälliges Bild ab. Verdecke die Liste, mach etwas anderes und frag dich später ab.</p><div class="loci" id="loci"></div><div class="row" id="pbtn"></div><p id="pr" aria-live="polite"></p></div>
+ <div class="ex" data-x="pal"><h2>Gedächtnispalast</h2><p>Geh in Gedanken durch deine Wohnung und lege an jedem Ort ein auffälliges Bild ab. Verdecke die Liste, mach etwas anderes und frag dich später ab. Lange Listen lernst du am besten Raum für Raum.</p><div class="loci" id="loci"></div><div class="row" id="pbtn"></div><p id="pr" aria-live="polite"></p><p style="margin-bottom:6px">Länge der nächsten Liste</p><div class="row" id="plen"></div><button id="pnew"></button></div>
  <div class="ex" data-x="story"><h2>Drei Wörter, eine Geschichte</h2><p>Erzähl laut eine Geschichte, in der alle drei Wörter vorkommen.</p><div class="big" id="story"></div><p></p><button id="snew">Neue Wörter</button></div>
  <details class="rest"><summary>Ruht diese Woche</summary><p class="soft">Absichtlich im Hintergrund, damit es nicht eintönig wird. Du darfst trotzdem.</p><div id="rest-t"></div></details>
 </section>
@@ -181,7 +181,7 @@ const SUR=[
  neu:()=>({w:[]}),ok:s=>Array.isArray(s.w)&&s.w.length<37&&ints(s.w,s.w.length,0,35)&&new Set(s.w).size==s.w.length&&s.w.every((x,i)=>!i||kn(x,s.w[i-1])),
  zeig:s=>{const l=s.w.at(-1);let free=0;const h=Array.from({length:36},(_,i)=>{const n=s.w.indexOf(i),o=n<0&&s.w.length&&kn(l,i);if(o)free++;return cell(i,n<0?'':n+1,i===l?'h':o?'f':'',`Feld ${i+1}${n<0?'':', Zug '+(n+1)}`)}).join('');return`<div class="gr" style="grid-template-columns:repeat(6,1fr)">${h}</div><p class="soft">${s.w.length} von 36 Feldern${s.w.length&&s.w.length<36&&!free?'. Sackgasse, geh ein paar Züge zurück.':''}</p>`},
  zug:(s,a)=>{const l=s.w.at(-1);if(a===l)s.w.pop();else if(!s.w.includes(a)&&(!s.w.length||kn(l,a)))s.w.push(a)},fertig:s=>s.w.length==36?'Alle 36 Felder besucht. Stark!':''}];
-const KEY='bordtraining-v1',base=()=>({start:key(),project:'',rules:'',think:'',log:{},rt:[],math:1,mrun:0,span:4,bw:false,pal:null,sud:null,non:null,x:{}});
+const KEY='bordtraining-v1',base=()=>({start:key(),project:'',rules:'',think:'',log:{},rt:[],math:1,mrun:0,span:4,bw:false,pn:6,pal:null,sud:null,non:null,x:{}});
 let S=base();
 const isO=x=>x&&typeof x=='object'&&!Array.isArray(x),isD=k=>/^\d{4}-\d\d-\d\d$/.test(k),num=(x,a,b,d)=>Number.isFinite(x)?Math.min(b,Math.max(a,x)):d;
 function clean(o){const s=base();if(!isO(o))return s;
@@ -189,7 +189,8 @@ function clean(o){const s=base();if(!isO(o))return s;
  if(isO(o.log))for(const[k,e]of Object.entries(o.log))if(isD(k)&&isO(e))s.log[k]={sleep:Number.isFinite(e.sleep)?num(e.sleep,0,24):null,mood:num(e.mood,1,5,null),text:typeof e.text=='string'?e.text:'',done:isO(e.done)?e.done:{}};
  if(Array.isArray(o.rt))s.rt=o.rt.filter(r=>isO(r)&&isD(r.d)&&Number.isFinite(r.m)).map(r=>({d:r.d,m:r.m,l:num(r.l,0,99,0),f:num(r.f,0,99,0)}));
  s.math=Math.round(num(o.math,1,8,1));s.mrun=num(o.mrun,0,2,0);s.span=Math.round(num(o.span,3,15,4));s.bw=!!o.bw;
- if(isO(o.pal)&&Array.isArray(o.pal.w)&&o.pal.w.length<=12&&o.pal.w.every(x=>typeof x=='string'))s.pal={w:o.pal.w,hid:!!o.pal.hid};
+ if(isO(o.pal)&&Array.isArray(o.pal.w)&&o.pal.w.length<=50&&o.pal.w.length&&o.pal.w.every(x=>typeof x=='string'))s.pal={w:o.pal.w,hid:!!o.pal.hid,r:o.pal.r||o.pal.w.length>12?1:0,a:Array.isArray(o.pal.a)?o.pal.a.slice(0,50).map(x=>typeof x=='string'?x:''):[]};
+ s.pn=Math.round(num(o.pn,3,50,s.pal?s.pal.w.length:6));
  const n9=a=>Array.isArray(a)&&a.length==81&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=9);
  if(isO(o.sud)&&n9(o.sud.g)&&n9(o.sud.v)&&n9(o.sud.a))s.sud={g:o.sud.g,v:o.sud.v,a:o.sud.a,n:Array.from({length:81},(_,i)=>Array.isArray(o.sud.n?.[i])?o.sud.n[i].filter(Number.isInteger):[])};
  const q=o.non;if(isO(q)&&[5,8,10].includes(q.n)&&[q.p,q.v].every(a=>Array.isArray(a)&&a.length==q.n*q.n&&a.every(x=>[0,1,2].includes(x))))s.non={n:q.n,p:q.p,v:q.v};
@@ -273,15 +274,24 @@ $('nf').onsubmit=e=>{e.preventDefault();if(!seq||$('na').disabled)return;const v
  const ok=v==w;$('nr').textContent=ok?'Richtig. Die nächste Folge wird länger.':'Es war '+w+'.';S.span=Math.min(15,Math.max(3,S.span+(ok?1:-1)));save();nStop();nLv()};
 
 /* Palast und Geschichte */
-const W='Leuchtturm Walnuss Trompete Gletscher Regenschirm Igel Kompass Pfannkuchen Schlüssel Vulkan Bibliothek Laterne Kaktus Fahrrad Muschel Drache Teekanne Gewitter Anker Schachbrett Honig Zelt Mikroskop Wolf Brücke Seife Orchester Kirsche Handschuh Nebel Statue Papagei Wecker Lawine Kerze Zirkus Mantel Safran Tunnel Geige Magnet Oase Postkarte Schnecke Krone Windmühle Pinsel Marmelade Teleskop Hafen'.split(' ');
+const W='Leuchtturm Walnuss Trompete Gletscher Regenschirm Igel Kompass Pfannkuchen Schlüssel Vulkan Bibliothek Laterne Kaktus Fahrrad Muschel Drache Teekanne Gewitter Anker Schachbrett Honig Zelt Mikroskop Wolf Brücke Seife Orchester Kirsche Handschuh Nebel Statue Papagei Wecker Lawine Kerze Zirkus Mantel Safran Tunnel Geige Magnet Oase Postkarte Schnecke Krone Windmühle Pinsel Marmelade Teleskop Hafen Ameise Ballon Biber Blitz Bohrer Brille Brunnen Burg Clown Dampflok Delfin Diamant Distel Dudelsack Eichhörnchen Eisberg Elefant Eule Fackel Falke Feder Fernglas Feuerwehr Flamingo Flaschenpost Flöte Frosch Gespenst Giraffe Globus Gurke Hammer Harfe Hexe Himbeere Hufeisen Hummel Insel Kamel Kanone Karotte Kastanie Katapult Känguru Kirchturm Klavier Knoblauch Koffer Krake Krokodil Kuckucksuhr Kürbis Lagerfeuer Lama Leiter Libelle Limonade Lokomotive Löwe Lupe Maske Maulwurf Melone Mond Motorrad Mumie Nashorn Nudelholz Orgel Palme Pelikan Pfau Pilz Pinguin Pirat Pizza Posaune Pyramide Qualle Rakete Regenbogen Ritter Roboter Rucksack Sanduhr Sattel Schatztruhe Schaukel Schildkröte Schlitten Schneemann Schwert Seil Senf Spinne Tiger Tintenfass Tomate Trommel U-Boot Vogelscheuche Waage Wasserfall Wikinger Zahnrad Zauberstab Zebra Zitrone Zwerg'.split(' ');
 const LO=['Haustür','Flur','Garderobe','Küchentisch','Herd','Kühlschrank','Sofa','Fenster','Bücherregal','Bad','Bett','Balkon'];
-let prDone=false;
-function pal(){if(!S.pal)S.pal={w:shuf(W).slice(0,6),hid:false};const p=S.pal;prDone=false;
- $('loci').innerHTML=p.w.map((w,i)=>p.hid?`<label>${LO[i]}<input id="pw${i}" autocomplete="off"></label>`:`<div><span class="soft">${LO[i]}</span><b>${esc(w)}</b></div>`).join('');
- $('pbtn').innerHTML=(p.hid?'<button class="go" data-p="check">Prüfen</button><button data-p="show">Liste zeigen</button>':'<button class="go" data-p="hide">Verdecken</button>')+'<button data-p="new">Neue Liste</button>'}
-$('pbtn').onclick=e=>{const a=e.target.dataset.p,p=S.pal;if(!a)return;$('pr').textContent='';
- if(a=='check'){const n=p.w.filter((w,i)=>$('pw'+i).value.trim().toLowerCase()==w.toLowerCase()).length;$('pr').textContent=`${n} von ${p.w.length} richtig.`+(n==p.w.length?' Die nächste Liste wird länger.':' Verstärke die schwachen Bilder und versuch es später erneut.');prDone=n==p.w.length;return}
- if(a=='new')S.pal={w:shuf(W).slice(0,Math.min(12,p.w.length+(prDone?1:0))),hid:false};else p.hid=a=='hide';save();pal()};
+/* Rundgang: 10 Räume mit je 5 Orten. Listen ohne r stammen aus einer älteren Version und behalten LO. */
+const RG=[['Eingang','Fußmatte','Klingel','Briefkasten','Haustür','Treppe'],['Flur','Garderobe','Schuhregal','Wandspiegel','Deckenlampe','Teppich'],['Küche','Herd','Spüle','Kühlschrank','Küchentisch','Fensterbank'],['Wohnzimmer','Sofa','Couchtisch','Bücherregal','Fernseher','Sessel'],['Arbeitsplatz','Schreibtisch','Schreibtischstuhl','Bildschirm','Papierkorb','Pinnwand'],['Bad','Waschbecken','Badspiegel','Dusche','Toilette','Handtuchhalter'],['Schlafzimmer','Bett','Kopfkissen','Nachttisch','Kleiderschrank','Vorhang'],['Balkon','Balkontür','Geländer','Blumentopf','Liegestuhl','Balkontisch'],['Keller','Kellertreppe','Kellertür','Werkzeugkasten','Vorratsregal','Umzugskiste'],['Vor dem Haus','Gehweg','Straßenlaterne','Bushaltestelle','Parkbank','Großer Baum']];
+const palNew=()=>({w:shuf(W).slice(0,S.pn),hid:false,r:1,a:[]});
+function pal(){if(!S.pal)S.pal=palNew();const p=S.pal;
+ const one=(w,i,o)=>p.hid?`<label>${o}<input id="pw${i}" data-i="${i}" autocomplete="off" autocapitalize="words" value="${esc(p.a[i]||'')}"></label>`:`<div><span class="soft">${o}</span><b>${esc(w)}</b></div>`;
+ $('loci').innerHTML=p.r?RG.slice(0,Math.ceil(p.w.length/5)).map(([n,...o],k)=>`<h3>${n}</h3>`+p.w.slice(k*5,k*5+5).map((w,i)=>one(w,k*5+i,o[i])).join('')).join(''):p.w.map((w,i)=>one(w,i,LO[i])).join('');
+ $('pbtn').innerHTML=p.hid?'<button class="go" data-p="check">Prüfen</button><button data-p="show">Liste zeigen</button>':'<button class="go" data-p="hide">Verdecken</button>';palN()}
+const palN=()=>{$('plen').innerHTML=[6,10,15,20,30,40,50].map(n=>`<button data-l="${n}" aria-pressed="${n==S.pn}">${n}</button>`).join('');$('pnew').textContent=`Neue Liste mit ${S.pn} Wörtern`};
+$('plen').onclick=e=>{const n=+e.target.dataset.l;if(n){S.pn=n;save();palN()}};
+$('pnew').onclick=()=>{S.pal=palNew();save();say($('pr'),'');pal();$('plen').closest('.ex').scrollIntoView()};
+$('loci').oninput=e=>{const i=e.target.dataset.i;if(i){S.pal.a[i]=e.target.value;e.target.className='';save()}};
+$('pbtn').onclick=e=>{const a=e.target.dataset.p,p=S.pal;if(!a)return;say($('pr'),'');
+ if(a=='check'){let n=0;p.w.forEach((w,i)=>{const e=$('pw'+i),ok=e.value.trim().toLowerCase()==w.toLowerCase();n+=ok;e.className=ok?'yes':'no'});const all=n==p.w.length,L=p.w.length;
+  if(all){S.pn=Math.min(50,Math.max(S.pn,L+(L<20?1:2)));palN()}save();
+  say($('pr'),all?`Alle ${L} Wörter richtig!`:`${n} von ${L} richtig. Die Lücken sind rot umrandet. Verstärke dort die Bilder und versuch es später erneut.`,all?'win':'');show($('pr'));return}
+ p.hid=a=='hide';if(p.hid)p.a=[];save();pal();$('plen').closest('.ex').scrollIntoView()};
 const story=()=>$('story').textContent=shuf(W).slice(0,3).join(', ');$('snew').onclick=story;
 
 /* Sudoku */
