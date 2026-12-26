@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Bordtraining</title>
-<meta name="claude:search" content="Deutschsprachige Trainings-App für eine lange Solo-Raumreise. Man erledigt einen Tagesplan, misst die Reaktionszeit, übt Kopfrechnen, Zahlenfolgen und Gedächtnispalast, löst Sudoku, Nonogramme und nach und nach freigeschaltete Rätsel und führt ein Logbuch. Ein Wochenthema wechselt die Übungen ab. Dunkle Weltraumoptik mit großem korallrotem Planeten. Gehirntraining, brain training, Rätselsammlung.">
+<meta name="claude:search" content="Deutschsprachige Trainings-App für eine lange Solo-Raumreise. Man erledigt einen Tagesplan, misst die Reaktionszeit, übt Kopfrechnen, Zahlenfolgen und Gedächtnispalast, löst Sudoku, Nonogramme und nach und nach freigeschaltete Rätsel und lernt eigene Inhalte mit Lernkarten (Spaced Repetition). Ein Wochenthema wechselt die Übungen ab. Dunkle Weltraumoptik mit großem korallrotem Planeten. Gehirntraining, brain training, Rätselsammlung.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--bg:#21122b;--deep:#170b20;--up:#38223f;--ink:#fff4ef;--soft:#d3bfd0;--hot:#ff6b57;--ice:#bfeeee}
@@ -17,6 +17,7 @@ input,textarea,select{background:var(--deep);border:1px solid #8a6d8c;padding:9p
 textarea{min-height:110px;resize:vertical}label{display:block;margin-bottom:12px}
 :focus-visible{outline:3px solid var(--ice);outline-offset:2px}
 main{max-width:1000px;margin:auto;padding:0 16px 48px}[hidden]{display:none!important}
+details{border-top:1px solid var(--up);padding:12px 0}summary{cursor:pointer;min-height:32px;font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px}
 .big{font-size:44px;font-weight:700;line-height:1.1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -28,7 +29,7 @@ nav{display:flex;overflow-x:auto;background:var(--deep);padding:8px 12px;gap:4px
 nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 13px;border-radius:10px}nav a[aria-current]{background:var(--ice);color:#21122b;font-weight:700}
 @media(max-width:430px){nav{padding-inline:6px;gap:0}nav a{padding-inline:9px;font-size:15px}}
 </style>
-<nav aria-label="Bereiche"><a href="#heute">Heute</a><a href="#test">Test</a><a href="#training">Training</a><a href="#raetsel">Rätsel</a><a href="#logbuch">Logbuch</a></nav>
+<nav aria-label="Bereiche"><a href="#heute">Heute</a><a href="#test">Test</a><a href="#training">Training</a><a href="#raetsel">Rätsel</a><a href="#lernen">Lernen</a></nav>
 
 <style>
 .sky{position:relative;margin:0 calc(50% - 50vw) 22px;height:clamp(270px,46vh,400px);overflow:hidden;background:var(--deep)}
@@ -54,6 +55,8 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 13px;border-r
  <h2>Dein Tagesplan</h2><ul class="plan" id="plan"></ul>
  <div class="two"><label>Mein Langzeitprojekt<input id="project" placeholder="Zum Beispiel: Japanisch lernen"></label>
  <label>Starttag der Reise<input id="start" type="date"></label></div>
+ <details style="margin-top:14px"><summary>Daten sichern</summary><p>Alles liegt nur in diesem Browser auf diesem Gerät. Kopiere die Sicherung regelmäßig an einen zweiten Ort.</p><label>Sicherungstext<textarea id="bak"></textarea></label><div class="row"><button id="bout">Sicherung erstellen</button><button id="bin">Aus Text wiederherstellen</button><button id="old" hidden>Alte Logbucheinträge kopieren</button></div><p id="bmsg" aria-live="polite"></p></details>
+ <p class="soft" style="font-size:14px">Version 1.6</p>
 </section>
 
 <section id="s-test" hidden>
@@ -76,6 +79,24 @@ main>section:not(#s-heute){padding-top:26px}
  <div class="ex" data-x="pal"><h2>Gedächtnispalast</h2><p>Geh in Gedanken durch deine Wohnung und lege an jedem Ort ein auffälliges Bild ab. Verdecke die Liste, mach etwas anderes und frag dich später ab. Lange Listen lernst du am besten Raum für Raum.</p><div class="loci" id="loci"></div><div class="row" id="pbtn"></div><p id="pr" aria-live="polite"></p><p style="margin-bottom:6px">Länge der nächsten Liste</p><div class="row" id="plen"></div><button id="pnew"></button></div>
  <div class="ex" data-x="story"><h2>Drei Wörter, eine Geschichte</h2><p>Erzähl laut eine Geschichte, in der alle drei Wörter vorkommen.</p><div class="big" id="story"></div><p></p><button id="snew">Neue Wörter</button></div>
  <details class="rest"><summary>Ruht diese Woche</summary><p class="soft">Absichtlich im Hintergrund, damit es nicht eintönig wird. Du darfst trotzdem.</p><div id="rest-t"></div></details>
+</section>
+
+<section id="s-lernen" hidden>
+<style>
+.card{background:var(--up);border-radius:18px;padding:24px 20px;min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:16px;margin-bottom:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:22px;line-height:1.35}.card .an{border-top:2px solid var(--hot);padding-top:16px;color:var(--ice)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.duo button,.one{min-height:56px;font-weight:700}.one{width:100%;margin-bottom:14px}
+.kl{display:flex;gap:8px;align-items:start;border-bottom:1px solid var(--up);padding:10px 0}.kl div{flex:1;overflow-wrap:anywhere;white-space:pre-line}.kl small{display:block;color:var(--soft);font-size:14px}.kl button{flex:none;padding:8px 12px}
+.ck{display:flex;gap:10px;align-items:center}.ck input{width:24px;height:24px;min-height:24px;flex:none;accent-color:var(--hot)}
+</style>
+ <h2>Lernkarten</h2><p id="kstat" class="soft"></p><div id="kbox" aria-live="polite"></div>
+ <div id="kpk" style="margin-top:22px"></div>
+ <div class="two" style="margin-top:22px"><form id="kf"><h3 id="kft">Neue Karte</h3>
+ <label>Frage<textarea id="kq" style="min-height:70px" required></textarea></label><label>Antwort<textarea id="ka" style="min-height:70px" required></textarea></label>
+ <label class="ck" id="krl"><input type="checkbox" id="kr">Auch umgekehrt abfragen</label>
+ <div class="row"><button class="go">Speichern</button><button type="button" id="kx" hidden>Abbrechen</button></div><p id="kmsg" aria-live="polite"></p></form>
+ <div><details class="how"><summary>So funktioniert es</summary><p>Überleg dir die Antwort, bevor du sie aufdeckst. Weißt du sie, kommt die Karte nach 1, 3, 7, 21, 60 und 180 Tagen wieder. Weißt du sie nicht, siehst du sie gleich noch einmal und beginnst wieder bei 1 Tag.</p><p>Pro Tag kommen höchstens zehn neue Karten dazu, damit sich die Wiederholungen nicht stapeln. Gute Karten fragen nur eine Sache ab.</p></details>
+ <details class="how"><summary>Viele Karten auf einmal</summary><label>Eine Karte pro Zeile: Frage; Antwort<textarea id="kim" placeholder="Hund; dog&#10;Katze; cat"></textarea></label><label class="ck"><input type="checkbox" id="kir">Auch umgekehrt abfragen</label><button id="kib">Einfügen</button><p id="kimsg" aria-live="polite" style="margin-top:10px"></p></details></div></div>
+ <h3 style="margin-top:18px">Alle Karten</h3><input type="search" id="ks" placeholder="Karten durchsuchen" aria-label="Karten durchsuchen"><p id="kund" aria-live="polite"></p><div id="kls"></div><button id="kpd" style="margin-top:14px" hidden></button>
 </section>
 
 <section id="s-raetsel" hidden>
@@ -126,19 +147,6 @@ main>section:not(#s-heute){padding-top:26px}
  <h2 style="margin-top:20px">Überraschungen</h2><div id="locks"></div>
 </section>
 
-<section id="s-logbuch" hidden>
-<style>.ent{display:block;width:100%;text-align:left;margin-bottom:6px;border-radius:10px;white-space:pre-line;overflow-wrap:anywhere}.ent b{display:block}details{border-top:1px solid var(--up);padding:12px 0}summary{cursor:pointer;min-height:32px;font-weight:700}</style>
- <div class="two"><div><h2>Logbuch</h2><label>Tag<input type="date" id="ld"></label>
- <label>Schlaf in Stunden<input id="lsleep" type="number" min="0" max="24" step="0.5" inputmode="decimal"></label>
- <p style="margin-bottom:6px">Stimmung (1 schlecht, 5 gut)</p><div class="row" id="mood"></div>
- <label>Tagesrückblick<textarea id="ltext" placeholder="Was ist passiert? Was ist mir gelungen? Was war heute anders als gestern?"></textarea></label>
- <p class="soft">Wird beim Schreiben gespeichert.</p></div>
- <div><h2>Einträge</h2><input id="lq" type="search" placeholder="Einträge durchsuchen" aria-label="Einträge durchsuchen" style="margin-bottom:10px"><div id="ents"></div></div></div>
- <h2 style="margin-top:24px">Klar denken</h2>
- <div class="two"><label>Regeln für mein späteres Ich<textarea id="rules" placeholder="Wenn ich drei Nächte schlecht schlafe, dann …"></textarea></label>
- <label>Gedankenprüfung<textarea id="think" placeholder="Was weiß ich? Was vermute ich? Was spricht dagegen?"></textarea></label></div>
- <details><summary>Daten sichern</summary><p>Alles liegt nur in diesem Browser auf diesem Gerät. Kopiere die Sicherung regelmäßig an einen zweiten Ort.</p><label>Sicherungstext<textarea id="bak"></textarea></label><div class="row"><button id="bout">Sicherung erstellen</button><button id="bin">Aus Text wiederherstellen</button></div><p id="bmsg" aria-live="polite"></p></details>
-</section>
 </main>
 <script>
 {
@@ -181,7 +189,7 @@ const SUR=[
  neu:()=>({w:[]}),ok:s=>Array.isArray(s.w)&&s.w.length<37&&ints(s.w,s.w.length,0,35)&&new Set(s.w).size==s.w.length&&s.w.every((x,i)=>!i||kn(x,s.w[i-1])),
  zeig:s=>{const l=s.w.at(-1);let free=0;const h=Array.from({length:36},(_,i)=>{const n=s.w.indexOf(i),o=n<0&&s.w.length&&kn(l,i);if(o)free++;return cell(i,n<0?'':n+1,i===l?'h':o?'f':'',`Feld ${i+1}${n<0?'':', Zug '+(n+1)}`)}).join('');return`<div class="gr" style="grid-template-columns:repeat(6,1fr)">${h}</div><p class="soft">${s.w.length} von 36 Feldern${s.w.length&&s.w.length<36&&!free?'. Sackgasse, geh ein paar Züge zurück.':''}</p>`},
  zug:(s,a)=>{const l=s.w.at(-1);if(a===l)s.w.pop();else if(!s.w.includes(a)&&(!s.w.length||kn(l,a)))s.w.push(a)},fertig:s=>s.w.length==36?'Alle 36 Felder besucht. Stark!':''}];
-const KEY='bordtraining-v1',base=()=>({start:key(),project:'',rules:'',think:'',log:{},rt:[],math:1,mrun:0,span:4,bw:false,pn:6,pal:null,sud:null,non:null,x:{}});
+const KEY='bordtraining-v1',base=()=>({start:key(),project:'',rules:'',think:'',log:{},rt:[],math:1,mrun:0,span:4,bw:false,pn:6,pal:null,sud:null,non:null,x:{},cards:[],nd:{d:'',n:0},dr:{q:'',a:''}});
 let S=base();
 const isO=x=>x&&typeof x=='object'&&!Array.isArray(x),isD=k=>/^\d{4}-\d\d-\d\d$/.test(k),num=(x,a,b,d)=>Number.isFinite(x)?Math.min(b,Math.max(a,x)):d;
 function clean(o){const s=base();if(!isO(o))return s;
@@ -194,6 +202,9 @@ function clean(o){const s=base();if(!isO(o))return s;
  const n9=a=>Array.isArray(a)&&a.length==81&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=9);
  if(isO(o.sud)&&n9(o.sud.g)&&n9(o.sud.v)&&n9(o.sud.a))s.sud={g:o.sud.g,v:o.sud.v,a:o.sud.a,n:Array.from({length:81},(_,i)=>Array.isArray(o.sud.n?.[i])?o.sud.n[i].filter(Number.isInteger):[])};
  const q=o.non;if(isO(q)&&[5,8,10].includes(q.n)&&[q.p,q.v].every(a=>Array.isArray(a)&&a.length==q.n*q.n&&a.every(x=>[0,1,2].includes(x))))s.non={n:q.n,p:q.p,v:q.v};
+ if(Array.isArray(o.cards))s.cards=o.cards.filter(c=>isO(c)&&typeof c.q=='string'&&typeof c.a=='string').map((c,i)=>({id:i+1,q:c.q,a:c.a,s:Math.round(num(c.s,-1,5,-1)),due:isD(c.due)?c.due:key(),f:!!c.f,p:c.p?1:0}));
+ if(isO(o.nd)&&isD(o.nd.d))s.nd={d:o.nd.d,n:num(o.nd.n,0,999,0)};
+ if(isO(o.dr)&&typeof o.dr.q=='string'&&typeof o.dr.a=='string')s.dr={q:o.dr.q,a:o.dr.a};
  if(isO(o.x))for(const g of SUR){const v=o.x[g.id];try{if(isO(v)&&g.ok(v))s.x[g.id]=v}catch{}}
  return s}
 const say=(e,t,k)=>{e.textContent=t;e.classList.toggle('win',k=='win');e.classList.toggle('warn',k=='warn')},show=e=>e.scrollIntoView({block:'nearest'});
@@ -223,21 +234,18 @@ function week(){const t=theme(),d=dayNo(),nx=SUR.find(g=>g.tag>d);
 const draw=(g,e)=>{e.querySelector('.brd').innerHTML=g.zeig(S.x[g.id]);const m=g.fertig(S.x[g.id]),v=!m&&g.voll?.(S.x[g.id]);say(e.querySelector('.msg'),m||(v?'Alles ausgefüllt, aber etwas stimmt noch nicht.':''),m?'win':v?'warn':'')};
 
 /* Heute */
-const PLAN=[['test','Reaktionstest','2 Minuten, immer gleich','#test'],['kopf','Übung der Woche','10 Minuten am Morgen','#training'],['sport','Bewegung','fest eingeplant, jeden Tag',''],['proj','Langzeitprojekt','60 Minuten am Mittag',''],['spiel','Rätsel der Woche','30 Minuten am Abend','#raetsel'],['log','Tagesrückblick','laut erzählen, dann notieren','#logbuch']];
+const PLAN=[['test','Reaktionstest','2 Minuten, immer gleich','#test'],['kopf','Übung der Woche','10 Minuten am Morgen','#training'],['sport','Bewegung','fest eingeplant, jeden Tag',''],['proj','Langzeitprojekt','60 Minuten am Mittag','#lernen'],['spiel','Rätsel der Woche','30 Minuten am Abend','#raetsel'],['log','Tagesrückblick','laut erzählen oder in dein Tagebuch schreiben','']];
 $('stars').innerHTML=Array.from({length:60},(_,i)=>`<circle cx="${i*137%800}" cy="${i*89%390}" r="${i%7?1:2}" opacity="${.4+i%5*.13}"/>`).join('');
-function advice(){
- const bad=f=>[0,1,2].every(n=>{const e=S.log[back(n)];return e&&f(e)})||[1,2,3].every(n=>{const e=S.log[back(n)];return e&&f(e)});
- const w=[];if(bad(e=>e.sleep!=null&&e.sleep<6))w.push('drei Nächte unter 6 Stunden Schlaf');if(bad(e=>e.mood&&e.mood<=2))w.push('drei Tage gedrückte Stimmung');
- const l=S.rt.at(-1);if(S.rt.length>5&&l.d==key()&&l.m>1.2*med(S.rt.slice(0,5).map(r=>r.m)))w.push('deutlich langsamere Reaktion als zu Beginn');
- return w.length?'Achtung: '+w.join(', ')+'. Heute nur Routine, keine großen Entscheidungen. Schlaf, Licht und Bewegung gehen vor. (Faustregel, keine Diagnose.)':'Keine Warnzeichen in deinen Einträgen. Nimm dir nur den heutigen Tag vor.'}
-function today(){const d=S.log[key()]?.done||{},n=PLAN.filter(p=>d[p[0]]).length;
+function advice(){const l=S.rt.at(-1);
+ return S.rt.length>5&&l.d==key()&&l.m>1.2*med(S.rt.slice(0,5).map(r=>r.m))?'Deine Reaktion ist heute deutlich langsamer als zu Beginn. Heute nur Routine, keine großen Entscheidungen. Schlaf, Licht und Bewegung gehen vor. (Faustregel, keine Diagnose.)':'Nimm dir nur den heutigen Tag vor.'}
+function today(){const kd=due().length,d=S.log[key()]?.done||{},n=PLAN.filter(p=>d[p[0]]).length;
  $('day').textContent=dayNo();week();
  $('prog').textContent=n==PLAN.length?'Alles erledigt':`${n} von ${PLAN.length} erledigt`;$('hint').textContent=advice();
- $('plan').innerHTML=PLAN.map(p=>`<li><input type="checkbox" id="p-${p[0]}" ${d[p[0]]?'checked':''}><label for="p-${p[0]}">${p[0]=='proj'&&S.project?esc(S.project):p[1]}<small>${p[2]}</small></label>${p[3]?`<a href="${p[3]}">Öffnen</a>`:''}</li>`).join('')}
+ $('plan').innerHTML=PLAN.map(p=>`<li><input type="checkbox" id="p-${p[0]}" ${d[p[0]]?'checked':''}><label for="p-${p[0]}">${p[0]=='proj'&&S.project?esc(S.project):p[1]}<small>${p[2]}${p[0]=='proj'&&kd?`, ${kn2(kd)} fällig`:''}</small></label>${p[3]?`<a href="${p[3]}">Öffnen</a>`:''}</li>`).join('')}
 $('plan').onchange=e=>{const id=e.target.id;ent(key()).done[id.slice(2)]=e.target.checked;save();today();$(id).focus()};
 const tick=k=>{ent(key()).done[k]=true;save();today()};
 $('start').onchange=e=>{if(isD(e.target.value)){S.start=e.target.value;save();today()}};
-for(const k of['project','rules','think'])$(k).oninput=e=>{S[k]=e.target.value;save();if(k=='project')today()};
+$('project').oninput=e=>{S.project=e.target.value;save();today()};
 
 /* Reaktionstest */
 let rt=null,tm;
@@ -330,31 +338,162 @@ const nonS=()=>{const w=non();say($('nmsg'),w?'Gelöst. Alle Zahlen passen.':'',
 $('non').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.non.v[i]=(S.non.v[i]+1)%3;save();const w=nonS();$('non').querySelector(`[data-i="${i}"]`).focus({preventScroll:true});if(w){show($('nmsg'));tick('spiel')}};
 $('s-raetsel').addEventListener('click',e=>{const d=e.target.dataset;if(d.sud)sudNew(+d.sud);if(d.non)nonNew(+d.non)});
 
-/* Logbuch */
-let ld=key();
-function logF(){const e=S.log[ld]||{};$('ld').value=ld;$('lsleep').value=e.sleep??'';$('ltext').value=e.text||'';moodF()}
-function moodF(){$('mood').innerHTML=[1,2,3,4,5].map(n=>`<button data-m="${n}" aria-pressed="${S.log[ld]?.mood==n}">${n}</button>`).join('')}
-function ents(){const q=$('lq').value.toLowerCase(),a=Object.keys(S.log).sort().reverse().filter(k=>{const e=S.log[k];return(e.text||e.mood||e.sleep!=null)&&(e.text+' '+de(k)).toLowerCase().includes(q)});
- $('ents').innerHTML=a.slice(0,100).map(k=>{const e=S.log[k];return`<button class="ent" data-k="${k}"><b>${de(k)}</b>${[e.sleep!=null?String(e.sleep).replace('.',',')+' Std. Schlaf':'',e.mood?'Stimmung '+e.mood:''].filter(Boolean).join(', ')}${e.text?'\n'+esc(e.text.length>160?e.text.slice(0,160)+' …':e.text):''}</button>`}).join('')||'<p class="soft">'+(q?'Nichts gefunden.':'Hier erscheint dein erster Eintrag, sobald du etwas einträgst.')+'</p>'}
-const upd=()=>{save();ents();today()};
-$('ld').onchange=e=>{if(isD(e.target.value)){ld=e.target.value;logF()}};
-$('lsleep').oninput=e=>{const v=e.target.value;ent(ld).sleep=v===''?null:num(+v,0,24,null);upd()};
-$('ltext').oninput=e=>{const x=ent(ld);x.text=e.target.value;if(ld==key())x.done.log=!!x.text.trim();upd()};
-$('mood').onclick=e=>{const m=+e.target.dataset.m;if(m){const x=ent(ld);x.mood=x.mood==m?null:m;moodF();upd()}};
-$('lq').oninput=ents;$('ents').onclick=e=>{const b=e.target.closest('[data-k]');if(b){ld=b.dataset.k;logF();$('ld').scrollIntoView({block:'center'})}};
+/* Lernkarten: s = Stufe (-1 noch nicht gewusst), f = noch nie abgefragt, due = Fälligkeit */
+const IV=[1,3,7,21,60,180],NEU=10;
+/* Paket: zehn Bereiche, gemischt, damit jeder Tag aus jedem Bereich eine Karte bringt */
+const PK=[
+["Welche Notrufnummer gilt in der ganzen EU?", "112. Sie ist kostenlos und verbindet dich mit Rettungsdienst und Feuerwehr, je nach Land auch mit der Polizei."],
+["Wie lange überlebt ein Mensch grob ohne Luft, Wasser und Nahrung?", "Faustregel: 3 Minuten ohne Luft, 3 Tage ohne Wasser, 3 Wochen ohne Nahrung. Es kommt stark auf die Umstände an."],
+["Woraus besteht ein Atom?", "Aus einem Kern mit Protonen und meist Neutronen, umgeben von Elektronen."],
+["Wie alt sind Universum und Erde?", "Das Universum etwa 13,8 Milliarden Jahre, die Erde etwa 4,5 Milliarden Jahre."],
+["Was ist Evolution durch natürliche Auslese?", "Lebewesen unterscheiden sich erblich. Wer besser zur Umwelt passt, hat im Schnitt mehr Nachkommen, und seine Merkmale werden häufiger."],
+["Was ist der Unterschied zwischen Korrelation und Ursache?", "Zwei Dinge können zusammen auftreten, ohne dass eins das andere bewirkt. Oft steckt etwas Drittes dahinter."],
+["Was veränderte die Landwirtschaft vor rund 12.000 Jahren?", "Menschen wurden sesshaft und erzeugten Vorräte. Daraus entstanden Dörfer, Städte und Arbeitsteilung."],
+["Was ist Gewaltenteilung, und wozu dient sie?", "Gesetzgebung, Regierung und Gerichte sind getrennt und kontrollieren einander. Das soll Machtmissbrauch verhindern."],
+["Was ist elektrischer Strom?", "Die gerichtete Bewegung elektrischer Ladung, im Kabel meist von Elektronen."],
+["Was ist der Zinseszins?", "Zinsen bringen selbst wieder Zinsen. Das lässt Erspartes wachsen, Schulden aber auch."],
+["Jemand reagiert nicht und atmet nicht normal. Was tust du?", "112 rufen (lassen), sofort mit der Herzdruckmassage beginnen und einen Defibrillator holen lassen."],
+["Was macht das Herz?", "Es pumpt Blut durch Lunge und Körper und verteilt so Sauerstoff und Nährstoffe. Es schlägt rund 100.000 Mal am Tag."],
+["Was sagt der Energieerhaltungssatz?", "Energie entsteht nicht aus dem Nichts und verschwindet nicht. Sie wird nur umgewandelt."],
+["Warum gibt es Jahreszeiten?", "Weil die Erdachse geneigt ist. Dadurch bekommt jede Halbkugel im Lauf des Jahres unterschiedlich viel Sonne."],
+["Was ist DNA?", "Das Molekül mit der Erbinformation. Ihre vier Bausteine A, T, C und G bilden den Bauplan für Eiweiße."],
+["Was ist exponentielles Wachstum?", "Etwas wächst immer um denselben Faktor. Es beginnt unscheinbar und wird dann sehr schnell riesig."],
+["Wo entstand eine der ersten Schriften?", "In Mesopotamien, im heutigen Irak: die Keilschrift, vor gut 5.000 Jahren."],
+["Was macht eine Demokratie aus?", "Freie und faire Wahlen, Grundrechte, unabhängige Gerichte, freie Medien und die Möglichkeit, eine Regierung abzuwählen."],
+["Wie hängen Spannung, Strom und Widerstand zusammen?", "Ohmsches Gesetz: U = R × I. Mehr Spannung bedeutet bei gleichem Widerstand mehr Strom."],
+["Was ist Inflation?", "Das allgemeine Preisniveau steigt, und Geld verliert an Kaufkraft."],
+["Wie schnell und wie tief drückst du bei der Herzdruckmassage (Erwachsene)?", "100 bis 120 Mal pro Minute, 5 bis 6 cm tief, in der Mitte des Brustkorbs."],
+["Warum brauchen wir Schlaf?", "Er festigt Erinnerungen, erholt Körper und Gehirn und stärkt das Immunsystem. Die meisten Erwachsenen brauchen etwa 7 bis 9 Stunden."],
+["Was ist Entropie, einfach gesagt?", "Ein Maß dafür, wie viele Anordnungen möglich sind. In einem abgeschlossenen System nimmt sie nicht ab, deshalb wird Kaffee von selbst kalt."],
+["Was ist ein Stern?", "Eine riesige, leuchtende Gaskugel, die in ihrem Inneren Wasserstoff zu Helium verschmilzt. Die Sonne ist einer."],
+["Was ist Photosynthese?", "Pflanzen machen aus Licht, Wasser und CO₂ Zucker und geben dabei Sauerstoff ab."],
+["Was sagt der Satz des Pythagoras?", "Im rechtwinkligen Dreieck gilt a² + b² = c². Dabei ist c die Seite gegenüber dem rechten Winkel."],
+["Warum war der Buchdruck so folgenreich?", "Wissen ließ sich billig vervielfältigen. In Europa setzte sich Gutenbergs Verfahren ab etwa 1450 durch."],
+["Was sind Menschenrechte?", "Rechte, die jedem Menschen von Geburt an zustehen. Die UN erklärte sie 1948 in 30 Artikeln."],
+["Wie entsteht der meiste Strom im Kraftwerk?", "Eine Turbine dreht einen Generator, und der wandelt Bewegung durch Induktion in Strom um. Solarzellen kommen ohne Drehung aus."],
+["Wie bestimmen Angebot und Nachfrage den Preis?", "Wollen viele etwas Knappes, steigt der Preis. Gibt es viel davon und wenige wollen es, sinkt er."],
+["Jemand ist bewusstlos, atmet aber normal. Was tust du?", "In die stabile Seitenlage bringen, 112 rufen und die Atmung weiter kontrollieren."],
+["Wie funktioniert eine Impfung?", "Sie zeigt dem Immunsystem einen harmlosen Teil oder Bauplan des Erregers. Bei echtem Kontakt reagiert es dann schneller."],
+["Was ist Schwerkraft?", "Massen ziehen einander an. Nach Einstein, weil Masse und Energie die Raumzeit krümmen."],
+["Wie heißen die acht Planeten, von innen nach außen?", "Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus, Neptun."],
+["Was ist eine Zelle?", "Die kleinste lebende Einheit. Alle bekannten Lebewesen bestehen aus einer oder mehreren Zellen."],
+["Was ist Pi?", "Das Verhältnis von Umfang zu Durchmesser jedes Kreises, etwa 3,14159."],
+["Was war die Aufklärung?", "Eine Bewegung vor allem des 18. Jahrhunderts, die auf Vernunft, Kritik und Rechte des Einzelnen setzte."],
+["Was steht in Artikel 1 des deutschen Grundgesetzes am Anfang?", "„Die Würde des Menschen ist unantastbar.“"],
+["Warum rechnen Computer mit 0 und 1?", "Zwei Zustände wie an und aus lassen sich technisch sehr zuverlässig unterscheiden."],
+["Was bedeutet Diversifikation?", "Risiken verteilen, also nicht alles auf eine Karte setzen."],
+["Woran erkennst du einen Schlaganfall?", "Hängender Mundwinkel, ein schwacher Arm, gestörte Sprache. Schon bei einem Zeichen sofort 112 rufen."],
+["Was ist der Unterschied zwischen Bakterien und Viren?", "Bakterien sind eigene Lebewesen aus einer Zelle. Viren brauchen fremde Zellen, um sich zu vermehren."],
+["Wie schnell ist Licht im Vakuum?", "Rund 300.000 Kilometer pro Sekunde. Nichts überträgt Information schneller."],
+["Was verursacht Ebbe und Flut?", "Vor allem die Anziehungskraft des Mondes, dazu die der Sonne."],
+["Stammt der Mensch vom Schimpansen ab?", "Nein. Beide haben gemeinsame Vorfahren, die vor grob 6 bis 7 Millionen Jahren lebten."],
+["Was ist der Unterschied zwischen Durchschnitt und Median?", "Der Durchschnitt teilt die Summe auf alle auf. Der Median ist der Wert in der Mitte und reagiert kaum auf Ausreißer."],
+["Was geschah in der Französischen Revolution ab 1789?", "Das Volk stürzte die Königsherrschaft. Ideen von Freiheit, Gleichheit und Menschenrechten verbreiteten sich in Europa."],
+["Was ist ein Rechtsstaat?", "Ein Staat, der selbst an Recht und Gesetz gebunden ist und dessen Handeln Gerichte überprüfen können."],
+["Was ist ein Algorithmus?", "Eine eindeutige Schritt-für-Schritt-Anleitung, die ein Problem löst, wie ein genaues Rezept."],
+["Wie findest du ohne Kompass grob nach Süden (Nordhalbkugel)?", "Die Sonne steht mittags etwa im Süden. Nachts zeigt der Polarstern nach Norden, Süden liegt gegenüber."],
+["Wie stoppst du eine starke Blutung?", "Fest und dauerhaft direkt auf die Wunde drücken, Druckverband anlegen, 112 rufen."],
+["Wogegen helfen Antibiotika, wogegen nicht?", "Gegen Bakterien, nicht gegen Viren wie bei Erkältung oder Grippe."],
+["Was bedeutet E = mc²?", "Masse und Energie sind gleichwertig. Schon wenig Masse entspricht enorm viel Energie."],
+["Was ist Plattentektonik?", "Die Erdkruste besteht aus Platten, die sich langsam bewegen. Daraus entstehen Gebirge, Erdbeben und viele Vulkane."],
+["Seit wann gibt es Homo sapiens, und wo entstand er?", "Seit rund 300.000 Jahren, in Afrika."],
+["Wie funktioniert die wissenschaftliche Methode?", "Beobachten, eine prüfbare Vermutung aufstellen, testen, Ergebnisse offenlegen und die Vermutung notfalls verwerfen."],
+["Was war die Industrielle Revolution?", "Der Übergang zu Maschinen und Fabriken, ab dem späten 18. Jahrhundert zuerst in Großbritannien, angetrieben von Kohle und Dampf."],
+["Was bedeutet Unschuldsvermutung?", "Jeder gilt als unschuldig, bis seine Schuld in einem fairen Verfahren bewiesen ist."],
+["Was ist das Internet?", "Ein weltweites Netz aus Netzen, das Daten in kleinen Paketen verschickt. Das Web ist nur ein Dienst darin."],
+["Wie machst du Wasser im Notfall keimfrei?", "Mindestens eine Minute sprudelnd kochen, über 2.000 Metern drei Minuten. Gegen Chemikalien hilft das nicht."],
+["Was tust du bei einer kleinen Verbrennung?", "Sofort unter fließendem, kühlem Wasser kühlen, am besten 20 Minuten. Kein Eis, keine Butter."],
+["Was sind die drei Hauptnährstoffe?", "Kohlenhydrate, Fette und Eiweiße."],
+["Was ist der Unterschied zwischen Masse und Gewicht?", "Masse ist die Menge an Materie und überall gleich. Gewicht ist die Kraft, mit der die Schwerkraft an ihr zieht."],
+["Was ist der Treibhauseffekt?", "Gase wie Wasserdampf, CO₂ und Methan halten Wärme in der Atmosphäre. Ohne ihn wäre es im Mittel rund 33 °C kälter."],
+["Was ist ein Ökosystem?", "Lebewesen und ihre Umwelt, die durch Stoffe und Energie miteinander verbunden sind, etwa ein Wald oder ein See."],
+["Was ist der Bestätigungsfehler?", "Wir suchen und glauben eher, was zu unserer Meinung passt. Gegenmittel: gezielt nach Gegenbelegen suchen."],
+["Was war der Kolonialismus?", "Vor allem europäische Mächte beherrschten andere Länder und beuteten sie aus, auch durch Versklavung. Die Folgen wirken bis heute."],
+["Was ist die UNO?", "Die Vereinten Nationen: 193 Mitgliedstaaten, 1945 gegründet, um Frieden und Zusammenarbeit zu fördern."],
+["Wie schützt du deine Online-Konten?", "Für jedes Konto ein eigenes, langes Passwort oder Passkeys, dazu einen Passwortmanager und Zwei-Faktor-Anmeldung."],
+["Wie hältst du Lebensmittel sicher?", "Kühlen, gut durchgaren, rohes Fleisch getrennt halten, Hände und Brettchen waschen."],
+["Warum löschst du brennendes Fett nie mit Wasser?", "Das Wasser verdampft schlagartig und schleudert brennendes Fett heraus. Besser: Herd aus, Deckel drauf."],
+["Was ist ein Hormon?", "Ein Botenstoff, der meist über das Blut Vorgänge im Körper steuert, zum Beispiel Insulin den Blutzucker."],
+["Was ist das Periodensystem?", "Die Ordnung aller chemischen Elemente nach der Zahl ihrer Protonen. Elemente einer Spalte verhalten sich ähnlich."],
+["Warum erwärmt sich das Klima heute?", "Vor allem, weil Menschen Kohle, Öl und Gas verbrennen und so CO₂ freisetzen."],
+["Warum sind Bestäuber so wichtig?", "Rund drei Viertel der wichtigsten Nutzpflanzenarten profitieren zumindest teilweise von Tieren wie Bienen."],
+["Wie prüfst du, ob eine Nachricht stimmt?", "Wer sagt das, woher weiß er es, und bestätigen es unabhängige Quellen?"],
+["Wann waren die beiden Weltkriege?", "Der Erste von 1914 bis 1918, der Zweite von 1939 bis 1945."],
+["Was ist die Europäische Union?", "Ein Bund von 27 Staaten mit gemeinsamem Binnenmarkt und gemeinsamen Gesetzen in vielen Bereichen."],
+["Was tut Verschlüsselung?", "Sie macht Daten für alle unlesbar, die den passenden Schlüssel nicht haben."],
+["Was ist aktives Zuhören?", "Ganz bei der Person sein, nachfragen und in eigenen Worten wiedergeben, was du verstanden hast."],
+["Warum ist Kohlenmonoxid so gefährlich?", "Man sieht und riecht es nicht, und es blockiert den Sauerstofftransport im Blut. Deshalb nie in Innenräumen grillen."],
+["Warum ist Händewaschen so wirksam?", "Seife löst Fett und Schmutz samt Erregern von der Haut und unterbricht so Übertragungswege. Etwa 20 Sekunden genügen."],
+["Was ist Feuer, und was braucht es?", "Eine schnelle Oxidation, die Wärme und Licht abgibt. Sie braucht Brennstoff, Sauerstoff und Hitze."],
+["Wie funktioniert der Wasserkreislauf?", "Wasser verdunstet, bildet Wolken, fällt als Niederschlag und fließt über Flüsse und Grundwasser zurück zum Meer."],
+["Was bedeutet Artenvielfalt für uns?", "Vielfältige Ökosysteme liefern Nahrung, sauberes Wasser und Medizin und verkraften Störungen meist besser."],
+["Was bedeutet „Prozent“, und wie viel sind 20 % von 150?", "Prozent heißt „von hundert“. 20 % von 150 sind 30."],
+["Was war der Holocaust?", "Der Mord an etwa sechs Millionen Jüdinnen und Juden durch das nationalsozialistische Deutschland und seine Helfer."],
+["Wie viele Menschen leben auf der Erde?", "Gut 8 Milliarden. Um 1800 war es etwa eine Milliarde."],
+["Was macht maschinelles Lernen?", "Ein Programm findet Muster in Beispieldaten, statt feste Regeln zu bekommen. Es kann dabei auch Fehler und Vorurteile lernen."],
+["Was ist die Goldene Regel?", "Behandle andere so, wie du selbst behandelt werden willst. Sie findet sich in vielen Kulturen und Religionen."],
+["Wo bist du bei Gewitter sicher?", "In einem festen Gebäude oder geschlossenen Auto. Nicht unter Bäumen, auf freier Fläche oder im Wasser."],
+["Was tun Nervenzellen?", "Sie leiten elektrische Signale weiter und geben sie meist über chemische Botenstoffe an andere Zellen ab."],
+["Warum schwimmt Eis auf Wasser?", "Wasser dehnt sich beim Gefrieren aus und wird dadurch weniger dicht. So frieren Seen von oben zu."],
+["Woraus besteht die Luft?", "Etwa 78 % Stickstoff, 21 % Sauerstoff, knapp 1 % Argon und nur rund 0,04 % CO₂."],
+["Wodurch starben die großen Dinosaurier aus?", "Vor allem durch einen Asteroideneinschlag vor 66 Millionen Jahren. Die Vögel sind ihre überlebenden Verwandten."],
+["Was ist der Unterschied zwischen Prozent und Prozentpunkten?", "Steigt ein Wert von 10 % auf 15 %, sind das 5 Prozentpunkte, aber 50 Prozent mehr."],
+["Was war der Kalte Krieg?", "Der Machtkampf zwischen den USA und der Sowjetunion samt Verbündeten, etwa 1947 bis 1991, mit atomarer Abschreckung."],
+["Welche Weltreligionen haben die meisten Anhänger?", "Christentum, Islam, Hinduismus und Buddhismus. Viele Menschen gehören keiner Religion an."],
+["Warum bestimmt GPS deine Position?", "Dein Gerät misst, wie lange Signale von mindestens vier Satelliten brauchen, und berechnet daraus Ort und Zeit."],
+["Wie entschuldigst du dich gut?", "Sag, was du falsch gemacht hast, ohne „aber“, erkenne die Folgen an und mach es wieder gut."]];
+let kQ=[],kOpen=false,kEd=null,kDel=null;
+const newLeft=()=>NEU-(S.nd.d==key()?S.nd.n:0);
+const due=()=>{const t=key();return[...S.cards.filter(c=>!c.f&&c.due<=t),...S.cards.filter(c=>c.f).slice(0,Math.max(0,newLeft()))]};
+const tage=k=>{const p=x=>{const a=x.split('-');return Date.UTC(a[0],a[1]-1,a[2])};const n=Math.round((p(k)-p(key()))/864e5);return n<=0?'heute':n==1?'morgen':`in ${n} Tagen`};
+const kn2=n=>n==1?'1 Karte':n+' Karten';
+function kSync(){const d=due(),ids=new Set(d.map(c=>c.id)),cur=kQ[0];kQ=kQ.filter(i=>ids.has(i));const have=new Set(kQ);kQ.push(...shuf(d.filter(c=>!have.has(c.id)).map(c=>c.id)));if(kQ[0]!=cur)kOpen=false}
+function kDraw(){kSync();const n=S.cards.length,c=S.cards.find(c=>c.id==kQ[0]);
+ $('kstat').textContent=n?`${kn2(n)}, davon ${S.cards.filter(c=>c.s>2).length} gefestigt. Heute noch offen: ${kQ.length}.`:'';
+ if(c)$('kbox').innerHTML=`<div class="card"><div>${esc(c.q)}</div>${kOpen?`<div class="an">${esc(c.a)}</div>`:''}</div>`+(kOpen?`<div class="duo"><button data-k="0">Nicht gewusst</button><button class="go" data-k="1">Gewusst</button></div>`:'<button class="go one" data-k="o">Antwort zeigen</button>');
+ else{const fr=S.cards.filter(c=>c.f).length,nx=S.cards.filter(c=>!c.f).map(c=>c.due).sort()[0];
+  $('kbox').innerHTML=n?`<p class="win">Für heute ist alles wiederholt.</p><p>${nx?`Nächste Wiederholung ${tage(nx)}: ${kn2(S.cards.filter(c=>!c.f&&c.due==nx).length)}.`:''}${fr?` ${kn2(fr)} ${fr==1?'wartet':'warten'} noch als neu und ${fr==1?'kommt':'kommen'} ab morgen dazu.`:''}</p>`:'<div class="card"><div>Hier wiederholst du, was du wirklich behalten willst.</div><div class="an" style="font-size:17px">Leg unten deine erste Karte an, zum Beispiel zu deinem Langzeitprojekt.</div></div>'}
+ const have=S.cards.filter(c=>c.p).length;kArm=false;
+ $('kpk').innerHTML=have?`<p class="soft">Paket „100 Dinge über die Welt“: ${have} Karten in deiner Sammlung, ${S.cards.filter(c=>c.p&&!c.f).length} schon abgefragt.</p>`:`<h3>100 Dinge über die Welt</h3><p>Grundwissen aus zehn Bereichen, von Erster Hilfe bis Zinseszins. Zehn neue Karten pro Tag, also zehn Tage bis zur letzten.</p><button class="go" id="kpa">Paket hinzufügen</button>`;
+ $('kpd').hidden=!have;$('kpd').textContent='Paket „100 Dinge“ entfernen';
+ kList()}
+let kArm=false;
+$('kpk').onclick=e=>{if(e.target.id!='kpa')return;for(const[q,a]of PK)if(kAdd(q,a))S.cards.at(-1).p=1;save();kDraw();today();scrollTo(0,0)};
+$('kpd').onclick=()=>{if(!kArm){kArm=true;$('kpd').textContent='Wirklich entfernen? Der Lernstand geht verloren.';return}S.cards=S.cards.filter(c=>!c.p);kForm();save();kDraw();today()};
+function kList(){const q=$('ks').value.toLowerCase(),a=S.cards.filter(c=>(c.q+' '+c.a).toLowerCase().includes(q)).reverse();
+ $('kls').innerHTML=a.slice(0,50).map(c=>`<div class="kl"><div><b>${esc(c.q)}</b>\n${esc(c.a)}<small>${c.f?'neu':'wieder '+tage(c.due)}</small></div><button data-e="${c.id}">Ändern</button><button data-d="${c.id}">Löschen</button></div>`).join('')+(a.length>50?`<p class="soft">${a.length-50} weitere, nutze die Suche.</p>`:a.length?'':`<p class="soft">${q?'Nichts gefunden.':'Noch keine Karten.'}</p>`)}
+$('kbox').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const c=S.cards.find(c=>c.id==kQ[0]);if(!c)return;
+ if(k=='o')kOpen=true;else{if(c.f){c.f=false;S.nd=S.nd.d==key()?{d:key(),n:S.nd.n+1}:{d:key(),n:1}}
+  if(k=='1'){c.s=Math.min(5,c.s+1);c.due=back(-IV[c.s]);kQ.shift()}else{c.s=-1;c.due=key();kQ.push(kQ.shift())}kOpen=false;save();today()}
+ kDraw();$('kbox').querySelector('.go')?.focus({preventScroll:true})};
+const kAdd=(q,a)=>{if(S.cards.some(c=>c.q==q&&c.a==a))return 0;S.cards.push({id:Math.max(0,...S.cards.map(c=>c.id))+1,q,a,s:-1,due:key(),f:true});return 1};
+const kForm=c=>{kEd=c?c.id:null;$('kft').textContent=c?'Karte ändern':'Neue Karte';$('kx').hidden=!c;$('krl').hidden=!!c;$('kq').value=c?c.q:S.dr.q;$('ka').value=c?c.a:S.dr.a};
+$('kf').oninput=()=>{if(!kEd){S.dr={q:$('kq').value,a:$('ka').value};save()}};
+$('kf').onsubmit=e=>{e.preventDefault();const q=$('kq').value.trim(),a=$('ka').value.trim();if(!q||!a){$('kmsg').textContent='Bitte Frage und Antwort ausfüllen.';return}
+ if(kEd){const c=S.cards.find(c=>c.id==kEd);if(c){c.q=q;c.a=a}$('kmsg').textContent='Geändert.'}else{const n=kAdd(q,a)+($('kr').checked&&q!=a?kAdd(a,q):0);S.dr={q:'',a:''};$('kmsg').textContent=n?(n==1?'Karte gespeichert.':'Zwei Karten gespeichert.'):'Diese Karte gibt es schon.'}
+ save();kForm();kDraw();today();$('kq').focus({preventScroll:true})};
+$('kx').onclick=()=>{kForm();$('kmsg').textContent=''};$('ks').oninput=kList;
+$('kls').onclick=e=>{const d=e.target.dataset;if(d.e){kForm(S.cards.find(c=>c.id==d.e));$('kmsg').textContent='';$('kft').scrollIntoView();$('kq').focus({preventScroll:true})}
+ if(d.d){const i=S.cards.findIndex(c=>c.id==d.d);kDel=[i,S.cards[i]];S.cards.splice(i,1);if(kEd==d.d)kForm();save();kDraw();today();$('kund').innerHTML='Karte gelöscht. <button id="kub">Rückgängig</button>';$('kub').onclick=()=>{S.cards.splice(kDel[0],0,kDel[1]);$('kund').textContent='';save();kDraw();today()};show($('kund'))}};
+$('kib').onclick=()=>{let n=0,x=0,dup=0;for(const l of $('kim').value.split('\n')){if(!l.trim())continue;const m=l.match(/^([^\t]+)\t(.+)$/)||l.match(/^([^;]+);(.+)$/);const q=m?.[1].trim(),a=m?.[2].trim();if(!q||!a){x++;continue}const k=kAdd(q,a);n+=k;dup+=1-k;if($('kir').checked&&q!=a)n+=kAdd(a,q)}
+ $('kimsg').textContent=`${kn2(n)} eingefügt.`+(dup?` ${dup} gab es schon.`:'')+(x?` ${x} ${x==1?'Zeile':'Zeilen'} ohne Semikolon übersprungen.`:'');if(n&&!x)$('kim').value='';save();kDraw();today()};
+
+/* Sicherung. log enthält die Häkchen je Tag, dazu ggf. Einträge aus dem früheren Logbuch. */
+const oldT=()=>[...Object.keys(S.log).sort().filter(k=>{const e=S.log[k];return e.text||e.mood||e.sleep!=null}).map(k=>{const e=S.log[k];return[de(k),e.sleep!=null?'Schlaf: '+String(e.sleep).replace('.',',')+' Std.':'',e.mood?'Stimmung: '+e.mood+' von 5':'',e.text].filter(Boolean).join('\n')}),S.rules&&'Regeln für mein späteres Ich\n'+S.rules,S.think&&'Gedankenprüfung\n'+S.think].filter(Boolean).join('\n\n');
+$('old').onclick=async()=>{$('bak').value=oldT();armed=false;try{await navigator.clipboard.writeText($('bak').value);$('bmsg').textContent='Alte Einträge kopiert. Füge sie in deine Notiz-App ein.'}catch{$('bak').select();$('bmsg').textContent='Bitte den markierten Text kopieren.'}};
 $('bout').onclick=async()=>{$('bak').value=JSON.stringify(S);try{await navigator.clipboard.writeText($('bak').value);$('bmsg').textContent='Sicherung erstellt und kopiert.'}catch{$('bak').select();$('bmsg').textContent='Sicherung erstellt. Bitte den markierten Text kopieren.'}};
 let armed=false;$('bak').oninput=()=>armed=false;
 $('bin').onclick=()=>{let o;try{o=JSON.parse($('bak').value)}catch{}if(!isO(o)||!isO(o.log)){$('bmsg').textContent='Das ist keine gültige Sicherung.';return}
  if(!armed){armed=true;$('bmsg').textContent='Das ersetzt alle jetzigen Daten. Zum Bestätigen noch einmal tippen.';return}armed=false;S=clean(o);save();all();$('bmsg').textContent='Wiederhergestellt.'};
 
 /* Start */
-function all(){for(const k of['project','rules','think','start'])$(k).value=S[k];sel=-1;und=[];placed='';today();rtShow();mNew();nLv();pal();story();S.sud?(sud(),sStat()):sudNew(40);S.non?nonS():nonNew(8);logF();ents()}
-function route(){const v=['heute','test','training','raetsel','logbuch'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'heute';rtStop();nStop();
- for(const x of v)$('s-'+x).hidden=x!=h;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h=='heute')today();scrollTo(0,0)}
+function all(){for(const k of['project','start'])$(k).value=S[k];$('old').hidden=!oldT();sel=-1;und=[];placed='';today();rtShow();mNew();nLv();pal();story();S.sud?(sud(),sStat()):sudNew(40);S.non?nonS():nonNew(8);kQ=[];kOpen=false;$('kund').textContent='';kForm();kDraw()}
+function route(){const v=['heute','test','training','raetsel','lernen'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'heute';rtStop();nStop();
+ for(const x of v)$('s-'+x).hidden=x!=h;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h=='heute')today();if(h=='lernen')kDraw();scrollTo(0,0)}
 try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
 window.claude?.hot?.snapshot?.(()=>S);
 const boot=d=>{if(isO(d)&&isO(d.log))S=clean(d);all();route();addEventListener('hashchange',route);
- let seen=key();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key()!=seen){if(ld==seen){ld=key();logF()}seen=key();today()}})};
+ let seen=key();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key()!=seen){seen=key();today();kDraw()}})};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.()</script></body></html>
