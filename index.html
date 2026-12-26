@@ -82,7 +82,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 13px;border-r
  <input type="file" id="bfile" accept=".json,.txt,application/json,text/plain" hidden aria-label="Sicherungsdatei wählen">
  <div id="bask" aria-live="polite"></div><p id="bmsg" aria-live="polite"></p>
  <details id="btxt" class="how"><summary>Lieber als Text</summary><label>Sicherungstext<textarea id="bak"></textarea></label><div class="row"><button id="bout">Text erstellen und kopieren</button><button id="bin">Aus Text laden</button></div></details></details>
- <p class="soft" style="font-size:14px">Version 2.1</p>
+ <p class="soft" style="font-size:14px">Version 2.2</p>
 </section>
 
 <section id="s-test" hidden>
@@ -176,6 +176,8 @@ main>section:not(#s-heute){padding-top:26px}
 .ci{display:flex;flex-wrap:wrap;gap:12px 18px;margin-bottom:14px}.ci span{display:flex;gap:3px}.ci button{width:27px;padding:2px 0;border-radius:5px;line-height:1.15}.ci button b{display:block;min-height:20px}.ci small{color:var(--soft)}.ci .s{outline:2px solid var(--hot)}
 .abc{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:460px;margin-bottom:12px}.abc button{padding:0}
 .pegs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:460px;margin-bottom:12px}.pegs button{height:190px;padding:8px 4px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.pegs i{height:20px;border-radius:6px;background:var(--ice)}.pegs .s i:first-child{background:var(--hot)}
+.kf{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:420px;padding:6px;border:4px solid #8a6d8c;border-radius:12px;background:var(--deep);margin-bottom:10px}.kf button{aspect-ratio:1;min-height:0;padding:2px;border-radius:5px;background:var(--up)}.kf .w{background:#8a6d8c;opacity:1;cursor:default}.kf svg{display:block;width:100%;height:100%;pointer-events:none}
+.kd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:420px;margin-bottom:12px}.kd button{min-height:54px;padding:4px}.kd [data-a^=d]{font-size:26px;background:#66476c}
 .tries{list-style:none;padding:0;margin:0 0 12px}.tries li{padding:6px 0;border-bottom:1px solid var(--up)}.tries b{font-size:20px;letter-spacing:.25em;margin-right:12px}</style>
  <details class="rest"><summary>Ruht diese Woche</summary><p class="soft">Absichtlich im Hintergrund, damit es nicht eintönig wird. Du darfst trotzdem.</p><div id="rest-r"></div></details>
  <h2 style="margin-top:20px">Überraschungen</h2><div id="locks"></div>
@@ -197,6 +199,27 @@ const nb4=i=>[i-4,i+4,i%4?i-1:-1,i%4<3?i+1:-1].filter(j=>j>=0&&j<16);
 const kn=(a,b)=>{const y=Math.abs((a/6|0)-(b/6|0)),x=Math.abs(a%6-b%6);return x*y==2};
 const cell=(i,t,c,l)=>`<button data-a="${i}" class="${c||''}" aria-label="${l}">${t}</button>`;
 /* Jedes Spiel: neu() liefert den Zustand, ok() prüft ihn, zeig() zeichnet, zug() ändert ihn, fertig() meldet das Ende */
+/* Kistenspiel: lz() sucht die kleinste Zahl an Schüben bis zur Luke (-1 = unlösbar), kGen() baut ein Level durch schrittweises Verändern */
+const KN=7,KD=[-KN,KN,-1,1],kGo=(i,d)=>{const j=i+KD[d];return j<0||j>=KN*KN||(d>1&&(j/KN|0)!=(i/KN|0))?-1:j};
+const kReach=(g,c,p)=>{const v=new Uint8Array(KN*KN),q=[p];v[p]=1;for(let h=0;h<q.length;h++)for(let d=0;d<4;d++){const j=kGo(q[h],d);if(j>=0&&!v[j]&&!g[j]&&!c.includes(j)){v[j]=1;q.push(j)}}return v};
+function lz(g,p,c,e,cap=2500){let lv=[[p,[...c].sort((a,b)=>a-b)]],n=0;const seen=new Set();
+ for(let t=0;lv.length;t++){const nx=[];for(const[p,c]of lv){const v=kReach(g,c,p);if(v[e])return t;const k=v.indexOf(1)+'|'+c;if(seen.has(k))continue;seen.add(k);if(++n>cap)return -1;
+  for(let i=0;i<c.length;i++)for(let d=0;d<4;d++){const to=kGo(c[i],d),fr=kGo(c[i],d^1);if(to<0||fr<0||!v[fr]||g[to]||to==e||c.includes(to))continue;const m=[...c];m[i]=to;m.sort((a,b)=>a-b);nx.push([c[i],m])}}lv=nx}return -1}
+function kGen(ziel,ms=700){const Z=KN*KN,t0=performance.now();let best=null;
+ while(performance.now()-t0<ms){const f=shuf([...Array(Z).keys()]),w=9+R(6),k=Math.min(8,3+(ziel/4|0)+R(2));let x={g:Array(Z).fill(0),c:f.slice(w,w+k),p:f[w+k],e:f[w+k+1]};for(const i of f.slice(0,w))x.g[i]=1;
+  let s=lz(x.g,x.p,x.c,x.e);if(s<0)continue;
+  for(let i=0;i<260&&s<ziel&&performance.now()-t0<ms;i++){const y={g:[...x.g],c:[...x.c],p:x.p,e:x.e},frei=[...Array(Z).keys()].filter(j=>!y.g[j]&&!y.c.includes(j)&&j!=y.p&&j!=y.e),a=R(10),j=frei[R(frei.length)];
+   if(a<4)y.c[R(y.c.length)]=j;else if(a<6)y.g[j]=1;else if(a<8){const m=y.g.flatMap((q,i)=>q?[i]:[]);if(m.length)y.g[m[R(m.length)]]=0}else if(a<9)y.p=j;else y.e=j;
+   const q=lz(y.g,y.p,y.c,y.e);if(q>=s){x=y;s=q}}
+  if(!best||Math.abs(s-ziel)<Math.abs(best.min-ziel))best={...x,min:s};if(s>=ziel&&s<=ziel+2)break}
+ return best}
+/* Schwere Level, vorab gesucht; Stufe 8 bis 10. Gedreht und gespiegelt ergeben sie je acht Ansichten. */
+const KH=[["..E.#...#.#...o...#@o.o#o.#......o..#.#o...#...#.", "#.#..#.#.o......###o##o#.#.##.o##.#..o@#.E#..#o..", "#..o..##oo..o..#.#.o.#E.#..##..#.##.###o....@.o.#", "#.o.##@.....oo#o.#.....##..#....##.##o.#E.##..o..", ".##E##..o...#..##...#.######o...o...o##o.......o@", ".#..#@...#.......##.oo..o.o.o.##.o...#E#.......#.", ".....#.o...##..o.#.o@....ooo.####...o...#...#E##.", "...o.....##.o#.o###.E.##...#o#####...o#@......o.#", ".E#..........##.o.####.##.#.#....o..oo.##o...o##@", ".o.#..#E..o.o.#..#...####.#o..#..o#.#.#o.#@o.....", "@###.#.o#.......#.#...#...#..o.o##o.oo..E.#...##.", ".#..##......o.oo#o.#....#.o.o..###...##.oo..E#@..", "....o...#o#..o##..#...E..#.#o#.#.o##.#.#...@.o...", ".E.#.#..o.#.@..#..##o##.##....o..o..oo..#...o..##", ".o@#..#.o#E..#o.##....o...#..#o#.o..o.o.#.##...#."], ["....o@.#.o#.##.o####Eo.......#o#oo.#..o.#.#.....#", "...o#....o...#.###E#@o...#.o.o.##.......o...#..o.", "..o.#.##o..o.##.#.#..#.#o#....#...#...o#o.#E.o.o@", "@#E.#.#o#..o...o###......#.#.#ooo.o.#.o..##..#.#.", "E.#.#....o.###o##.#....#o@o.....#o#.ooo#.........", "o....o...o#.......#...#.E#.#o..#...o###oo#@o.....", "#.###......o...oo.#.#.#.#@o#..##oo..o......E#o#.#", "...#.o..o....o.o#.#...#.#..#...##..o##....@.oE.o#", ".....#.#.o.o.#.o#E.#@..###.o.##..#......o...oo#..", ".........###..o.#.#..o...##o#o.oE#..oo#...@o..#..", ".........##oo.#.#..oE#.##.o..oo#.....o@#...#..o.#", "......o#o.#.o.#.o..#...#.o##..#.o.#E##o...#@o..#.", ".o...#....#o...o...o.#.oo.#...#.#....o..#o..#E.#@", "@o..#.#.#oo...##.##o...E##.o...#.....##oo........", "@o.....#.o####E#.o.......#o#..##o..#...o.....o.o."], ["#.##..##o.....#..o#.o.#o..#.@o.o##..oo..E.#.##.#.", "#.......o.##E.##.o##..o.##@#.#.#.o..#o#o.oo......", ".........##.o.E##..o.#..#.#o@o...o..oo#o###......", "@.#E...o#.#..#.o..#....o#.o#.#.#.o..o.#o#.#......", ".#..#..oo..o..@##..#.#..#.#..o..#..Eoo#.o.....o..", ".#.E....o...#...##.oo.#..#o@.o.#..#.ooo#........."]],KZ=[2,3,4,5,6,8,10];
+const kLos=o=>({...o,p0:o.p,c0:[...o.c],h:[],n:0});
+function kNeu(l){if(l<=KZ.length){const o=kGen(KZ[l-1]);return kLos({l,g:o.g,p:o.p,c:o.c,e:o.e,min:o.min})}
+ const a=KH[l-KZ.length-1],z=a[R(a.length)],m=R(8),o={l,g:Array(KN*KN).fill(0),c:[]};[...z].forEach((q,i)=>{let y=i/KN|0,x=i%KN;if(m&1)x=KN-1-x;if(m&2)y=KN-1-y;if(m&4)[x,y]=[y,x];const j=y*KN+x;if(q=='#')o.g[j]=1;else if(q=='@')o.p=j;else if(q=='E')o.e=j;else if(q=='o')o.c.push(j)});
+ o.min=lz(o.g,o.p,o.c,o.e,2e4);return kLos(o)}
+const KI={p:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="17" width="26" height="20" rx="8" fill="#d3bfd0"/><circle cx="20" cy="15" r="13" fill="#fff4ef"/><rect x="10" y="9" width="20" height="12" rx="6" fill="#21122b"/><path d="M13 12h7" stroke="#bfeeee" stroke-width="2.5" stroke-linecap="round"/></svg>',c:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="4" fill="#ff6b57"/><path d="M3 30h34v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#c9443a"/><path d="M9 9l22 18M31 9L9 27" stroke="#c9443a" stroke-width="4"/></svg>',e:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#bfeeee" stroke-width="5"/><path d="M20 11v18M11 20h18" stroke="#bfeeee" stroke-width="4" stroke-linecap="round"/></svg>'};
 const SUR=[
 {id:'code',tag:8,name:'Code knacken',how:'Finde den Code aus vier verschiedenen Ziffern von 1 bis 8. Nach jedem Versuch erfährst du, wie viele Ziffern am richtigen Platz stehen und wie viele zwar vorkommen, aber woanders hingehören.',
  neu:()=>({a:shuf([1,2,3,4,5,6,7,8]).slice(0,4),t:[],c:[]}),ok:s=>ints(s.a,4,1,8)&&Array.isArray(s.t)&&s.t.length<500&&s.t.every(t=>ints(t,4,1,8))&&Array.isArray(s.c)&&s.c.length<5&&ints(s.c,s.c.length,1,8),
@@ -222,7 +245,17 @@ const SUR=[
 {id:'spring',tag:150,name:'Springerreise',how:'Besuche mit einem Schachspringer alle 36 Felder genau einmal. Er zieht zwei Felder geradeaus und eins zur Seite. Den Start wählst du frei, erlaubte Ziele sind hell. Tippst du das rote Feld an, gehst du einen Zug zurück. Tipp: Geh zuerst dorthin, wo es am wenigsten Auswege gibt.',
  neu:()=>({w:[]}),ok:s=>Array.isArray(s.w)&&s.w.length<37&&ints(s.w,s.w.length,0,35)&&new Set(s.w).size==s.w.length&&s.w.every((x,i)=>!i||kn(x,s.w[i-1])),
  zeig:s=>{const l=s.w.at(-1);let free=0;const h=Array.from({length:36},(_,i)=>{const n=s.w.indexOf(i),o=n<0&&s.w.length&&kn(l,i);if(o)free++;return cell(i,n<0?'':n+1,i===l?'h':o?'f':'',`Feld ${i+1}${n<0?'':', Zug '+(n+1)}`)}).join('');return`<div class="gr" style="grid-template-columns:repeat(6,1fr)">${h}</div><p class="soft">${s.w.length} von 36 Feldern${s.w.length&&s.w.length<36&&!free?'. Sackgasse, geh ein paar Züge zurück.':''}</p>`},
- zug:(s,a)=>{const l=s.w.at(-1);if(a===l)s.w.pop();else if(!s.w.includes(a)&&(!s.w.length||kn(l,a)))s.w.push(a)},fertig:s=>s.w.length==36?'Alle 36 Felder besucht. Stark!':''}];
+ zug:(s,a)=>{const l=s.w.at(-1);if(a===l)s.w.pop();else if(!s.w.includes(a)&&(!s.w.length||kn(l,a)))s.w.push(a)},fertig:s=>s.w.length==36?'Alle 36 Felder besucht. Stark!':''},
+{id:'kiste',tag:1,name:'Frachtraum',how:'Bring den Astronauten zur Luftschleuse, dem hellen Ring. Kisten kannst du nur schieben, nie ziehen, und immer nur eine auf einmal. In die Schleuse passt keine Kiste. Steuere mit den Pfeilen oder tippe ein freies Feld an, um hinzulaufen. Steckst du fest, hilft „Zurück“ oder „Von vorn“. Jedes Level ist lösbar.',
+ neu:o=>kNeu(o?Math.min(10,o.l+(o.p==o.e?1:0)):1),
+ ok:s=>{const Z=KN*KN,i=x=>nn(x)&&x<Z,cs=c=>Array.isArray(c)&&c.length<13&&c.every(x=>i(x)&&!s.g[x])&&new Set(c).size==c.length;return nn(s.l)&&s.l>0&&s.l<11&&ints(s.g,Z,0,1)&&[s.p,s.e,s.p0].every(x=>i(x)&&!s.g[x])&&cs(s.c)&&cs(s.c0)&&nn(s.n)&&nn(s.min)&&Array.isArray(s.h)&&s.h.length<501&&s.h.every(h=>Array.isArray(h)&&i(h[0])&&cs(h[1])&&nn(h[2]))},
+ zeig:s=>`<p class="soft" style="margin-bottom:8px">Stufe ${s.l} von 10. Geschoben: ${s.n}, mindestens nötig: ${s.min}</p><div class="kf">${s.g.map((w,i)=>{const a=i==s.p?'p':s.c.includes(i)?'c':i==s.e?'e':'';return`<button data-a="${i}" class="${w?'w':''}" ${w?'disabled':''} aria-label="Reihe ${(i/KN|0)+1}, Feld ${i%KN+1}: ${w?'Wand':{p:'du',c:'Kiste',e:'Luftschleuse','':'frei'}[a]}">${a?KI[a]:''}</button>`}).join('')}</div><div class="kd"><button data-a="u">Zurück</button><button data-a="d0" aria-label="Hoch">↑</button><button data-a="r">Von vorn</button><button data-a="d2" aria-label="Links">←</button><button data-a="d1" aria-label="Runter">↓</button><button data-a="d3" aria-label="Rechts">→</button></div>`,
+ zug:(s,a)=>{const merk=()=>{s.h.push([s.p,[...s.c],s.n]);if(s.h.length>500)s.h.shift()};
+  if(a=='u'){const h=s.h.pop();if(h)[s.p,s.c,s.n]=h;return}if(a=='r'){if(s.h.length){merk();s.p=s.p0;s.c=[...s.c0];s.n=0}return}
+  if(typeof a=='number'){if(a==s.p)return;const d=[0,1,2,3].find(d=>kGo(s.p,d)==a);if(d==null||!s.c.includes(a)){if(kReach(s.g,s.c,s.p)[a]){merk();s.p=a}return}a='d'+d}
+  const d=+a[1],j=kGo(s.p,d);if(j<0||s.g[j])return;const k=s.c.indexOf(j);if(k>=0){const t=kGo(j,d);if(t<0||s.g[t]||t==s.e||s.c.includes(t))return;merk();s.c[k]=t;s.n++}else merk();s.p=j},
+ tast:{ArrowUp:'d0',ArrowDown:'d1',ArrowLeft:'d2',ArrowRight:'d3',Backspace:'u'},
+ fertig:s=>s.p==s.e?`Geschafft mit ${s.n} ${s.n==1?'Schub':'Schüben'}${s.n==s.min?', besser geht es nicht!':'.'}${s.l<10?` „Neues Spiel“ bringt dich zu Stufe ${s.l+1}.`:''}`:''}];
 /* Tagesziele der Übungen: Anzahl und Einheit. Das erste erreichte hakt „Übung der Woche“ ab. */
 const TZ={math:[20,'richtigen Aufgaben'],span:[10,'Durchgängen'],pal:[1,'geprüften Liste'],story:[3,'Geschichten'],tempo:[20,'Runden']};
 const KEY='bordtraining-v1',base=()=>({start:key(),project:'',rules:'',think:'',log:{},rt:[],math:1,mrun:0,span:4,bw:false,pn:6,pal:null,sud:null,non:null,x:{},cards:[],nd:{d:'',n:0},dr:{q:'',a:''},bk:'',hab:[],off:[],goals:[],tr:{d:''},dk:true,dn:{d:'',n:0},tp:{ms:500,l:1,run:0,h:[]}});
@@ -257,11 +290,11 @@ const ent=k=>S.log[k]||(S.log[k]={sleep:null,mood:null,text:'',done:{}});
 
 /* Wochenthema */
 const NAME={math:'Kopfrechnen',span:'Zahlenfolge',pal:'Gedächtnispalast',story:'Drei Wörter, eine Geschichte',sud:'Sudoku',non:'Nonogramm'};for(const g of SUR)NAME[g.id]=g.name;
-const TH=[['Zahlen','math',['code','sud']],['Orte','pal',['non']],['Worte','story',['schrift','sud']],['Muster','span',['licht','non']],['Planen','math',['turm','sud']],['Erinnern','pal',['schieb','non']],['Erzählen','story',['spring','sud']],['Tempo wechseln','span',['schieb','licht','non']]];
+const TH=[['Zahlen','math',['code','sud']],['Orte','pal',['non']],['Worte','story',['schrift','sud']],['Muster','span',['licht','non']],['Planen','math',['kiste','turm','sud']],['Erinnern','pal',['schieb','non']],['Erzählen','story',['spring','sud']],['Tempo wechseln','span',['schieb','licht','non']]];
 const TASK=['Rechne im Alltag alles im Kopf, was du sonst nachschlagen würdest.','Lauf jeden Abend in Gedanken einen anderen Weg deiner Kindheit ab.','Beschreibe jeden Tag einen Gegenstand, ohne seinen Namen zu nennen.','Mach drei alltägliche Handgriffe mit der anderen Hand.','Erkläre jeden Tag laut etwas, das du gut kannst, einem erfundenen Schüler.','Hör jeden Tag ein Musikstück ganz bewusst und verfolge nur ein Instrument.','Schreib jeden Tag einen Absatz an einen Menschen, der dir wichtig ist.','Zeichne jeden Tag etwas aus dem Gedächtnis und vergleiche es mit dem Original.','Stell deinen Tagesablauf an einer ungefährlichen Stelle um.','Finde jeden Tag drei Dinge, die dir in deiner Umgebung noch nie aufgefallen sind.','Lerne ein Gedicht oder einen Liedtext auswendig, jeden Tag ein Stück.'];
 const dayNo=()=>{const a=S.start.split('-'),t=new Date();return Math.max(1,Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(a[0],a[1]-1,a[2]))/864e5)+1)};
 const frei=id=>{const g=SUR.find(g=>g.id==id);return!g||dayNo()>=g.tag};
-const theme=()=>{const w=(dayNo()-1)/7|0,t=TH[w%TH.length];return{w,n:t[0],t:t[1],r:t[2].find(frei),task:TASK[w%TASK.length]}};
+const theme=()=>{const w=(dayNo()-1)/7|0,t=TH[w%TH.length];return{w,n:t[0],t:t[1],r:(a=>a[(w/TH.length|0)%a.length])(t[2].filter(frei)),task:TASK[w%TASK.length]}};
 let placed='';
 function week(){const t=theme(),d=dayNo(),nx=SUR.find(g=>g.tag>d);
  $('wname').textContent=`Woche ${t.w+1}: ${t.n}`;$('wtask').textContent=t.task;
@@ -270,11 +303,12 @@ function week(){const t=theme(),d=dayNo(),nx=SUR.find(g=>g.tag>d);
  const k=[t.t,t.r,SUR.filter(g=>g.tag<=d).length,t.w].join();if(k==placed)return;placed=k;
  for(const g of SUR){let e=document.querySelector(`[data-x="${g.id}"]`);if(d<g.tag){e?.remove();continue}
   if(!e){e=document.createElement('div');e.className='ex';e.dataset.x=g.id;e.innerHTML=`<h2>${g.name}</h2><details class="how"><summary>So geht’s</summary><p>${g.how}</p></details><div class="brd"></div><p class="msg" aria-live="polite"></p><button data-neu>Neues Spiel</button>`;$('rest-r').append(e);
+   if(g.tast)e.onkeydown=v=>{const a=g.tast[v.key];if(a){v.preventDefault();e.querySelector(`[data-a="${a}"]`)?.click()}};
    e.onclick=v=>{const b=v.target.closest('button');if(!b)return;if('neu'in b.dataset)S.x[g.id]=g.neu(S.x[g.id]);else{if(g.fertig(S.x[g.id]))return;const a=b.dataset.a;g.zug(S.x[g.id],/^\d+$/.test(a)?+a:a);if(g.fertig(S.x[g.id]))tick('spiel')}
     save();draw(g,e);if(b.dataset.a!=null)e.querySelector(`[data-a="${b.dataset.a}"]`)?.focus({preventScroll:true});if(e.querySelector('.win,.warn'))show(e.querySelector('.msg'))}}
   if(!S.x[g.id])S.x[g.id]=g.neu();draw(g,e)}
  document.querySelectorAll('[data-x]').forEach(e=>{const x=e.dataset.x,tr=['math','span','pal','story','tempo'].includes(x),g=SUR.find(g=>g.id==x),fresh=g&&d-g.tag<7;$((x==t.t||x==t.r||x=='tempo'||fresh?'foc-':'rest-')+(tr?'t':'r')).append(e)});
- $('locks').innerHTML='<p>'+(nx?`${SUR.filter(g=>g.tag<=d).length} von ${SUR.length} geöffnet. Was kommt, bleibt geheim:`:'Alle geöffnet.')+'</p><ul>'+SUR.map(g=>`<li>${d>=g.tag?`${g.name}${d-g.tag<7?' <span class="new">neu</span>':''}`:`Reisetag ${g.tag}`}</li>`).join('')+'</ul>'}
+ const SG=SUR.filter(g=>g.tag>1);$('locks').innerHTML='<p>'+(nx?`${SG.filter(g=>g.tag<=d).length} von ${SG.length} geöffnet. Was kommt, bleibt geheim:`:'Alle geöffnet.')+'</p><ul>'+SG.map(g=>`<li>${d>=g.tag?`${g.name}${d-g.tag<7?' <span class="new">neu</span>':''}`:`Reisetag ${g.tag}`}</li>`).join('')+'</ul>'}
 const draw=(g,e)=>{e.querySelector('.brd').innerHTML=g.zeig(S.x[g.id]);const m=g.fertig(S.x[g.id]),v=!m&&g.voll?.(S.x[g.id]);say(e.querySelector('.msg'),m||(v?'Alles ausgefüllt, aber etwas stimmt noch nicht.':''),m?'win':v?'warn':'')};
 
 /* Heute */
