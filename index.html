@@ -115,7 +115,8 @@ main>section:not(#s-heute){padding-top:26px}
  <p>Rote Zahlen bedeuten: Diese Reihe passt gerade. Sind alle rot, ist das Rätsel gelöst. Starte am besten mit 5 × 5.</p></details>
  <div class="row"><button data-non="5">5 × 5</button><button data-non="8">8 × 8</button><button data-non="10">10 × 10</button></div>
  <div id="non"></div><p id="nmsg" aria-live="polite"></p><p class="soft">Manche Bilder haben mehrere Lösungen. Jede, die zu allen Zahlen passt, zählt.</p></div>
-<style>.rest{margin-top:8px}.rest summary{margin-bottom:10px}.new{color:var(--hot);font-weight:700}
+<style>.win,.warn{max-width:460px;padding:16px;border-radius:12px;color:#21122b;font-size:20px;font-weight:700;line-height:1.3}.win{background:var(--ice);animation:pop .35s ease-out}.win::before{content:"✓ ";font-size:24px}.warn{background:var(--hot);font-size:17px}@keyframes pop{from{transform:scale(.85)}}
+.rest{margin-top:8px}.rest summary{margin-bottom:10px}.new{color:var(--hot);font-weight:700}
 .gr{display:grid;gap:4px;max-width:400px;margin-bottom:12px}.gr button{aspect-ratio:1;min-height:0;padding:0;font-size:20px}.gr .f{background:var(--ice);color:#21122b}.gr .h{background:var(--hot);color:#21122b}.gr .e{visibility:hidden}
 .ci{display:flex;flex-wrap:wrap;gap:12px 18px;margin-bottom:14px}.ci span{display:flex;gap:3px}.ci button{width:27px;padding:2px 0;border-radius:5px;line-height:1.15}.ci button b{display:block;min-height:20px}.ci small{color:var(--soft)}.ci .s{outline:2px solid var(--hot)}
 .abc{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:460px;margin-bottom:12px}.abc button{padding:0}
@@ -167,7 +168,7 @@ const SUR=[
  neu:()=>{const i=R(SP.length),k=shuf([...Array(26).keys()]),g={},u=shuf([...new Set(SP[i].replace(/ /g,''))]).slice(0,3);for(const c of u)g[AB[k[AB.indexOf(c)]]]=c;return{i,k,g,s:''}},
  ok:s=>nn(s.i)&&s.i<SP.length&&ints(s.k,26,0,25)&&new Set(s.k).size==26&&isO(s.g)&&Object.entries(s.g).every(([a,b])=>/^[A-Z]$/.test(a)&&/^[A-Z]$/.test(b))&&/^[A-Z]?$/.test(s.s),
  zeig:s=>{const e=c=>AB[s.k[AB.indexOf(c)]];return`<div class="ci">${SP[s.i].split(' ').map(w=>`<span>${[...w].map(c=>`<button data-a="c${e(c)}" class="${s.s==e(c)?'s':''}" aria-label="Zeichen ${e(c)}, ${s.g[e(c)]||'offen'}"><b>${s.g[e(c)]||''}</b><small>${e(c)}</small></button>`).join('')}</span>`).join('')}</div><div class="abc">${[...AB].map(c=>`<button data-a="l${c}" ${Object.values(s.g).includes(c)?'aria-pressed="true"':''}>${c}</button>`).join('')}<button data-a="l" aria-label="Löschen">×</button></div>`},
- zug:(s,a)=>{if(a[0]=='c')s.s=a[1];else if(s.s){const l=a[1];for(const k in s.g)if(k==s.s||s.g[k]==l)delete s.g[k];if(l)s.g[s.s]=l}},fertig:s=>[...SP[s.i]].every(c=>c==' '||s.g[AB[s.k[AB.indexOf(c)]]]==c)?'Entschlüsselt!':''},
+ voll:s=>[...SP[s.i]].every(c=>c==' '||s.g[AB[s.k[AB.indexOf(c)]]]),zug:(s,a)=>{if(a[0]=='c')s.s=a[1];else if(s.s){const l=a[1];for(const k in s.g)if(k==s.s||s.g[k]==l)delete s.g[k];if(l)s.g[s.s]=l}},fertig:s=>[...SP[s.i]].every(c=>c==' '||s.g[AB[s.k[AB.indexOf(c)]]]==c)?'Entschlüsselt!':''},
 {id:'turm',tag:90,name:'Wandernder Turm',how:'Bring den ganzen Turm auf den rechten Platz. Immer nur eine Scheibe bewegen und nie eine größere auf eine kleinere legen. Tippe erst den Stapel an, dann das Ziel.',
  neu:o=>{const n=o?Math.min(7,o.n+(SUR[3].fertig(o)?1:0)):4;return{n,p:[Array.from({length:n},(_,i)=>n-i),[],[]],m:0,s:-1}},ok:s=>nn(s.n)&&s.n>2&&s.n<8&&nn(s.m)&&[-1,0,1,2].includes(s.s)&&Array.isArray(s.p)&&s.p.length==3&&s.p.every(p=>Array.isArray(p)&&p.every((x,i)=>nn(x)&&(!i||x<p[i-1])))&&s.p.flat().sort().join()==Array.from({length:s.n},(_,i)=>i+1).join(),
  zeig:s=>`<div class="pegs">${s.p.map((p,i)=>`<button data-a="${i}" class="${s.s==i?'s':''}" aria-label="Platz ${i+1}, ${p.length} Scheiben">${[...p].reverse().map(x=>`<i style="width:${20+x/s.n*78}%"></i>`).join('')}</button>`).join('')}</div><p class="soft">Züge: ${s.m}, mindestens nötig: ${2**s.n-1}</p>`,
@@ -194,6 +195,7 @@ function clean(o){const s=base();if(!isO(o))return s;
  const q=o.non;if(isO(q)&&[5,8,10].includes(q.n)&&[q.p,q.v].every(a=>Array.isArray(a)&&a.length==q.n*q.n&&a.every(x=>[0,1,2].includes(x))))s.non={n:q.n,p:q.p,v:q.v};
  if(isO(o.x))for(const g of SUR){const v=o.x[g.id];try{if(isO(v)&&g.ok(v))s.x[g.id]=v}catch{}}
  return s}
+const say=(e,t,k)=>{e.textContent=t;e.classList.toggle('win',k=='win');e.classList.toggle('warn',k=='warn')},show=e=>e.scrollIntoView({block:'nearest'});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const ent=k=>S.log[k]||(S.log[k]={sleep:null,mood:null,text:'',done:{}});
 
@@ -213,11 +215,11 @@ function week(){const t=theme(),d=dayNo(),nx=SUR.find(g=>g.tag>d);
  for(const g of SUR){let e=document.querySelector(`[data-x="${g.id}"]`);if(d<g.tag){e?.remove();continue}
   if(!e){e=document.createElement('div');e.className='ex';e.dataset.x=g.id;e.innerHTML=`<h2>${g.name}</h2><details class="how"><summary>So geht’s</summary><p>${g.how}</p></details><div class="brd"></div><p class="msg" aria-live="polite"></p><button data-neu>Neues Spiel</button>`;$('rest-r').append(e);
    e.onclick=v=>{const b=v.target.closest('button');if(!b)return;if('neu'in b.dataset)S.x[g.id]=g.neu(S.x[g.id]);else{if(g.fertig(S.x[g.id]))return;const a=b.dataset.a;g.zug(S.x[g.id],/^\d+$/.test(a)?+a:a);if(g.fertig(S.x[g.id]))tick('spiel')}
-    save();draw(g,e);if(b.dataset.a!=null)e.querySelector(`[data-a="${b.dataset.a}"]`)?.focus({preventScroll:true})}}
+    save();draw(g,e);if(b.dataset.a!=null)e.querySelector(`[data-a="${b.dataset.a}"]`)?.focus({preventScroll:true});if(e.querySelector('.win,.warn'))show(e.querySelector('.msg'))}}
   if(!S.x[g.id])S.x[g.id]=g.neu();draw(g,e)}
  document.querySelectorAll('[data-x]').forEach(e=>{const x=e.dataset.x,tr=['math','span','pal','story'].includes(x),g=SUR.find(g=>g.id==x),fresh=g&&d-g.tag<7;$((x==t.t||x==t.r||fresh?'foc-':'rest-')+(tr?'t':'r')).append(e)});
  $('locks').innerHTML='<p>'+(nx?`${SUR.filter(g=>g.tag<=d).length} von ${SUR.length} geöffnet. Was kommt, bleibt geheim:`:'Alle geöffnet.')+'</p><ul>'+SUR.map(g=>`<li>${d>=g.tag?`${g.name}${d-g.tag<7?' <span class="new">neu</span>':''}`:`Reisetag ${g.tag}`}</li>`).join('')+'</ul>'}
-const draw=(g,e)=>{e.querySelector('.brd').innerHTML=g.zeig(S.x[g.id]);e.querySelector('.msg').textContent=g.fertig(S.x[g.id])};
+const draw=(g,e)=>{e.querySelector('.brd').innerHTML=g.zeig(S.x[g.id]);const m=g.fertig(S.x[g.id]),v=!m&&g.voll?.(S.x[g.id]);say(e.querySelector('.msg'),m||(v?'Alles ausgefüllt, aber etwas stimmt noch nicht.':''),m?'win':v?'warn':'')};
 
 /* Heute */
 const PLAN=[['test','Reaktionstest','2 Minuten, immer gleich','#test'],['kopf','Übung der Woche','10 Minuten am Morgen','#training'],['sport','Bewegung','fest eingeplant, jeden Tag',''],['proj','Langzeitprojekt','60 Minuten am Mittag',''],['spiel','Rätsel der Woche','30 Minuten am Abend','#raetsel'],['log','Tagesrückblick','laut erzählen, dann notieren','#logbuch']];
@@ -289,31 +291,33 @@ function count(g){let bi=-1,bo;for(let i=0;i<81;i++)if(!g[i]){const u=new Set(pe
 function sudNew(target){const ax=()=>shuf([0,1,2]).flatMap(b=>shuf([0,1,2]).map(x=>b*3+x)),r=ax(),c=ax(),d=shuf([1,2,3,4,5,6,7,8,9]),a=[];
  for(const y of r)for(const x of c)a.push(d[(y*3+(y/3|0)+x)%9]);const g=[...a];let n=81;
  for(const i of shuf([...Array(81).keys()])){if(n<=target)break;const k=g[i];g[i]=0;if(count([...g])==1)n--;else g[i]=k}
- S.sud={g,v:[...g],a,n:Array.from({length:81},()=>[])};sel=-1;und=[];wrong=false;$('smsg').textContent='';save();sud()}
+ S.sud={g,v:[...g],a,n:Array.from({length:81},()=>[])};sel=-1;und=[];wrong=false;save();sud();sStat()}
 let sel=-1,und=[],note=false,wrong=false;
 function sud(){const s=S.sud,k=sel>=0?s.v[sel]:0;$('sud').innerHTML=s.v.map((v,i)=>{const c=i%9,r=i/9|0;return`<button data-i="${i}" aria-label="Zeile ${r+1}, Spalte ${c+1}, ${v||'leer'}" class="${s.g[i]?'g ':''}${c%3==2&&c<8?'r ':''}${r%3==2&&r<8?'b ':''}${wrong&&v&&v!=s.a[i]?'x':i==sel?'s':k&&v==k?'same':''}">${v||`<small>${s.n[i].join(' ')}</small>`}</button>`}).join('')}
 $('keys').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}</button>`).join('');
-function put(n){const s=S.sud;if(sel<0||s.g[sel])return;und.push([sel,s.v[sel],[...s.n[sel]]]);wrong=false;$('smsg').textContent='';
+function sStat(){const s=S.sud,e=$('smsg');if(s.v.every((v,i)=>v==s.a[i])){say(e,'Gelöst. Gut gemacht!','win');return 2}if(!s.v.includes(0)){say(e,'Alles ausgefüllt, aber etwas stimmt noch nicht. „Fehler zeigen“ hilft dir weiter.','warn');return 1}say(e,'');return 0}
+function put(n){const s=S.sud;if(sel<0||s.g[sel])return;und.push([sel,s.v[sel],[...s.n[sel]]]);wrong=false;
  if(note&&n){s.v[sel]=0;s.n[sel]=s.n[sel].includes(n)?s.n[sel].filter(x=>x!=n):[...s.n[sel],n].sort()}else{s.v[sel]=n;s.n[sel]=[]}
- save();sud();if(s.v.every((v,i)=>v==s.a[i])){$('smsg').textContent='Gelöst. Gut gemacht!';tick('spiel')}}
+ save();sud();const k=sStat();if(k)show($('smsg'));if(k==2)tick('spiel')}
 $('sud').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;sud();$('sud').children[sel].focus({preventScroll:true})}};
 $('sud').onkeydown=e=>{const m={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];if(m){e.preventDefault();sel=Math.min(80,Math.max(0,sel+m));sud()}else if(/^[1-9]$/.test(e.key))put(+e.key);else if(e.key=='Backspace'||e.key=='Delete')put(0);else return;if(sel>=0)$('sud').children[sel].focus()};
 $('keys').onclick=e=>{if(e.target.dataset.n)put(+e.target.dataset.n)};$('sdel').onclick=()=>put(0);
 $('snote').onclick=()=>{note=!note;$('snote').setAttribute('aria-pressed',note)};
-$('sundo').onclick=()=>{const u=und.pop();if(u){S.sud.v[u[0]]=u[1];S.sud.n[u[0]]=u[2];sel=u[0];wrong=false;save();sud()}};
-$('scheck').onclick=()=>{wrong=true;const n=S.sud.v.filter((v,i)=>v&&v!=S.sud.a[i]).length;$('smsg').textContent=n?`${n} falsche Felder sind markiert.`:'Bisher ist alles richtig.';sud()};
+$('sundo').onclick=()=>{const u=und.pop();if(u){S.sud.v[u[0]]=u[1];S.sud.n[u[0]]=u[2];sel=u[0];wrong=false;save();sud();sStat()}};
+$('scheck').onclick=()=>{wrong=true;const n=S.sud.v.filter((v,i)=>v&&v!=S.sud.a[i]).length;if(n)say($('smsg'),n==1?'Ein falsches Feld ist rot markiert.':`${n} falsche Felder sind rot markiert.`,'warn');else if(!sStat())say($('smsg'),'Bisher ist alles richtig.');sud()};
 
 /* Nonogramm */
 const runs=a=>{const o=[];let n=0;for(const x of[...a,0])if(x==1)n++;else if(n){o.push(n);n=0}return o.length?o:[0]};
 const line=(g,n,i,col)=>Array.from({length:n},(_,j)=>g[col?j*n+i:i*n+j]);
-function nonNew(n){S.non={n,p:Array.from({length:n*n},()=>Math.random()<.58?1:0),v:Array(n*n).fill(0)};$('nmsg').textContent='';save();non()}
+function nonNew(n){S.non={n,p:Array.from({length:n*n},()=>Math.random()<.58?1:0),v:Array(n*n).fill(0)};save();nonS()}
 function non(){const{n,p,v}=S.non,ok=(i,c)=>runs(line(p,n,i,c)).join()==runs(line(v,n,i,c)).join();let all=true;
  $('non').style.gridTemplateColumns=`${n>5?66:52}px repeat(${n},1fr)`;
  const cl=(i,c)=>{const k=ok(i,c);all=all&&k;return`<span class="${c?'t ':''}${k?'ok':''}">${runs(line(p,n,i,c)).map(x=>`<b>${x}</b>`).join('')}</span>`};
  let h='<span></span>';for(let i=0;i<n;i++)h+=cl(i,1);
  for(let r=0;r<n;r++){h+=cl(r,0);for(let c=0;c<n;c++){const x=v[r*n+c];h+=`<button data-i="${r*n+c}" class="${x==1?'f':''}" aria-label="Zeile ${r+1}, Spalte ${c+1}, ${['leer','gefüllt','Kreuz'][x]}">${x==2?'×':''}</button>`}}
  $('non').innerHTML=h;return all}
-$('non').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.non.v[i]=(S.non.v[i]+1)%3;save();const w=non();$('non').querySelector(`[data-i="${i}"]`).focus({preventScroll:true});$('nmsg').textContent=w?'Gelöst. Alle Zahlen passen.':'';if(w)tick('spiel')};
+const nonS=()=>{const w=non();say($('nmsg'),w?'Gelöst. Alle Zahlen passen.':'',w?'win':'');return w};
+$('non').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.non.v[i]=(S.non.v[i]+1)%3;save();const w=nonS();$('non').querySelector(`[data-i="${i}"]`).focus({preventScroll:true});if(w){show($('nmsg'));tick('spiel')}};
 $('s-raetsel').addEventListener('click',e=>{const d=e.target.dataset;if(d.sud)sudNew(+d.sud);if(d.non)nonNew(+d.non)});
 
 /* Logbuch */
@@ -334,7 +338,7 @@ $('bin').onclick=()=>{let o;try{o=JSON.parse($('bak').value)}catch{}if(!isO(o)||
  if(!armed){armed=true;$('bmsg').textContent='Das ersetzt alle jetzigen Daten. Zum Bestätigen noch einmal tippen.';return}armed=false;S=clean(o);save();all();$('bmsg').textContent='Wiederhergestellt.'};
 
 /* Start */
-function all(){for(const k of['project','rules','think','start'])$(k).value=S[k];sel=-1;und=[];placed='';today();rtShow();mNew();nLv();pal();story();S.sud?sud():sudNew(40);S.non?non():nonNew(8);logF();ents()}
+function all(){for(const k of['project','rules','think','start'])$(k).value=S[k];sel=-1;und=[];placed='';today();rtShow();mNew();nLv();pal();story();S.sud?(sud(),sStat()):sudNew(40);S.non?nonS():nonNew(8);logF();ents()}
 function route(){const v=['heute','test','training','raetsel','logbuch'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'heute';rtStop();nStop();
  for(const x of v)$('s-'+x).hidden=x!=h;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h=='heute')today();scrollTo(0,0)}
 try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
