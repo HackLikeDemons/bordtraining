@@ -82,7 +82,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 13px;border-r
  <input type="file" id="bfile" accept=".json,.txt,application/json,text/plain" hidden aria-label="Sicherungsdatei wählen">
  <div id="bask" aria-live="polite"></div><p id="bmsg" aria-live="polite"></p>
  <details id="btxt" class="how"><summary>Lieber als Text</summary><label>Sicherungstext<textarea id="bak"></textarea></label><div class="row"><button id="bout">Text erstellen und kopieren</button><button id="bin">Aus Text laden</button></div></details></details>
- <p class="soft" style="font-size:14px">Version 1.9</p>
+ <p class="soft" style="font-size:14px">Version 2.1</p>
 </section>
 
 <section id="s-test" hidden>
@@ -98,12 +98,20 @@ main>section:not(#s-heute){padding-top:26px}
 </section>
 
 <section id="s-training" hidden>
-<style>.ex{padding:4px 0 26px;border-bottom:1px solid var(--up);margin-bottom:24px}.ex form{display:flex;gap:8px;max-width:420px}.ex form button{flex:none}.loci{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 20px;margin-bottom:14px}.loci b{display:block;font-size:20px}.loci h3{grid-column:1/-1;margin:12px 0 0;color:var(--ice)}.loci label{margin:0}.loci .yes{border:2px solid var(--ice)}.loci .no{border:2px solid var(--hot)}</style>
+<style>.ex{padding:4px 0 26px;border-bottom:1px solid var(--up);margin-bottom:24px}.tz{margin-bottom:12px;font-weight:700}.tz.ok{color:var(--ice)}.tz .bar{margin:6px 0 0;max-width:420px}.tz.ok .bar i{background:var(--ice)}.ex form{display:flex;gap:8px;max-width:420px}.ex form button{flex:none}.loci{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 20px;margin-bottom:14px}.loci b{display:block;font-size:20px}.loci h3{grid-column:1/-1;margin:12px 0 0;color:var(--ice)}.loci label{margin:0}.loci .yes{border:2px solid var(--ice)}.loci .no{border:2px solid var(--hot)}</style>
  <div id="foc-t"></div>
- <div class="ex" data-x="math"><h2>Kopfrechnen</h2><p class="soft" id="mlv"></p><div class="big" id="mq"></div><form id="mf"><input id="ma" inputmode="numeric" autocomplete="off" aria-label="Ergebnis"><button class="go">Prüfen</button></form><p id="mr" aria-live="polite"></p></div>
- <div class="ex" data-x="span"><h2>Zahlenfolge</h2><p class="soft" id="nlv"></p><div class="big" id="nq" aria-live="polite">· · ·</div><div class="row"><button id="ngo" class="go">Folge zeigen</button><button id="nback" aria-pressed="false">Rückwärts</button></div><form id="nf"><input id="na" inputmode="numeric" autocomplete="off" aria-label="Zahlenfolge" disabled><button>Prüfen</button></form><p id="nr" aria-live="polite"></p></div>
- <div class="ex" data-x="pal"><h2>Gedächtnispalast</h2><p>Geh in Gedanken durch deine Wohnung und lege an jedem Ort ein auffälliges Bild ab. Verdecke die Liste, mach etwas anderes und frag dich später ab. Lange Listen lernst du am besten Raum für Raum.</p><div class="loci" id="loci"></div><div class="row" id="pbtn"></div><p id="pr" aria-live="polite"></p><p style="margin-bottom:6px">Länge der nächsten Liste</p><div class="row" id="plen"></div><button id="pnew"></button></div>
- <div class="ex" data-x="story"><h2>Drei Wörter, eine Geschichte</h2><p>Erzähl laut eine Geschichte, in der alle drei Wörter vorkommen.</p><div class="big" id="story"></div><p></p><button id="snew">Neue Wörter</button></div>
+ <div class="ex" data-x="math"><h2>Kopfrechnen</h2><div class="tz" id="tz-math" aria-live="polite"></div><p class="soft" id="mlv"></p><div class="big" id="mq"></div><form id="mf"><input id="ma" inputmode="numeric" autocomplete="off" aria-label="Ergebnis"><button class="go">Prüfen</button></form><p id="mr" aria-live="polite"></p></div>
+ <div class="ex" data-x="span"><h2>Zahlenfolge</h2><div class="tz" id="tz-span" aria-live="polite"></div><p class="soft" id="nlv"></p><div class="big" id="nq" aria-live="polite">· · ·</div><div class="row"><button id="ngo" class="go">Folge zeigen</button><button id="nback" aria-pressed="false">Rückwärts</button></div><form id="nf"><input id="na" inputmode="numeric" autocomplete="off" aria-label="Zahlenfolge" disabled><button>Prüfen</button></form><p id="nr" aria-live="polite"></p></div>
+ <div class="ex" data-x="pal"><h2>Gedächtnispalast</h2><div class="tz" id="tz-pal" aria-live="polite"></div><p>Geh in Gedanken durch deine Wohnung und lege an jedem Ort ein auffälliges Bild ab. Verdecke die Liste, mach etwas anderes und frag dich später ab. Lange Listen lernst du am besten Raum für Raum.</p><div class="loci" id="loci"></div><div class="row" id="pbtn"></div><p id="pr" aria-live="polite"></p><p style="margin-bottom:6px">Länge der nächsten Liste</p><div class="row" id="plen"></div><button id="pnew"></button></div>
+ <div class="ex" data-x="story"><h2>Drei Wörter, eine Geschichte</h2><div class="tz" id="tz-story" aria-live="polite"></div><p>Erzähl laut eine Geschichte, in der alle drei Wörter vorkommen.</p><div class="big" id="story"></div><div class="row" style="margin-top:14px"><button class="go" id="stold">Erzählt</button><button id="snew">Andere Wörter</button></div></div>
+<style>
+#tf{position:relative;width:100%;max-width:400px;aspect-ratio:1;border-radius:18px;background:var(--deep);margin-bottom:12px;overflow:hidden}#tf svg{position:absolute;inset:0;width:100%;height:100%}
+#tf button{position:absolute;width:52px;height:52px;padding:0;margin:-26px 0 0 -26px;border-radius:50%;background:var(--up);border:2px solid #8a6d8c}#tf .yes{background:var(--ice)}#tf .no{background:var(--hot)}
+#tc{max-width:400px}#tc button{min-height:56px;font-weight:700}#tinfo{min-height:48px;margin-bottom:10px;font-weight:700}
+</style>
+ <div class="ex" data-x="tempo"><h2>Tempo-Training</h2><div class="tz" id="tz-tempo" aria-live="polite"></div><p class="soft" id="tst"></p>
+ <details class="how"><summary>So geht’s</summary><p>Schau auf das Kreuz in der Mitte. Für einen Moment erscheinen zwei Dinge gleichzeitig: ein Bild in der Mitte und ein Stern am Rand. Danach beantwortest du beides: Was war in der Mitte? Wo war der Stern?</p><p>Sind zwei Runden nacheinander ganz richtig, wird die Anzeige kürzer, bei einem Fehler länger. Ab Stufe 2 lenken Kreise am Rand ab, ab Stufe 3 sehen sich die Bilder in der Mitte sehr ähnlich.</p><p>Zwei Einheiten pro Woche genügen. Das Bild wechselt schnell. Wird dir dabei unwohl, hör auf.</p></details>
+ <div id="tf"><svg viewBox="0 0 300 300" id="tsvg" aria-hidden="true"></svg></div><p id="tinfo" aria-live="polite"></p><div class="duo" id="tc"></div></div>
  <details class="rest"><summary>Ruht diese Woche</summary><p class="soft">Absichtlich im Hintergrund, damit es nicht eintönig wird. Du darfst trotzdem.</p><div id="rest-t"></div></details>
 </section>
 
@@ -118,9 +126,9 @@ main>section:not(#s-heute){padding-top:26px}
  <div id="kpk" style="margin-top:22px"></div>
  <div class="two" style="margin-top:22px"><form id="kf"><h3 id="kft">Neue Karte</h3>
  <label>Frage<textarea id="kq" style="min-height:70px" required></textarea></label><label>Antwort<textarea id="ka" style="min-height:70px" required></textarea></label>
- <label class="ck" id="krl"><input type="checkbox" id="kr">Auch umgekehrt abfragen</label>
+ <label>Denkfrage (freiwillig)<input id="kt" placeholder="Zum Beispiel: Warum ist das so?"></label><label class="ck" id="krl"><input type="checkbox" id="kr">Auch umgekehrt abfragen</label>
  <div class="row"><button class="go">Speichern</button><button type="button" id="kx" hidden>Abbrechen</button></div><p id="kmsg" aria-live="polite"></p></form>
- <div><details class="how"><summary>So funktioniert es</summary><p>Überleg dir die Antwort, bevor du sie aufdeckst. Weißt du sie, kommt die Karte nach 1, 3, 7, 21, 60 und 180 Tagen wieder. Weißt du sie nicht, siehst du sie gleich noch einmal und beginnst wieder bei 1 Tag.</p><p>Pro Tag kommen höchstens zehn neue Karten dazu, damit sich die Wiederholungen nicht stapeln. Gute Karten fragen nur eine Sache ab.</p></details>
+ <div><details class="how"><summary>So funktioniert es</summary><p>Überleg dir die Antwort, bevor du sie aufdeckst. Weißt du sie, kommt die Karte nach 1, 3, 7, 21, 60 und 180 Tagen wieder. Weißt du sie nicht, siehst du sie gleich noch einmal und beginnst wieder bei 1 Tag.</p><p>Pro Tag kommen höchstens zehn neue Karten dazu, damit sich die Wiederholungen nicht stapeln. Gute Karten fragen nur eine Sache ab.</p><p>Passt es zum Inhalt, folgt nach „Gewusst“ eine Denkfrage, höchstens fünfmal am Tag. Du antwortest im Kopf. Bei reinen Fakten wie Zahlen und Daten gibt es keine.</p><label class="ck"><input type="checkbox" id="dk">Denkfragen zeigen</label></details>
  <details class="how"><summary>Viele Karten auf einmal</summary><label>Eine Karte pro Zeile: Frage; Antwort<textarea id="kim" placeholder="Hund; dog&#10;Katze; cat"></textarea></label><label class="ck"><input type="checkbox" id="kir">Auch umgekehrt abfragen</label><button id="kib">Einfügen</button><p id="kimsg" aria-live="polite" style="margin-top:10px"></p></details></div></div>
  <h3 style="margin-top:18px">Alle Karten</h3><input type="search" id="ks" placeholder="Karten durchsuchen" aria-label="Karten durchsuchen"><p id="kund" aria-live="polite"></p><div id="kls"></div><button id="kpd" style="margin-top:14px" hidden></button>
 </section>
@@ -215,7 +223,9 @@ const SUR=[
  neu:()=>({w:[]}),ok:s=>Array.isArray(s.w)&&s.w.length<37&&ints(s.w,s.w.length,0,35)&&new Set(s.w).size==s.w.length&&s.w.every((x,i)=>!i||kn(x,s.w[i-1])),
  zeig:s=>{const l=s.w.at(-1);let free=0;const h=Array.from({length:36},(_,i)=>{const n=s.w.indexOf(i),o=n<0&&s.w.length&&kn(l,i);if(o)free++;return cell(i,n<0?'':n+1,i===l?'h':o?'f':'',`Feld ${i+1}${n<0?'':', Zug '+(n+1)}`)}).join('');return`<div class="gr" style="grid-template-columns:repeat(6,1fr)">${h}</div><p class="soft">${s.w.length} von 36 Feldern${s.w.length&&s.w.length<36&&!free?'. Sackgasse, geh ein paar Züge zurück.':''}</p>`},
  zug:(s,a)=>{const l=s.w.at(-1);if(a===l)s.w.pop();else if(!s.w.includes(a)&&(!s.w.length||kn(l,a)))s.w.push(a)},fertig:s=>s.w.length==36?'Alle 36 Felder besucht. Stark!':''}];
-const KEY='bordtraining-v1',base=()=>({start:key(),project:'',rules:'',think:'',log:{},rt:[],math:1,mrun:0,span:4,bw:false,pn:6,pal:null,sud:null,non:null,x:{},cards:[],nd:{d:'',n:0},dr:{q:'',a:''},bk:'',hab:[],off:[],goals:[]});
+/* Tagesziele der Übungen: Anzahl und Einheit. Das erste erreichte hakt „Übung der Woche“ ab. */
+const TZ={math:[20,'richtigen Aufgaben'],span:[10,'Durchgängen'],pal:[1,'geprüften Liste'],story:[3,'Geschichten'],tempo:[20,'Runden']};
+const KEY='bordtraining-v1',base=()=>({start:key(),project:'',rules:'',think:'',log:{},rt:[],math:1,mrun:0,span:4,bw:false,pn:6,pal:null,sud:null,non:null,x:{},cards:[],nd:{d:'',n:0},dr:{q:'',a:''},bk:'',hab:[],off:[],goals:[],tr:{d:''},dk:true,dn:{d:'',n:0},tp:{ms:500,l:1,run:0,h:[]}});
 let S=base();
 const isO=x=>x&&typeof x=='object'&&!Array.isArray(x),isD=k=>/^\d{4}-\d\d-\d\d$/.test(k),num=(x,a,b,d)=>Number.isFinite(x)?Math.min(b,Math.max(a,x)):d;
 function clean(o){const s=base();if(!isO(o))return s;
@@ -228,10 +238,13 @@ function clean(o){const s=base();if(!isO(o))return s;
  const n9=a=>Array.isArray(a)&&a.length==81&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=9);
  if(isO(o.sud)&&n9(o.sud.g)&&n9(o.sud.v)&&n9(o.sud.a))s.sud={g:o.sud.g,v:o.sud.v,a:o.sud.a,n:Array.from({length:81},(_,i)=>Array.isArray(o.sud.n?.[i])?o.sud.n[i].filter(Number.isInteger):[])};
  const q=o.non;if(isO(q)&&[5,8,10].includes(q.n)&&[q.p,q.v].every(a=>Array.isArray(a)&&a.length==q.n*q.n&&a.every(x=>[0,1,2].includes(x))))s.non={n:q.n,p:q.p,v:q.v};
- if(Array.isArray(o.cards))s.cards=o.cards.filter(c=>isO(c)&&typeof c.q=='string'&&typeof c.a=='string').map((c,i)=>({id:i+1,q:c.q,a:c.a,s:Math.round(num(c.s,-1,5,-1)),due:isD(c.due)?c.due:key(),f:!!c.f,p:c.p?1:0}));
+ if(Array.isArray(o.cards))s.cards=o.cards.filter(c=>isO(c)&&typeof c.q=='string'&&typeof c.a=='string').map((c,i)=>({id:i+1,q:c.q,a:c.a,s:Math.round(num(c.s,-1,5,-1)),due:isD(c.due)?c.due:key(),f:!!c.f,p:c.p?1:0,...(typeof c.t=='string'?{t:c.t}:{})}));
+ if(isO(o.tp))s.tp={ms:num(o.tp.ms,50,1500,500),l:Math.round(num(o.tp.l,1,3,1)),run:num(o.tp.run,0,1,0),h:Array.isArray(o.tp.h)?o.tp.h.filter(x=>isO(x)&&isD(x.d)).map(x=>({d:x.d,ms:num(x.ms,50,1500,500),l:Math.round(num(x.l,1,3,1))})).slice(-400):[]};
+ s.dk=o.dk!==false;if(isO(o.dn)&&isD(o.dn.d))s.dn={d:o.dn.d,n:num(o.dn.n,0,999,0)};
  if(isO(o.nd)&&isD(o.nd.d))s.nd={d:o.nd.d,n:num(o.nd.n,0,999,0)};
  if(isD(o.bk))s.bk=o.bk;
  if(Array.isArray(o.hab))s.hab=o.hab.filter(h=>isO(h)&&/^[a-z0-9]{1,20}$/.test(h.id)&&typeof h.n=='string'&&h.n.trim()).slice(0,10).map(h=>({id:h.id,n:h.n.slice(0,60)}));
+ if(isO(o.tr)&&isD(o.tr.d)){s.tr={d:o.tr.d};for(const k in TZ)s.tr[k]=Math.round(num(o.tr[k],0,9999,0))}
  if(Array.isArray(o.goals))s.goals=o.goals.filter(g=>isO(g)&&typeof g.n=='string'&&g.n.trim()&&isD(g.d)&&isD(g.s)).slice(0,20).map((g,i)=>({id:i+1,n:g.n.slice(0,60),d:g.d,s:g.s}));
  if(Array.isArray(o.off))s.off=o.off.filter(x=>typeof x=='string');
  if(s.project.trim()&&!s.hab.some(h=>h.id=='proj'))s.hab.push({id:'proj',n:s.project.trim().slice(0,60)});s.project='';
@@ -260,7 +273,7 @@ function week(){const t=theme(),d=dayNo(),nx=SUR.find(g=>g.tag>d);
    e.onclick=v=>{const b=v.target.closest('button');if(!b)return;if('neu'in b.dataset)S.x[g.id]=g.neu(S.x[g.id]);else{if(g.fertig(S.x[g.id]))return;const a=b.dataset.a;g.zug(S.x[g.id],/^\d+$/.test(a)?+a:a);if(g.fertig(S.x[g.id]))tick('spiel')}
     save();draw(g,e);if(b.dataset.a!=null)e.querySelector(`[data-a="${b.dataset.a}"]`)?.focus({preventScroll:true});if(e.querySelector('.win,.warn'))show(e.querySelector('.msg'))}}
   if(!S.x[g.id])S.x[g.id]=g.neu();draw(g,e)}
- document.querySelectorAll('[data-x]').forEach(e=>{const x=e.dataset.x,tr=['math','span','pal','story'].includes(x),g=SUR.find(g=>g.id==x),fresh=g&&d-g.tag<7;$((x==t.t||x==t.r||fresh?'foc-':'rest-')+(tr?'t':'r')).append(e)});
+ document.querySelectorAll('[data-x]').forEach(e=>{const x=e.dataset.x,tr=['math','span','pal','story','tempo'].includes(x),g=SUR.find(g=>g.id==x),fresh=g&&d-g.tag<7;$((x==t.t||x==t.r||x=='tempo'||fresh?'foc-':'rest-')+(tr?'t':'r')).append(e)});
  $('locks').innerHTML='<p>'+(nx?`${SUR.filter(g=>g.tag<=d).length} von ${SUR.length} geöffnet. Was kommt, bleibt geheim:`:'Alle geöffnet.')+'</p><ul>'+SUR.map(g=>`<li>${d>=g.tag?`${g.name}${d-g.tag<7?' <span class="new">neu</span>':''}`:`Reisetag ${g.tag}`}</li>`).join('')+'</ul>'}
 const draw=(g,e)=>{e.querySelector('.brd').innerHTML=g.zeig(S.x[g.id]);const m=g.fertig(S.x[g.id]),v=!m&&g.voll?.(S.x[g.id]);say(e.querySelector('.msg'),m||(v?'Alles ausgefüllt, aber etwas stimmt noch nicht.':''),m?'win':v?'warn':'')};
 
@@ -296,10 +309,10 @@ $('hf').onsubmit=e=>{e.preventDefault();const n=$('hn').value.trim();if(!n)retur
  if(S.hab.some(h=>h.n.toLowerCase()==n.toLowerCase())){$('hmsg').textContent='Die gibt es schon.';return}S.hab.push({id:'h'+Date.now().toString(36),n});$('hn').value='';$('hmsg').textContent='Hinzugefügt.';save();habL();today()};
 $('hl').onclick=e=>{const id=e.target.dataset.r;if(!id)return;const i=S.hab.findIndex(h=>h.id==id),h=S.hab[i];S.hab.splice(i,1);save();habL();today();$('hmsg').innerHTML='Entfernt. <button id="hu" type="button">Rückgängig</button>';$('hu').onclick=()=>{S.hab.splice(i,0,h);$('hmsg').textContent='';save();habL();today()}};
 $('hl').onchange=e=>{const o=e.target.dataset.o;if(o){S.off=e.target.checked?S.off.filter(x=>x!=o):[...S.off,o];save();today()}};
-function today(){bShow();const kd=due().length,PL=plan(),d=S.log[key()]?.done||{},n=PL.filter(p=>d[p[0]]).length;
+function today(){bShow();trS();const tt=theme().t;const kd=due().length,PL=plan(),d=S.log[key()]?.done||{},n=PL.filter(p=>d[p[0]]).length;
  $('day').textContent=dayNo();week();
  $('prog').textContent=!PL.length?'Heute ist nichts geplant':n==PL.length?'Alles erledigt':`${n} von ${PL.length} erledigt`;$('hint').textContent=advice();
- goals();week7(PL);$('plan').innerHTML=PL.map(p=>`<li><input type="checkbox" id="p-${p[0]}" ${d[p[0]]?'checked':''}><label for="p-${p[0]}">${esc(p[1])}<small>${p[0]=='karten'?(kd?kn2(kd)+' fällig':S.cards.length?'heute nichts mehr fällig':'noch keine Karten angelegt'):p[2]}</small></label>${p[3]?`<a href="${p[3]}">Öffnen</a>`:''}</li>`).join('')}
+ goals();week7(PL);$('plan').innerHTML=PL.map(p=>`<li><input type="checkbox" id="p-${p[0]}" ${d[p[0]]?'checked':''}><label for="p-${p[0]}">${esc(p[1])}<small>${p[0]=='kopf'?`${NAME[tt]}, heute ${trN(tt)} von ${TZ[tt][0]}`:p[0]=='karten'?(kd?kn2(kd)+' fällig':S.cards.length?'heute nichts mehr fällig':'noch keine Karten angelegt'):p[2]}</small></label>${p[3]?`<a href="${p[3]}">Öffnen</a>`:''}</li>`).join('')}
 $('plan').onchange=e=>{const id=e.target.id;ent(key()).done[id.slice(2)]=e.target.checked;save();today();$(id).focus()};
 const tick=k=>{ent(key()).done[k]=true;save();today()};
 $('start').onchange=e=>{if(isD(e.target.value)){S.start=e.target.value;save();today()}};
@@ -320,13 +333,16 @@ function rtShow(){const l=S.rt.at(-1),a=S.rt.slice(-14),mx=Math.max(1,...a.map(r
  $('rtbars').innerHTML=a.map(r=>`<i style="height:${r.m/mx*100}%" title="${de(r.d)}: ${r.m} ms"></i>`).join('');
  $('rtcap').textContent=S.rt.length>4?`Dein Ausgangswert: ${Math.round(med(S.rt.slice(0,5).map(r=>r.m)))} ms. Niedriger ist schneller.`:'Niedriger ist schneller.'}
 
+const trN=k=>S.tr.d==key()&&S.tr[k]||0;
+function trS(){for(const k in TZ){const[z,u]=TZ[k],n=trN(k),e=$('tz-'+k);e.classList.toggle('ok',n>=z);e.innerHTML=(n>=z?`Tagesziel geschafft${n>z?`, heute schon ${n}`:''}. Weitermachen darfst du.`:`Heute ${n} von ${z} ${u}`)+`<div class="bar"><i style="width:${Math.min(1,n/z)*100}%"></i></div>`}}
+function trUp(k){if(S.tr.d!=key())S.tr={d:key()};S.tr[k]=(S.tr[k]||0)+1;save();if(S.tr[k]==TZ[k][0])tick('kopf');else today()}
 /* Kopfrechnen */
 let mAns;
 function mNew(){const L=S.math,r=(a,b)=>a+R(b-a+1);let a,b,q;
  if(L==1){a=r(11,60);b=r(11,39);q=a+' + '+b;mAns=a+b}else if(L==2){a=r(50,99);b=r(12,49);q=a+' − '+b;mAns=a-b}else if(L==3){a=r(3,9);b=r(12,29);q=a+' × '+b;mAns=a*b}else if(L==4){a=r(120,899);b=r(110,499);q=a+' + '+b;mAns=a+b}else if(L==5){b=r(3,9);mAns=r(13,49);q=b*mAns+' ÷ '+b}else if(L==6){a=r(12,29);b=r(11,19);q=a+' × '+b;mAns=a*b}else if(L==7){a=r(12,39);b=r(6,9);const c=r(13,89);q=a+' × '+b+' − '+c;mAns=a*b-c}else{a=r(23,89);b=r(23,89);q=a+' × '+b;mAns=a*b}
  $('mq').textContent=q;$('mlv').textContent=`Stufe ${L} von 8. Drei richtige in Folge heben die Stufe, ein Fehler senkt sie.`}
 $('mf').onsubmit=e=>{e.preventDefault();const v=$('ma').value.trim();if(!v)return;const q=$('mq').textContent;
- if(Number(v.replace('−','-'))==mAns){$('mr').textContent='Richtig.';if(++S.mrun>2){S.mrun=0;S.math=Math.min(8,S.math+1)}}else{$('mr').textContent=`Nicht ganz: ${q} = ${mAns}`;S.mrun=0;S.math=Math.max(1,S.math-1)}
+ if(Number(v.replace('−','-'))==mAns){$('mr').textContent='Richtig.';trUp('math');if(++S.mrun>2){S.mrun=0;S.math=Math.min(8,S.math+1)}}else{$('mr').textContent=`Nicht ganz: ${q} = ${mAns}`;S.mrun=0;S.math=Math.max(1,S.math-1)}
  $('ma').value='';save();mNew()};
 
 /* Zahlenfolge */
@@ -337,7 +353,30 @@ $('nback').onclick=()=>{S.bw=!S.bw;save();nLv()};
 $('ngo').onclick=()=>{nStop();seq=Array.from({length:S.span},()=>R(10));$('ngo').disabled=$('nback').disabled=true;$('nr').textContent='';$('na').value='';let i=0;
  const step=()=>{if(i<seq.length){$('nq').textContent=seq[i++];nt=setTimeout(()=>{$('nq').textContent=' ';nt=setTimeout(step,200)},800)}else{$('nq').textContent=S.bw?'Rückwärts?':'Und jetzt du';$('na').disabled=false;$('na').focus()}};step()};
 $('nf').onsubmit=e=>{e.preventDefault();if(!seq||$('na').disabled)return;const v=$('na').value.replace(/\D/g,'');if(!v)return;const w=(S.bw?[...seq].reverse():seq).join('');
- const ok=v==w;$('nr').textContent=ok?'Richtig. Die nächste Folge wird länger.':'Es war '+w+'.';S.span=Math.min(15,Math.max(3,S.span+(ok?1:-1)));save();nStop();nLv()};
+ const ok=v==w;$('nr').textContent=ok?'Richtig. Die nächste Folge wird länger.':'Es war '+w+'.';S.span=Math.min(15,Math.max(3,S.span+(ok?1:-1)));save();nStop();nLv();trUp('span')};
+
+/* Tempo-Training: Mitte und Rand gleichzeitig erkennen, Anzeigedauer passt sich an */
+let tp=null,tpT,tpR;
+const TPOS=[0,1,2,3,4,5,6,7].map(i=>{const w=i*Math.PI/4-Math.PI/2;return[150+118*Math.cos(w),150+118*Math.sin(w)]}),TNAME=['oben','oben rechts','rechts','unten rechts','unten','unten links','links','oben links'];
+const RAK=f=>`<g transform="translate(150 146) scale(1.15)"><path d="M0-34q15 15 15 38v18h-30V4q0-23 15-38z" fill="#fff4ef"/><circle cy="-4" r="6" fill="#21122b"/><path d="M-15 8l-12 18h12zM15 8l12 18H15z" fill="#bfeeee"/>${f?'<path d="M-8 22H8L0 40z" fill="#ff6b57"/>':''}</g>`,SAT='<g transform="translate(150 150)"><path d="M-46-13h26v26h-26zM20-13h26v26H20z" fill="#bfeeee"/><path d="M-20-3h40v6h-40z" fill="#fff4ef"/><rect x="-14" y="-20" width="28" height="40" rx="5" fill="#fff4ef"/><circle r="6" fill="#21122b"/></g>';
+const STAR=(x,y)=>`<path transform="translate(${x} ${y})" d="M0-17l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff4ef"/>`,KREIS=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="#fff4ef"/>`,KREUZ='<path d="M150 138v24M138 150h24" stroke="#fff4ef" stroke-width="4"/>';
+const TAN=l=>l<3?['Rakete','Satellit']:['Mit Flamme','Ohne Flamme'];
+const tSay=t=>$('tinfo').textContent=t;
+function tpS(){const w=back(6),n=S.tp.h.filter(x=>x.d>=w).length;$('tst').textContent=`Stufe ${S.tp.l} von 3, Anzeige ${Math.round(S.tp.ms)} ms. In den letzten sieben Tagen: ${n} von 2 Einheiten.`}
+function tpStop(t){clearTimeout(tpT);cancelAnimationFrame(tpR);tp=null;$('tf').querySelectorAll('button').forEach(b=>b.remove());$('tsvg').innerHTML=KREUZ;$('tc').innerHTML='<button class="go" data-t="start" style="grid-column:1/-1">Starten</button>';tSay(t||'');tpS()}
+function tpNext(){$('tf').querySelectorAll('button').forEach(b=>b.remove());tSay('Schau auf das Kreuz.');$('tc').innerHTML='<button data-t="stop" style="grid-column:1/-1">Pause</button>';$('tsvg').innerHTML=KREUZ;
+ const l=S.tp.l;tp={m:R(2),o:R(8),ph:'zeig'};const bild=(l<3?(tp.m?SAT:RAK(1)):RAK(!tp.m))+TPOS.map((q,i)=>i==tp.o?STAR(...q):l>1?KREIS(...q):'').join('');
+ tpT=setTimeout(()=>{tpR=requestAnimationFrame(a=>{$('tsvg').innerHTML=bild;const lauf=t=>{if(t-a<S.tp.ms-4)tpR=requestAnimationFrame(lauf);else{
+  $('tsvg').innerHTML=Array.from({length:90},()=>`<circle cx="${R(300)}" cy="${R(300)}" r="${4+R(8)}" fill="${['#66476c','#8a6d8c','#d3bfd0'][R(3)]}"/>`).join('');
+  tpT=setTimeout(()=>{$('tsvg').innerHTML='';tp.ph='mitte';tSay('Was war in der Mitte?');$('tc').innerHTML=TAN(l).map((n,i)=>`<button data-t="${i}">${n}</button>`).join('');$('tc').firstChild.focus({preventScroll:true})},250)}};tpR=requestAnimationFrame(lauf)})},700+R(500))}
+$('tc').onclick=e=>{const t=e.target.dataset.t;if(t==null)return;if(t=='start')return tpNext();if(t=='stop')return tpStop('Pause. Dein Stand ist gespeichert.');if(tp?.ph!='mitte')return;
+ tp.a=+t;tp.ph='rand';tSay('Wo war der Stern?');$('tc').innerHTML='';$('tf').insertAdjacentHTML('beforeend',TPOS.map((q,i)=>`<button data-o="${i}" style="left:${q[0]/3}%;top:${q[1]/3}%" aria-label="${TNAME[i]}"></button>`).join(''))};
+$('tf').onclick=e=>{const o=e.target.dataset.o;if(o==null||tp?.ph!='rand')return;tp.ph='fertig';const m=tp.a==tp.m,r=+o==tp.o,ok=m&&r,p=S.tp;let neu='';
+ e.target.className=r?'yes':'no';$('tf').querySelector(`[data-o="${tp.o}"]`).className='yes';
+ if(ok){if(++p.run>1){p.run=0;p.ms=Math.max(50,p.ms*.85);if(p.ms<=100&&p.l<3){p.l++;p.ms=500;neu=` Neue Stufe: ${p.l}!`}}}else{p.run=0;p.ms=Math.min(1500,p.ms*1.2)}
+ tSay((ok?'Beides richtig.':m?'Mitte richtig, der Stern war woanders.':(r?'Stern richtig. ':'')+`In der Mitte war: ${TAN(neu?p.l-1:p.l)[tp.m]}.`)+neu);
+ trUp('tempo');const ende=trN('tempo')==20;if(ende){p.h.push({d:key(),ms:p.ms,l:p.l});save()}tpS();
+ $('tc').innerHTML='<button data-t="stop" style="grid-column:1/-1">Pause</button>';tpT=setTimeout(()=>ende?tpStop('20 Runden geschafft. Das reicht für heute.'):tpNext(),ok?900:1800)};
 
 /* Palast und Geschichte */
 const W='Leuchtturm Walnuss Trompete Gletscher Regenschirm Igel Kompass Pfannkuchen Schlüssel Vulkan Bibliothek Laterne Kaktus Fahrrad Muschel Drache Teekanne Gewitter Anker Schachbrett Honig Zelt Mikroskop Wolf Brücke Seife Orchester Kirsche Handschuh Nebel Statue Papagei Wecker Lawine Kerze Zirkus Mantel Safran Tunnel Geige Magnet Oase Postkarte Schnecke Krone Windmühle Pinsel Marmelade Teleskop Hafen Ameise Ballon Biber Blitz Bohrer Brille Brunnen Burg Clown Dampflok Delfin Diamant Distel Dudelsack Eichhörnchen Eisberg Elefant Eule Fackel Falke Feder Fernglas Feuerwehr Flamingo Flaschenpost Flöte Frosch Gespenst Giraffe Globus Gurke Hammer Harfe Hexe Himbeere Hufeisen Hummel Insel Kamel Kanone Karotte Kastanie Katapult Känguru Kirchturm Klavier Knoblauch Koffer Krake Krokodil Kuckucksuhr Kürbis Lagerfeuer Lama Leiter Libelle Limonade Lokomotive Löwe Lupe Maske Maulwurf Melone Mond Motorrad Mumie Nashorn Nudelholz Orgel Palme Pelikan Pfau Pilz Pinguin Pirat Pizza Posaune Pyramide Qualle Rakete Regenbogen Ritter Roboter Rucksack Sanduhr Sattel Schatztruhe Schaukel Schildkröte Schlitten Schneemann Schwert Seil Senf Spinne Tiger Tintenfass Tomate Trommel U-Boot Vogelscheuche Waage Wasserfall Wikinger Zahnrad Zauberstab Zebra Zitrone Zwerg'.split(' ');
@@ -354,11 +393,11 @@ $('plen').onclick=e=>{const n=+e.target.dataset.l;if(n){S.pn=n;save();palN()}};
 $('pnew').onclick=()=>{S.pal=palNew();save();say($('pr'),'');pal();$('plen').closest('.ex').scrollIntoView()};
 $('loci').oninput=e=>{const i=e.target.dataset.i;if(i){S.pal.a[i]=e.target.value;e.target.className='';save()}};
 $('pbtn').onclick=e=>{const a=e.target.dataset.p,p=S.pal;if(!a)return;say($('pr'),'');
- if(a=='check'){let n=0;p.w.forEach((w,i)=>{const e=$('pw'+i),ok=e.value.trim().toLowerCase()==w.toLowerCase();n+=ok;e.className=ok?'yes':'no'});const all=n==p.w.length,L=p.w.length;
+ if(a=='check'){if(!p.a.some(x=>x&&x.trim())){$('pr').textContent='Trag zuerst ein, woran du dich erinnerst.';return}let n=0;p.w.forEach((w,i)=>{const e=$('pw'+i),ok=e.value.trim().toLowerCase()==w.toLowerCase();n+=ok;e.className=ok?'yes':'no'});const all=n==p.w.length,L=p.w.length;
   if(all){S.pn=Math.min(50,Math.max(S.pn,L+(L<20?1:2)));palN()}save();
-  say($('pr'),all?`Alle ${L} Wörter richtig!`:`${n} von ${L} richtig. Die Lücken sind rot umrandet. Verstärke dort die Bilder und versuch es später erneut.`,all?'win':'');show($('pr'));return}
+  say($('pr'),all?`Alle ${L} Wörter richtig!`:`${n} von ${L} richtig. Die Lücken sind rot umrandet. Verstärke dort die Bilder und versuch es später erneut.`,all?'win':'');trUp('pal');show($('pr'));return}
  p.hid=a=='hide';if(p.hid)p.a=[];save();pal();$('plen').closest('.ex').scrollIntoView()};
-const story=()=>$('story').textContent=shuf(W).slice(0,3).join(', ');$('snew').onclick=story;
+const story=()=>$('story').textContent=shuf(W).slice(0,3).join(', ');$('snew').onclick=story;$('stold').onclick=()=>{story();trUp('story')};
 
 /* Sudoku */
 const peers=Array.from({length:81},(_,i)=>{const r=i/9|0,c=i%9;return[...Array(81).keys()].filter(j=>{const y=j/9|0,x=j%9;return j!=i&&(y==r||x==c||((y/3|0)==(r/3|0)&&(x/3|0)==(c/3|0)))})});
@@ -500,6 +539,62 @@ const PK=[
 ["Welche Weltreligionen haben die meisten Anhänger?", "Christentum, Islam, Hinduismus und Buddhismus. Viele Menschen gehören keiner Religion an."],
 ["Warum bestimmt GPS deine Position?", "Dein Gerät misst, wie lange Signale von mindestens vier Satelliten brauchen, und berechnet daraus Ort und Zeit."],
 ["Wie entschuldigst du dich gut?", "Sag, was du falsch gemacht hast, ohne „aber“, erkenne die Folgen an und mach es wieder gut."]];
+/* Denkfragen nur für Karten, bei denen Weiterdenken etwas bringt, nicht bei reinen Fakten */
+const TQ={
+"Warum löschst du brennendes Fett nie mit Wasser?": "Warum erstickt der Deckel das Feuer?",
+"Warum ist Kohlenmonoxid so gefährlich?": "Wo in deinem Alltag könnte es entstehen?",
+"Wo bist du bei Gewitter sicher?": "Warum schützt gerade ein geschlossenes Auto?",
+"Warum brauchen wir Schlaf?": "Woran merkst du selbst, dass dir Schlaf fehlt?",
+"Wie funktioniert eine Impfung?": "Warum schützt eine Impfung manchmal auch Menschen, die nicht geimpft sind?",
+"Wogegen helfen Antibiotika, wogegen nicht?": "Was passiert, wenn man sie zu oft oder unnötig nimmt?",
+"Was ist ein Hormon?": "Wie unterscheidet sich ein Hormonsignal von einem Nervensignal?",
+"Was sagt der Energieerhaltungssatz?": "Wohin geht die Energie, wenn ein Auto bremst?",
+"Was ist Entropie, einfach gesagt?": "Warum räumt sich ein Zimmer nie von selbst auf?",
+"Was ist Schwerkraft?": "Warum schweben Astronauten in der Raumstation, obwohl die Erde sie noch anzieht?",
+"Was ist der Unterschied zwischen Masse und Gewicht?": "Was würde eine Waage auf dem Mond anzeigen, und was bliebe gleich?",
+"Was ist Feuer, und was braucht es?": "Welche der drei Zutaten nimmt man beim Löschen jeweils weg?",
+"Warum schwimmt Eis auf Wasser?": "Was würde mit Fischen passieren, wenn Seen von unten zufrören?",
+"Warum gibt es Jahreszeiten?": "Warum kann es nicht am Abstand zur Sonne liegen?",
+"Was verursacht Ebbe und Flut?": "Warum gibt es an den meisten Küsten zweimal am Tag Flut?",
+"Was ist Plattentektonik?": "Warum passen Südamerika und Afrika fast wie Puzzleteile zusammen?",
+"Was ist der Treibhauseffekt?": "Warum ist er zugleich lebenswichtig und ein Problem?",
+"Warum erwärmt sich das Klima heute?": "Woher weiß man, dass es nicht einfach an der Sonne liegt?",
+"Was ist Evolution durch natürliche Auslese?": "Warum ist „der Stärkste überlebt“ eine schlechte Zusammenfassung?",
+"Was ist Photosynthese?": "Wie viel von deinem letzten Essen geht letztlich auf Sonnenlicht zurück?",
+"Was ist ein Ökosystem?": "Was könnte passieren, wenn eine einzige Art daraus verschwindet?",
+"Was bedeutet Artenvielfalt für uns?": "Warum ist ein Feld mit nur einer Pflanzenart anfälliger?",
+"Was ist der Unterschied zwischen Korrelation und Ursache?": "Welche Schlagzeile aus letzter Zeit verwechselt beides?",
+"Was ist exponentielles Wachstum?": "Warum unterschätzen wir es so leicht?",
+"Was ist der Unterschied zwischen Durchschnitt und Median?": "Welcher Wert beschreibt Einkommen besser, und warum?",
+"Wie funktioniert die wissenschaftliche Methode?": "Woran erkennst du eine Behauptung, die sich gar nicht prüfen lässt?",
+"Was ist der Bestätigungsfehler?": "Bei welcher deiner Überzeugungen könnte er gerade wirken?",
+"Wie prüfst du, ob eine Nachricht stimmt?": "Welche Nachricht hast du zuletzt ungeprüft geglaubt?",
+"Was ist der Unterschied zwischen Prozent und Prozentpunkten?": "Wer hat etwas davon, beides zu verwechseln?",
+"Was veränderte die Landwirtschaft vor rund 12.000 Jahren?": "Was ging für die Menschen dabei vielleicht auch verloren?",
+"Warum war der Buchdruck so folgenreich?": "Worin ähnelt das Internet dem Buchdruck, worin nicht?",
+"Was war die Aufklärung?": "Welche ihrer Ideen hältst du heute für selbstverständlich?",
+"Was war die Industrielle Revolution?": "Welche Umwälzung heute ist damit vergleichbar?",
+"Was war der Kolonialismus?": "Woran erkennst du seine Folgen heute noch?",
+"Was war der Kalte Krieg?": "Warum kam es trotz so vieler Waffen nicht zum direkten Krieg zwischen beiden Mächten?",
+"Was ist Gewaltenteilung, und wozu dient sie?": "Was könnte passieren, wenn eine der drei Gewalten wegfällt?",
+"Was macht eine Demokratie aus?": "Warum reichen Wahlen allein nicht aus?",
+"Was ist ein Rechtsstaat?": "Warum ist es wichtig, dass Gesetze auch für die Regierung gelten?",
+"Was bedeutet Unschuldsvermutung?": "Warum gilt sie auch dann, wenn alle jemanden für schuldig halten?",
+"Warum rechnen Computer mit 0 und 1?": "Wie könnte man mit nur zwei Zeichen einen Buchstaben darstellen?",
+"Was ist ein Algorithmus?": "Welchen Ablauf in deinem Alltag könntest du als Algorithmus aufschreiben?",
+"Was tut Verschlüsselung?": "Wo hast du sie heute schon benutzt, ohne es zu merken?",
+"Was macht maschinelles Lernen?": "Warum kann ein System unfair werden, obwohl niemand das wollte?",
+"Warum bestimmt GPS deine Position?": "Warum reichen drei Satelliten in der Praxis nicht?",
+"Was ist der Zinseszins?": "Warum macht früh anfangen mehr aus als viel einzahlen?",
+"Was ist Inflation?": "Wem nützt sie, und wem schadet sie?",
+"Wie bestimmen Angebot und Nachfrage den Preis?": "Wo funktioniert das deiner Meinung nach schlecht?",
+"Was bedeutet Diversifikation?": "Wo außer beim Geld ist das ein guter Rat?",
+"Was ist aktives Zuhören?": "Wem könntest du beim nächsten Gespräch so zuhören?",
+"Was ist die Goldene Regel?": "Wann passt sie nicht, weil andere etwas anderes wollen als du?",
+"Wie entschuldigst du dich gut?": "Warum macht ein „aber“ die Entschuldigung kaputt?"
+},DMAX=5;
+const denk=c=>c.t!=null?c.t:TQ[c.q]||'';
+let kT=null;
 let kQ=[],kOpen=false,kEd=null,kDel=null;
 const newLeft=()=>NEU-(S.nd.d==key()?S.nd.n:0);
 const due=()=>{const t=key();return[...S.cards.filter(c=>!c.f&&c.due<=t),...S.cards.filter(c=>c.f).slice(0,Math.max(0,newLeft()))]};
@@ -508,7 +603,8 @@ const kn2=n=>n==1?'1 Karte':n+' Karten';
 function kSync(){const d=due(),ids=new Set(d.map(c=>c.id)),cur=kQ[0];kQ=kQ.filter(i=>ids.has(i));const have=new Set(kQ);kQ.push(...shuf(d.filter(c=>!have.has(c.id)).map(c=>c.id)));if(kQ[0]!=cur)kOpen=false}
 function kDraw(){kSync();const n=S.cards.length,c=S.cards.find(c=>c.id==kQ[0]);
  $('kstat').textContent=n?`${kn2(n)}, davon ${S.cards.filter(c=>c.s>2).length} gefestigt. Heute noch offen: ${kQ.length}.`:'';
- if(c)$('kbox').innerHTML=`<div class="card"><div>${esc(c.q)}</div>${kOpen?`<div class="an">${esc(c.a)}</div>`:''}</div>`+(kOpen?`<div class="duo"><button data-k="0">Nicht gewusst</button><button class="go" data-k="1">Gewusst</button></div>`:'<button class="go one" data-k="o">Antwort zeigen</button>');
+ if(kT)$('kbox').innerHTML=`<div class="card"><div class="soft" style="font-size:16px">Gewusst. Denk noch kurz weiter:</div><div>${esc(kT)}</div></div><button class="go one" data-k="w">Weiter</button>`;
+ else if(c)$('kbox').innerHTML=`<div class="card"><div>${esc(c.q)}</div>${kOpen?`<div class="an">${esc(c.a)}</div>`:''}</div>`+(kOpen?`<div class="duo"><button data-k="0">Nicht gewusst</button><button class="go" data-k="1">Gewusst</button></div>`:'<button class="go one" data-k="o">Antwort zeigen</button>');
  else{const fr=S.cards.filter(c=>c.f).length,nx=S.cards.filter(c=>!c.f).map(c=>c.due).sort()[0];
   $('kbox').innerHTML=n?`<p class="win">Für heute ist alles wiederholt.</p><p>${nx?`Nächste Wiederholung ${tage(nx)}: ${kn2(S.cards.filter(c=>!c.f&&c.due==nx).length)}.`:''}${fr?` ${kn2(fr)} ${fr==1?'wartet':'warten'} noch als neu und ${fr==1?'kommt':'kommen'} ab morgen dazu.`:''}</p>`:'<div class="card"><div>Hier wiederholst du, was du wirklich behalten willst.</div><div class="an" style="font-size:17px">Füge unten das fertige Paket hinzu oder leg deine erste eigene Karte an.</div></div>'}
  const have=S.cards.filter(c=>c.p).length;kArm=false;
@@ -520,16 +616,17 @@ $('kpk').onclick=e=>{if(e.target.id!='kpa')return;for(const[q,a]of PK)if(kAdd(q,
 $('kpd').onclick=()=>{if(!kArm){kArm=true;$('kpd').textContent='Wirklich entfernen? Der Lernstand geht verloren.';return}S.cards=S.cards.filter(c=>!c.p);kForm();save();kDraw();today()};
 function kList(){const q=$('ks').value.toLowerCase(),a=S.cards.filter(c=>(c.q+' '+c.a).toLowerCase().includes(q)).reverse();
  $('kls').innerHTML=a.slice(0,50).map(c=>`<div class="kl"><div><b>${esc(c.q)}</b>\n${esc(c.a)}<small>${c.f?'neu':'wieder '+tage(c.due)}</small></div><button data-e="${c.id}">Ändern</button><button data-d="${c.id}">Löschen</button></div>`).join('')+(a.length>50?`<p class="soft">${a.length-50} weitere, nutze die Suche.</p>`:a.length?'':`<p class="soft">${q?'Nichts gefunden.':'Noch keine Karten.'}</p>`)}
-$('kbox').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const c=S.cards.find(c=>c.id==kQ[0]);if(!c)return;
+$('kbox').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(k=='w'){kT=null;kDraw();$('kbox').querySelector('.go')?.focus({preventScroll:true});return}const c=S.cards.find(c=>c.id==kQ[0]);if(!c)return;
  if(k=='o')kOpen=true;else{if(c.f){c.f=false;S.nd=S.nd.d==key()?{d:key(),n:S.nd.n+1}:{d:key(),n:1}}
-  if(k=='1'){c.s=Math.min(5,c.s+1);c.due=back(-IV[c.s]);kQ.shift()}else{c.s=-1;c.due=key();kQ.push(kQ.shift())}kOpen=false;save();if(!due().length)tick('karten');else today()}
+  if(k=='1'){const dn=S.dn.d==key()?S.dn.n:0;if(S.dk&&denk(c)&&dn<DMAX){kT=denk(c);S.dn={d:key(),n:dn+1}}c.s=Math.min(5,c.s+1);c.due=back(-IV[c.s]);kQ.shift()}else{c.s=-1;c.due=key();kQ.push(kQ.shift())}kOpen=false;save();if(!due().length)tick('karten');else today()}
  kDraw();$('kbox').querySelector('.go')?.focus({preventScroll:true})};
 const kAdd=(q,a)=>{if(S.cards.some(c=>c.q==q&&c.a==a))return 0;S.cards.push({id:Math.max(0,...S.cards.map(c=>c.id))+1,q,a,s:-1,due:key(),f:true});return 1};
-const kForm=c=>{kEd=c?c.id:null;$('kft').textContent=c?'Karte ändern':'Neue Karte';$('kx').hidden=!c;$('krl').hidden=!!c;$('kq').value=c?c.q:S.dr.q;$('ka').value=c?c.a:S.dr.a};
+const kForm=c=>{kEd=c?c.id:null;$('kft').textContent=c?'Karte ändern':'Neue Karte';$('kx').hidden=!c;$('krl').hidden=!!c;$('kq').value=c?c.q:S.dr.q;$('ka').value=c?c.a:S.dr.a;$('kt').value=c?denk(c):''};
 $('kf').oninput=()=>{if(!kEd){S.dr={q:$('kq').value,a:$('ka').value};save()}};
 $('kf').onsubmit=e=>{e.preventDefault();const q=$('kq').value.trim(),a=$('ka').value.trim();if(!q||!a){$('kmsg').textContent='Bitte Frage und Antwort ausfüllen.';return}
- if(kEd){const c=S.cards.find(c=>c.id==kEd);if(c){c.q=q;c.a=a}$('kmsg').textContent='Geändert.'}else{const n=kAdd(q,a)+($('kr').checked&&q!=a?kAdd(a,q):0);S.dr={q:'',a:''};$('kmsg').textContent=n?(n==1?'Karte gespeichert.':'Zwei Karten gespeichert.'):'Diese Karte gibt es schon.'}
+ if(kEd){const c=S.cards.find(c=>c.id==kEd);if(c){c.q=q;c.a=a;c.t=$('kt').value.trim()}$('kmsg').textContent='Geändert.'}else{const neu=kAdd(q,a),t=$('kt').value.trim();if(neu&&t)S.cards.at(-1).t=t;const n=neu+($('kr').checked&&q!=a?kAdd(a,q):0);S.dr={q:'',a:''};$('kmsg').textContent=n?(n==1?'Karte gespeichert.':'Zwei Karten gespeichert.'):'Diese Karte gibt es schon.'}
  save();kForm();kDraw();today();$('kq').focus({preventScroll:true})};
+$('dk').onchange=e=>{S.dk=e.target.checked;save()};
 $('kx').onclick=()=>{kForm();$('kmsg').textContent=''};$('ks').oninput=kList;
 $('kls').onclick=e=>{const d=e.target.dataset;if(d.e){kForm(S.cards.find(c=>c.id==d.e));$('kmsg').textContent='';$('kft').scrollIntoView();$('kq').focus({preventScroll:true})}
  if(d.d){const i=S.cards.findIndex(c=>c.id==d.d);kDel=[i,S.cards[i]];S.cards.splice(i,1);if(kEd==d.d)kForm();save();kDraw();today();$('kund').innerHTML='Karte gelöscht. <button id="kub">Rückgängig</button>';$('kub').onclick=()=>{S.cards.splice(kDel[0],0,kDel[1]);$('kund').textContent='';save();kDraw();today()};show($('kund'))}};
@@ -567,13 +664,13 @@ $('bout').onclick=async()=>{$('bak').value=pack();try{await navigator.clipboard.
 $('bin').onclick=()=>{bAsk($('bak').value);$('bmsg').scrollIntoView({block:'center'})};
 
 /* Start */
-function all(){$('start').value=S.start;habL();$('hmsg').textContent='';gForm();$('gmsg').textContent='';$('old').hidden=!oldT();sel=-1;und=[];placed='';today();rtShow();mNew();nLv();pal();story();S.sud?(sud(),sStat()):sudNew(40);S.non?nonS():nonNew(8);kQ=[];kOpen=false;$('kund').textContent='';kForm();kDraw()}
-function route(){const v=['heute','test','training','raetsel','lernen'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'heute';rtStop();nStop();
- for(const x of v)$('s-'+x).hidden=x!=h;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h=='heute')today();if(h=='lernen')kDraw();scrollTo(0,0)}
+function all(){$('start').value=S.start;habL();$('hmsg').textContent='';gForm();$('gmsg').textContent='';$('old').hidden=!oldT();sel=-1;und=[];placed='';today();rtShow();mNew();nLv();pal();story();S.sud?(sud(),sStat()):sudNew(40);S.non?nonS():nonNew(8);kQ=[];kOpen=false;kT=null;$('dk').checked=S.dk;$('kund').textContent='';kForm();kDraw()}
+function route(){const v=['heute','test','training','raetsel','lernen'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'heute';rtStop();nStop();tpStop();
+ for(const x of v)$('s-'+x).hidden=x!=h;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h=='heute')today();kT=null;if(h=='lernen')kDraw();scrollTo(0,0)}
 try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
 window.claude?.hot?.snapshot?.(()=>S);
 const boot=d=>{if(isO(d)&&isO(d.log))S=clean(d);all();route();addEventListener('hashchange',route);
- let seen=key();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key()!=seen){seen=key();today();kDraw()}})};
+ let seen=key();document.addEventListener('visibilitychange',()=>{if(document.hidden&&tp)tpStop('Pause. Dein Stand ist gespeichert.');if(!document.hidden&&key()!=seen){seen=key();today();kDraw()}})};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.()</script></body></html>
