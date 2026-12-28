@@ -82,7 +82,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 13px;border-r
  <input type="file" id="bfile" accept=".json,.txt,application/json,text/plain" hidden aria-label="Sicherungsdatei wählen">
  <div id="bask" aria-live="polite"></div><p id="bmsg" aria-live="polite"></p>
  <details id="btxt" class="how"><summary>Lieber als Text</summary><label>Sicherungstext<textarea id="bak"></textarea></label><div class="row"><button id="bout">Text erstellen und kopieren</button><button id="bin">Aus Text laden</button></div></details></details>
- <p class="soft" style="font-size:14px">Version 2.2</p>
+ <p class="soft" style="font-size:14px">Version 2.3</p>
 </section>
 
 <section id="s-test" hidden>
@@ -272,6 +272,7 @@ function clean(o){const s=base();if(!isO(o))return s;
  if(isO(o.sud)&&n9(o.sud.g)&&n9(o.sud.v)&&n9(o.sud.a))s.sud={g:o.sud.g,v:o.sud.v,a:o.sud.a,n:Array.from({length:81},(_,i)=>Array.isArray(o.sud.n?.[i])?o.sud.n[i].filter(Number.isInteger):[])};
  const q=o.non;if(isO(q)&&[5,8,10].includes(q.n)&&[q.p,q.v].every(a=>Array.isArray(a)&&a.length==q.n*q.n&&a.every(x=>[0,1,2].includes(x))))s.non={n:q.n,p:q.p,v:q.v};
  if(Array.isArray(o.cards))s.cards=o.cards.filter(c=>isO(c)&&typeof c.q=='string'&&typeof c.a=='string').map((c,i)=>({id:i+1,q:c.q,a:c.a,s:Math.round(num(c.s,-1,5,-1)),due:isD(c.due)?c.due:key(),f:!!c.f,p:c.p?1:0,...(typeof c.t=='string'?{t:c.t}:{})}));
+ for(const c of s.cards){const u=c.p&&Object.hasOwn(PNEU,c.q)&&PNEU[c.q];if(u&&u[0]==c.a){c.q=u[1];c.a=u[2]}}
  if(isO(o.tp))s.tp={ms:num(o.tp.ms,50,1500,500),l:Math.round(num(o.tp.l,1,3,1)),run:num(o.tp.run,0,1,0),h:Array.isArray(o.tp.h)?o.tp.h.filter(x=>isO(x)&&isD(x.d)).map(x=>({d:x.d,ms:num(x.ms,50,1500,500),l:Math.round(num(x.l,1,3,1))})).slice(-400):[]};
  s.dk=o.dk!==false;if(isO(o.dn)&&isD(o.dn.d))s.dn={d:o.dn.d,n:num(o.dn.n,0,999,0)};
  if(isO(o.nd)&&isD(o.nd.d))s.nd={d:o.nd.d,n:num(o.nd.n,0,999,0)};
@@ -478,8 +479,8 @@ const PK=[
 ["Woraus besteht ein Atom?", "Aus einem Kern mit Protonen und meist Neutronen, umgeben von Elektronen."],
 ["Wie alt sind Universum und Erde?", "Das Universum etwa 13,8 Milliarden Jahre, die Erde etwa 4,5 Milliarden Jahre."],
 ["Was ist Evolution durch natürliche Auslese?", "Lebewesen unterscheiden sich erblich. Wer besser zur Umwelt passt, hat im Schnitt mehr Nachkommen, und seine Merkmale werden häufiger."],
-["Was ist der Unterschied zwischen Korrelation und Ursache?", "Zwei Dinge können zusammen auftreten, ohne dass eins das andere bewirkt. Oft steckt etwas Drittes dahinter."],
-["Was veränderte die Landwirtschaft vor rund 12.000 Jahren?", "Menschen wurden sesshaft und erzeugten Vorräte. Daraus entstanden Dörfer, Städte und Arbeitsteilung."],
+["Was ist der Unterschied zwischen Korrelation und Ursache?", "Korrelation heißt: Zwei Dinge treten gemeinsam auf. Ursache heißt: Das eine bewirkt das andere. Gemeinsames Auftreten allein beweist keine Ursache."],
+["Wie veränderte die Landwirtschaft ab vor rund 12.000 Jahren das Leben der Menschen?", "Viele wurden sesshaft, erzeugten Vorräte und lebten in größeren Gruppen. Nach und nach entstanden Dörfer, Arbeitsteilung und später Städte."],
 ["Was ist Gewaltenteilung, und wozu dient sie?", "Gesetzgebung, Regierung und Gerichte sind getrennt und kontrollieren einander. Das soll Machtmissbrauch verhindern."],
 ["Was ist elektrischer Strom?", "Die gerichtete Bewegung elektrischer Ladung, im Kabel meist von Elektronen."],
 ["Was ist der Zinseszins?", "Zinsen bringen selbst wieder Zinsen. Das lässt Erspartes wachsen, Schulden aber auch."],
@@ -487,24 +488,24 @@ const PK=[
 ["Was macht das Herz?", "Es pumpt Blut durch Lunge und Körper und verteilt so Sauerstoff und Nährstoffe. Es schlägt rund 100.000 Mal am Tag."],
 ["Was sagt der Energieerhaltungssatz?", "Energie entsteht nicht aus dem Nichts und verschwindet nicht. Sie wird nur umgewandelt."],
 ["Warum gibt es Jahreszeiten?", "Weil die Erdachse geneigt ist. Dadurch bekommt jede Halbkugel im Lauf des Jahres unterschiedlich viel Sonne."],
-["Was ist DNA?", "Das Molekül mit der Erbinformation. Ihre vier Bausteine A, T, C und G bilden den Bauplan für Eiweiße."],
-["Was ist exponentielles Wachstum?", "Etwas wächst immer um denselben Faktor. Es beginnt unscheinbar und wird dann sehr schnell riesig."],
+["Was ist DNA?", "Das Molekül mit der Erbinformation. Die Reihenfolge ihrer vier Bausteine A, T, C und G enthält unter anderem die Baupläne für Eiweiße."],
+["Was ist exponentielles Wachstum?", "Etwas vervielfacht sich in gleichen Zeitabständen immer um denselben Faktor, zum Beispiel jede Woche doppelt so viel. Es beginnt unscheinbar und wird dann sehr schnell riesig."],
 ["Wo entstand eine der ersten Schriften?", "In Mesopotamien, im heutigen Irak: die Keilschrift, vor gut 5.000 Jahren."],
 ["Was macht eine Demokratie aus?", "Freie und faire Wahlen, Grundrechte, unabhängige Gerichte, freie Medien und die Möglichkeit, eine Regierung abzuwählen."],
-["Wie hängen Spannung, Strom und Widerstand zusammen?", "Ohmsches Gesetz: U = R × I. Mehr Spannung bedeutet bei gleichem Widerstand mehr Strom."],
-["Was ist Inflation?", "Das allgemeine Preisniveau steigt, und Geld verliert an Kaufkraft."],
+["Wie hängen Spannung, Strom und Widerstand zusammen?", "Spannung treibt den Strom an, Widerstand bremst ihn: Strom = Spannung ÷ Widerstand (U = R × I). Wie beim Wasserschlauch: mehr Druck, mehr Durchfluss; engere Stelle, weniger Durchfluss."],
+["Was ist Inflation?", "Die Preise steigen über längere Zeit und im Durchschnitt. Für dasselbe Geld bekommst du also weniger."],
 ["Wie schnell und wie tief drückst du bei der Herzdruckmassage (Erwachsene)?", "100 bis 120 Mal pro Minute, 5 bis 6 cm tief, in der Mitte des Brustkorbs."],
 ["Warum brauchen wir Schlaf?", "Er festigt Erinnerungen, erholt Körper und Gehirn und stärkt das Immunsystem. Die meisten Erwachsenen brauchen etwa 7 bis 9 Stunden."],
-["Was ist Entropie, einfach gesagt?", "Ein Maß dafür, wie viele Anordnungen möglich sind. In einem abgeschlossenen System nimmt sie nicht ab, deshalb wird Kaffee von selbst kalt."],
-["Was ist ein Stern?", "Eine riesige, leuchtende Gaskugel, die in ihrem Inneren Wasserstoff zu Helium verschmilzt. Die Sonne ist einer."],
+["Was ist Entropie, einfach gesagt?", "Ein Maß dafür, auf wie viele Arten die Teilchen eines Systems angeordnet sein können. Insgesamt nimmt sie nie von selbst ab. Deshalb verteilt sich die Wärme des Kaffees im Raum und kommt nicht von allein zurück."],
+["Was ist ein Stern?", "Eine riesige, leuchtende Kugel aus heißem Gas. Die meiste Zeit seines Lebens verschmilzt er im Inneren Wasserstoff zu Helium. Die Sonne ist einer."],
 ["Was ist Photosynthese?", "Pflanzen machen aus Licht, Wasser und CO₂ Zucker und geben dabei Sauerstoff ab."],
 ["Was sagt der Satz des Pythagoras?", "Im rechtwinkligen Dreieck gilt a² + b² = c². Dabei ist c die Seite gegenüber dem rechten Winkel."],
-["Warum war der Buchdruck so folgenreich?", "Wissen ließ sich billig vervielfältigen. In Europa setzte sich Gutenbergs Verfahren ab etwa 1450 durch."],
+["Warum war der Buchdruck so folgenreich?", "Texte ließen sich schnell und viel billiger vervielfältigen, dadurch verbreiteten sich Wissen und neue Ideen. In Europa begann das um 1450 mit Gutenberg."],
 ["Was sind Menschenrechte?", "Rechte, die jedem Menschen von Geburt an zustehen. Die UN erklärte sie 1948 in 30 Artikeln."],
-["Wie entsteht der meiste Strom im Kraftwerk?", "Eine Turbine dreht einen Generator, und der wandelt Bewegung durch Induktion in Strom um. Solarzellen kommen ohne Drehung aus."],
+["Wie erzeugen die meisten Kraftwerke Strom?", "Dampf, Wasser oder Wind dreht eine Turbine, und die treibt einen Generator an. Er wandelt Bewegung durch Induktion in Strom um. Solarzellen kommen ohne Drehung aus."],
 ["Wie bestimmen Angebot und Nachfrage den Preis?", "Wollen viele etwas Knappes, steigt der Preis. Gibt es viel davon und wenige wollen es, sinkt er."],
 ["Jemand ist bewusstlos, atmet aber normal. Was tust du?", "In die stabile Seitenlage bringen, 112 rufen und die Atmung weiter kontrollieren."],
-["Wie funktioniert eine Impfung?", "Sie zeigt dem Immunsystem einen harmlosen Teil oder Bauplan des Erregers. Bei echtem Kontakt reagiert es dann schneller."],
+["Wie funktioniert eine Impfung?", "Sie macht das Immunsystem mit einem Erreger bekannt, etwa durch abgeschwächte Erreger, Teile davon oder deren Bauplan. Bei echtem Kontakt reagiert es dann schneller."],
 ["Was ist Schwerkraft?", "Massen ziehen einander an. Nach Einstein, weil Masse und Energie die Raumzeit krümmen."],
 ["Wie heißen die acht Planeten, von innen nach außen?", "Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus, Neptun."],
 ["Was ist eine Zelle?", "Die kleinste lebende Einheit. Alle bekannten Lebewesen bestehen aus einer oder mehreren Zellen."],
@@ -518,24 +519,24 @@ const PK=[
 ["Wie schnell ist Licht im Vakuum?", "Rund 300.000 Kilometer pro Sekunde. Nichts überträgt Information schneller."],
 ["Was verursacht Ebbe und Flut?", "Vor allem die Anziehungskraft des Mondes, dazu die der Sonne."],
 ["Stammt der Mensch vom Schimpansen ab?", "Nein. Beide haben gemeinsame Vorfahren, die vor grob 6 bis 7 Millionen Jahren lebten."],
-["Was ist der Unterschied zwischen Durchschnitt und Median?", "Der Durchschnitt teilt die Summe auf alle auf. Der Median ist der Wert in der Mitte und reagiert kaum auf Ausreißer."],
-["Was geschah in der Französischen Revolution ab 1789?", "Das Volk stürzte die Königsherrschaft. Ideen von Freiheit, Gleichheit und Menschenrechten verbreiteten sich in Europa."],
+["Was ist der Unterschied zwischen Durchschnitt und Median?", "Durchschnitt: alles zusammenzählen und durch die Anzahl teilen. Median: alle Werte sortieren und den mittleren nehmen. Er reagiert kaum auf Ausreißer."],
+["Was geschah in der Französischen Revolution ab 1789?", "Die absolute Macht des Königs endete, 1792 wurde Frankreich Republik. Es folgte auch eine Zeit des Terrors. Ideen wie Freiheit, Gleichheit und Menschenrechte prägten Europa."],
 ["Was ist ein Rechtsstaat?", "Ein Staat, der selbst an Recht und Gesetz gebunden ist und dessen Handeln Gerichte überprüfen können."],
-["Was ist ein Algorithmus?", "Eine eindeutige Schritt-für-Schritt-Anleitung, die ein Problem löst, wie ein genaues Rezept."],
-["Wie findest du ohne Kompass grob nach Süden (Nordhalbkugel)?", "Die Sonne steht mittags etwa im Süden. Nachts zeigt der Polarstern nach Norden, Süden liegt gegenüber."],
+["Was ist ein Algorithmus?", "Eine eindeutige Schritt-für-Schritt-Anleitung, um eine Aufgabe zu lösen, wie ein sehr genaues Rezept."],
+["Wie findest du in Europa ohne Kompass grob nach Süden?", "Die Sonne steht mittags etwa im Süden, in Deutschland zur Sommerzeit gegen 13 Uhr. Nachts zeigt der Polarstern nach Norden, Süden liegt gegenüber."],
 ["Wie stoppst du eine starke Blutung?", "Fest und dauerhaft direkt auf die Wunde drücken, Druckverband anlegen, 112 rufen."],
 ["Wogegen helfen Antibiotika, wogegen nicht?", "Gegen Bakterien, nicht gegen Viren wie bei Erkältung oder Grippe."],
 ["Was bedeutet E = mc²?", "Masse und Energie sind gleichwertig. Schon wenig Masse entspricht enorm viel Energie."],
-["Was ist Plattentektonik?", "Die Erdkruste besteht aus Platten, die sich langsam bewegen. Daraus entstehen Gebirge, Erdbeben und viele Vulkane."],
+["Was ist Plattentektonik?", "Die feste Außenhülle der Erde, also die Kruste und der oberste Mantel, besteht aus Platten, die sich langsam bewegen. So entstehen Gebirge, die meisten Erdbeben und viele Vulkane."],
 ["Seit wann gibt es Homo sapiens, und wo entstand er?", "Seit rund 300.000 Jahren, in Afrika."],
 ["Wie funktioniert die wissenschaftliche Methode?", "Beobachten, eine prüfbare Vermutung aufstellen, testen, Ergebnisse offenlegen und die Vermutung notfalls verwerfen."],
 ["Was war die Industrielle Revolution?", "Der Übergang zu Maschinen und Fabriken, ab dem späten 18. Jahrhundert zuerst in Großbritannien, angetrieben von Kohle und Dampf."],
 ["Was bedeutet Unschuldsvermutung?", "Jeder gilt als unschuldig, bis seine Schuld in einem fairen Verfahren bewiesen ist."],
 ["Was ist das Internet?", "Ein weltweites Netz aus Netzen, das Daten in kleinen Paketen verschickt. Das Web ist nur ein Dienst darin."],
-["Wie machst du Wasser im Notfall keimfrei?", "Mindestens eine Minute sprudelnd kochen, über 2.000 Metern drei Minuten. Gegen Chemikalien hilft das nicht."],
-["Was tust du bei einer kleinen Verbrennung?", "Sofort unter fließendem, kühlem Wasser kühlen, am besten 20 Minuten. Kein Eis, keine Butter."],
+["Wie tötest du im Notfall Keime im Trinkwasser ab?", "Klares Wasser mindestens eine Minute sprudelnd kochen, über 2.000 Metern drei Minuten, dann abkühlen lassen. Gegen Chemikalien hilft das nicht."],
+["Was tust du bei einer kleinen Verbrennung?", "Stellen bis etwa Handflächengröße sofort unter fließendem, kühlem, nicht eiskaltem Wasser kühlen, bis der Schmerz nachlässt, etwa 10 bis 20 Minuten. Kein Eis, keine Butter. Bei größeren Verbrennungen 112 rufen."],
 ["Was sind die drei Hauptnährstoffe?", "Kohlenhydrate, Fette und Eiweiße."],
-["Was ist der Unterschied zwischen Masse und Gewicht?", "Masse ist die Menge an Materie und überall gleich. Gewicht ist die Kraft, mit der die Schwerkraft an ihr zieht."],
+["Was ist der Unterschied zwischen Masse und Gewicht?", "Masse sagt, wie viel Materie ein Körper hat, und ist überall gleich. Gewicht ist die Kraft, mit der die Schwerkraft an ihm zieht, und auf dem Mond kleiner."],
 ["Was ist der Treibhauseffekt?", "Gase wie Wasserdampf, CO₂ und Methan halten Wärme in der Atmosphäre. Ohne ihn wäre es im Mittel rund 33 °C kälter."],
 ["Was ist ein Ökosystem?", "Lebewesen und ihre Umwelt, die durch Stoffe und Energie miteinander verbunden sind, etwa ein Wald oder ein See."],
 ["Was ist der Bestätigungsfehler?", "Wir suchen und glauben eher, was zu unserer Meinung passt. Gegenmittel: gezielt nach Gegenbelegen suchen."],
@@ -547,32 +548,165 @@ const PK=[
 ["Was ist ein Hormon?", "Ein Botenstoff, der meist über das Blut Vorgänge im Körper steuert, zum Beispiel Insulin den Blutzucker."],
 ["Was ist das Periodensystem?", "Die Ordnung aller chemischen Elemente nach der Zahl ihrer Protonen. Elemente einer Spalte verhalten sich ähnlich."],
 ["Warum erwärmt sich das Klima heute?", "Vor allem, weil Menschen Kohle, Öl und Gas verbrennen und so CO₂ freisetzen."],
-["Warum sind Bestäuber so wichtig?", "Rund drei Viertel der wichtigsten Nutzpflanzenarten profitieren zumindest teilweise von Tieren wie Bienen."],
-["Wie prüfst du, ob eine Nachricht stimmt?", "Wer sagt das, woher weiß er es, und bestätigen es unabhängige Quellen?"],
+["Warum sind Bestäuber so wichtig?", "Sie tragen Pollen von Blüte zu Blüte, damit Früchte und Samen entstehen. Rund drei Viertel der wichtigsten Nahrungspflanzen hängen zumindest teilweise von ihnen ab."],
+["Wie prüfst du, ob eine Nachricht stimmt?", "Schau, wer sie verbreitet und worauf sie sich stützt, such die ursprüngliche Quelle und prüfe, ob unabhängige Medien dasselbe berichten."],
 ["Wann waren die beiden Weltkriege?", "Der Erste von 1914 bis 1918, der Zweite von 1939 bis 1945."],
 ["Was ist die Europäische Union?", "Ein Bund von 27 Staaten mit gemeinsamem Binnenmarkt und gemeinsamen Gesetzen in vielen Bereichen."],
 ["Was tut Verschlüsselung?", "Sie macht Daten für alle unlesbar, die den passenden Schlüssel nicht haben."],
 ["Was ist aktives Zuhören?", "Ganz bei der Person sein, nachfragen und in eigenen Worten wiedergeben, was du verstanden hast."],
 ["Warum ist Kohlenmonoxid so gefährlich?", "Man sieht und riecht es nicht, und es blockiert den Sauerstofftransport im Blut. Deshalb nie in Innenräumen grillen."],
 ["Warum ist Händewaschen so wirksam?", "Seife löst Fett und Schmutz samt Erregern von der Haut und unterbricht so Übertragungswege. Etwa 20 Sekunden genügen."],
-["Was ist Feuer, und was braucht es?", "Eine schnelle Oxidation, die Wärme und Licht abgibt. Sie braucht Brennstoff, Sauerstoff und Hitze."],
+["Was ist Feuer, und was braucht es?", "Eine schnelle Verbrennung, die Wärme und Licht abgibt. Sie braucht Brennstoff, Sauerstoff und genug Hitze zum Entzünden."],
 ["Wie funktioniert der Wasserkreislauf?", "Wasser verdunstet, bildet Wolken, fällt als Niederschlag und fließt über Flüsse und Grundwasser zurück zum Meer."],
 ["Was bedeutet Artenvielfalt für uns?", "Vielfältige Ökosysteme liefern Nahrung, sauberes Wasser und Medizin und verkraften Störungen meist besser."],
 ["Was bedeutet „Prozent“, und wie viel sind 20 % von 150?", "Prozent heißt „von hundert“. 20 % von 150 sind 30."],
-["Was war der Holocaust?", "Der Mord an etwa sechs Millionen Jüdinnen und Juden durch das nationalsozialistische Deutschland und seine Helfer."],
+["Was war der Holocaust?", "Der systematische Mord an etwa sechs Millionen Jüdinnen und Juden durch das nationalsozialistische Deutschland und seine Helfer. Auch Sinti und Roma und viele andere wurden verfolgt und ermordet."],
 ["Wie viele Menschen leben auf der Erde?", "Gut 8 Milliarden. Um 1800 war es etwa eine Milliarde."],
 ["Was macht maschinelles Lernen?", "Ein Programm findet Muster in Beispieldaten, statt feste Regeln zu bekommen. Es kann dabei auch Fehler und Vorurteile lernen."],
 ["Was ist die Goldene Regel?", "Behandle andere so, wie du selbst behandelt werden willst. Sie findet sich in vielen Kulturen und Religionen."],
 ["Wo bist du bei Gewitter sicher?", "In einem festen Gebäude oder geschlossenen Auto. Nicht unter Bäumen, auf freier Fläche oder im Wasser."],
 ["Was tun Nervenzellen?", "Sie leiten elektrische Signale weiter und geben sie meist über chemische Botenstoffe an andere Zellen ab."],
 ["Warum schwimmt Eis auf Wasser?", "Wasser dehnt sich beim Gefrieren aus und wird dadurch weniger dicht. So frieren Seen von oben zu."],
-["Woraus besteht die Luft?", "Etwa 78 % Stickstoff, 21 % Sauerstoff, knapp 1 % Argon und nur rund 0,04 % CO₂."],
+["Woraus besteht die Luft?", "Trockene Luft: etwa 78 % Stickstoff, 21 % Sauerstoff, knapp 1 % Argon und nur rund 0,04 % CO₂. Dazu kommt wechselnd viel Wasserdampf."],
 ["Wodurch starben die großen Dinosaurier aus?", "Vor allem durch einen Asteroideneinschlag vor 66 Millionen Jahren. Die Vögel sind ihre überlebenden Verwandten."],
-["Was ist der Unterschied zwischen Prozent und Prozentpunkten?", "Steigt ein Wert von 10 % auf 15 %, sind das 5 Prozentpunkte, aber 50 Prozent mehr."],
+["Was ist der Unterschied zwischen Prozent und Prozentpunkten?", "Prozentpunkte sind der Abstand zwischen zwei Prozentwerten, Prozent die Veränderung im Verhältnis zum Ausgangswert. Von 10 % auf 15 % sind es 5 Prozentpunkte, aber 50 Prozent mehr."],
 ["Was war der Kalte Krieg?", "Der Machtkampf zwischen den USA und der Sowjetunion samt Verbündeten, etwa 1947 bis 1991, mit atomarer Abschreckung."],
 ["Welche Weltreligionen haben die meisten Anhänger?", "Christentum, Islam, Hinduismus und Buddhismus. Viele Menschen gehören keiner Religion an."],
-["Warum bestimmt GPS deine Position?", "Dein Gerät misst, wie lange Signale von mindestens vier Satelliten brauchen, und berechnet daraus Ort und Zeit."],
+["Wie bestimmt GPS deine Position?", "Satelliten senden Signale mit genauer Uhrzeit. Aus deren Laufzeit berechnet dein Gerät den Abstand zu mindestens vier Satelliten und daraus den Ort. Der vierte gleicht die ungenaue Uhr im Gerät aus."],
 ["Wie entschuldigst du dich gut?", "Sag, was du falsch gemacht hast, ohne „aber“, erkenne die Folgen an und mach es wieder gut."]];
+/* Überarbeitete Karten: alte Frage -> [alte Antwort, neue Frage, neue Antwort]. Unveränderte Paketkarten werden beim Laden ersetzt, der Lernstand bleibt. */
+const PNEU={
+"Was tust du bei einer kleinen Verbrennung?": [
+"Sofort unter fließendem, kühlem Wasser kühlen, am besten 20 Minuten. Kein Eis, keine Butter.",
+"Was tust du bei einer kleinen Verbrennung?",
+"Stellen bis etwa Handflächengröße sofort unter fließendem, kühlem, nicht eiskaltem Wasser kühlen, bis der Schmerz nachlässt, etwa 10 bis 20 Minuten. Kein Eis, keine Butter. Bei größeren Verbrennungen 112 rufen."
+],
+"Wie funktioniert eine Impfung?": [
+"Sie zeigt dem Immunsystem einen harmlosen Teil oder Bauplan des Erregers. Bei echtem Kontakt reagiert es dann schneller.",
+"Wie funktioniert eine Impfung?",
+"Sie macht das Immunsystem mit einem Erreger bekannt, etwa durch abgeschwächte Erreger, Teile davon oder deren Bauplan. Bei echtem Kontakt reagiert es dann schneller."
+],
+"Was ist Entropie, einfach gesagt?": [
+"Ein Maß dafür, wie viele Anordnungen möglich sind. In einem abgeschlossenen System nimmt sie nicht ab, deshalb wird Kaffee von selbst kalt.",
+"Was ist Entropie, einfach gesagt?",
+"Ein Maß dafür, auf wie viele Arten die Teilchen eines Systems angeordnet sein können. Insgesamt nimmt sie nie von selbst ab. Deshalb verteilt sich die Wärme des Kaffees im Raum und kommt nicht von allein zurück."
+],
+"Was ist der Unterschied zwischen Masse und Gewicht?": [
+"Masse ist die Menge an Materie und überall gleich. Gewicht ist die Kraft, mit der die Schwerkraft an ihr zieht.",
+"Was ist der Unterschied zwischen Masse und Gewicht?",
+"Masse sagt, wie viel Materie ein Körper hat, und ist überall gleich. Gewicht ist die Kraft, mit der die Schwerkraft an ihm zieht, und auf dem Mond kleiner."
+],
+"Was ist Feuer, und was braucht es?": [
+"Eine schnelle Oxidation, die Wärme und Licht abgibt. Sie braucht Brennstoff, Sauerstoff und Hitze.",
+"Was ist Feuer, und was braucht es?",
+"Eine schnelle Verbrennung, die Wärme und Licht abgibt. Sie braucht Brennstoff, Sauerstoff und genug Hitze zum Entzünden."
+],
+"Was ist ein Stern?": [
+"Eine riesige, leuchtende Gaskugel, die in ihrem Inneren Wasserstoff zu Helium verschmilzt. Die Sonne ist einer.",
+"Was ist ein Stern?",
+"Eine riesige, leuchtende Kugel aus heißem Gas. Die meiste Zeit seines Lebens verschmilzt er im Inneren Wasserstoff zu Helium. Die Sonne ist einer."
+],
+"Was ist Plattentektonik?": [
+"Die Erdkruste besteht aus Platten, die sich langsam bewegen. Daraus entstehen Gebirge, Erdbeben und viele Vulkane.",
+"Was ist Plattentektonik?",
+"Die feste Außenhülle der Erde, also die Kruste und der oberste Mantel, besteht aus Platten, die sich langsam bewegen. So entstehen Gebirge, die meisten Erdbeben und viele Vulkane."
+],
+"Woraus besteht die Luft?": [
+"Etwa 78 % Stickstoff, 21 % Sauerstoff, knapp 1 % Argon und nur rund 0,04 % CO₂.",
+"Woraus besteht die Luft?",
+"Trockene Luft: etwa 78 % Stickstoff, 21 % Sauerstoff, knapp 1 % Argon und nur rund 0,04 % CO₂. Dazu kommt wechselnd viel Wasserdampf."
+],
+"Was ist DNA?": [
+"Das Molekül mit der Erbinformation. Ihre vier Bausteine A, T, C und G bilden den Bauplan für Eiweiße.",
+"Was ist DNA?",
+"Das Molekül mit der Erbinformation. Die Reihenfolge ihrer vier Bausteine A, T, C und G enthält unter anderem die Baupläne für Eiweiße."
+],
+"Warum sind Bestäuber so wichtig?": [
+"Rund drei Viertel der wichtigsten Nutzpflanzenarten profitieren zumindest teilweise von Tieren wie Bienen.",
+"Warum sind Bestäuber so wichtig?",
+"Sie tragen Pollen von Blüte zu Blüte, damit Früchte und Samen entstehen. Rund drei Viertel der wichtigsten Nahrungspflanzen hängen zumindest teilweise von ihnen ab."
+],
+"Was ist der Unterschied zwischen Korrelation und Ursache?": [
+"Zwei Dinge können zusammen auftreten, ohne dass eins das andere bewirkt. Oft steckt etwas Drittes dahinter.",
+"Was ist der Unterschied zwischen Korrelation und Ursache?",
+"Korrelation heißt: Zwei Dinge treten gemeinsam auf. Ursache heißt: Das eine bewirkt das andere. Gemeinsames Auftreten allein beweist keine Ursache."
+],
+"Was ist exponentielles Wachstum?": [
+"Etwas wächst immer um denselben Faktor. Es beginnt unscheinbar und wird dann sehr schnell riesig.",
+"Was ist exponentielles Wachstum?",
+"Etwas vervielfacht sich in gleichen Zeitabständen immer um denselben Faktor, zum Beispiel jede Woche doppelt so viel. Es beginnt unscheinbar und wird dann sehr schnell riesig."
+],
+"Was ist der Unterschied zwischen Durchschnitt und Median?": [
+"Der Durchschnitt teilt die Summe auf alle auf. Der Median ist der Wert in der Mitte und reagiert kaum auf Ausreißer.",
+"Was ist der Unterschied zwischen Durchschnitt und Median?",
+"Durchschnitt: alles zusammenzählen und durch die Anzahl teilen. Median: alle Werte sortieren und den mittleren nehmen. Er reagiert kaum auf Ausreißer."
+],
+"Wie prüfst du, ob eine Nachricht stimmt?": [
+"Wer sagt das, woher weiß er es, und bestätigen es unabhängige Quellen?",
+"Wie prüfst du, ob eine Nachricht stimmt?",
+"Schau, wer sie verbreitet und worauf sie sich stützt, such die ursprüngliche Quelle und prüfe, ob unabhängige Medien dasselbe berichten."
+],
+"Was ist der Unterschied zwischen Prozent und Prozentpunkten?": [
+"Steigt ein Wert von 10 % auf 15 %, sind das 5 Prozentpunkte, aber 50 Prozent mehr.",
+"Was ist der Unterschied zwischen Prozent und Prozentpunkten?",
+"Prozentpunkte sind der Abstand zwischen zwei Prozentwerten, Prozent die Veränderung im Verhältnis zum Ausgangswert. Von 10 % auf 15 % sind es 5 Prozentpunkte, aber 50 Prozent mehr."
+],
+"Was veränderte die Landwirtschaft vor rund 12.000 Jahren?": [
+"Menschen wurden sesshaft und erzeugten Vorräte. Daraus entstanden Dörfer, Städte und Arbeitsteilung.",
+"Wie veränderte die Landwirtschaft ab vor rund 12.000 Jahren das Leben der Menschen?",
+"Viele wurden sesshaft, erzeugten Vorräte und lebten in größeren Gruppen. Nach und nach entstanden Dörfer, Arbeitsteilung und später Städte."
+],
+"Warum war der Buchdruck so folgenreich?": [
+"Wissen ließ sich billig vervielfältigen. In Europa setzte sich Gutenbergs Verfahren ab etwa 1450 durch.",
+"Warum war der Buchdruck so folgenreich?",
+"Texte ließen sich schnell und viel billiger vervielfältigen, dadurch verbreiteten sich Wissen und neue Ideen. In Europa begann das um 1450 mit Gutenberg."
+],
+"Was geschah in der Französischen Revolution ab 1789?": [
+"Das Volk stürzte die Königsherrschaft. Ideen von Freiheit, Gleichheit und Menschenrechten verbreiteten sich in Europa.",
+"Was geschah in der Französischen Revolution ab 1789?",
+"Die absolute Macht des Königs endete, 1792 wurde Frankreich Republik. Es folgte auch eine Zeit des Terrors. Ideen wie Freiheit, Gleichheit und Menschenrechte prägten Europa."
+],
+"Was war der Holocaust?": [
+"Der Mord an etwa sechs Millionen Jüdinnen und Juden durch das nationalsozialistische Deutschland und seine Helfer.",
+"Was war der Holocaust?",
+"Der systematische Mord an etwa sechs Millionen Jüdinnen und Juden durch das nationalsozialistische Deutschland und seine Helfer. Auch Sinti und Roma und viele andere wurden verfolgt und ermordet."
+],
+"Wie hängen Spannung, Strom und Widerstand zusammen?": [
+"Ohmsches Gesetz: U = R × I. Mehr Spannung bedeutet bei gleichem Widerstand mehr Strom.",
+"Wie hängen Spannung, Strom und Widerstand zusammen?",
+"Spannung treibt den Strom an, Widerstand bremst ihn: Strom = Spannung ÷ Widerstand (U = R × I). Wie beim Wasserschlauch: mehr Druck, mehr Durchfluss; engere Stelle, weniger Durchfluss."
+],
+"Wie entsteht der meiste Strom im Kraftwerk?": [
+"Eine Turbine dreht einen Generator, und der wandelt Bewegung durch Induktion in Strom um. Solarzellen kommen ohne Drehung aus.",
+"Wie erzeugen die meisten Kraftwerke Strom?",
+"Dampf, Wasser oder Wind dreht eine Turbine, und die treibt einen Generator an. Er wandelt Bewegung durch Induktion in Strom um. Solarzellen kommen ohne Drehung aus."
+],
+"Was ist ein Algorithmus?": [
+"Eine eindeutige Schritt-für-Schritt-Anleitung, die ein Problem löst, wie ein genaues Rezept.",
+"Was ist ein Algorithmus?",
+"Eine eindeutige Schritt-für-Schritt-Anleitung, um eine Aufgabe zu lösen, wie ein sehr genaues Rezept."
+],
+"Warum bestimmt GPS deine Position?": [
+"Dein Gerät misst, wie lange Signale von mindestens vier Satelliten brauchen, und berechnet daraus Ort und Zeit.",
+"Wie bestimmt GPS deine Position?",
+"Satelliten senden Signale mit genauer Uhrzeit. Aus deren Laufzeit berechnet dein Gerät den Abstand zu mindestens vier Satelliten und daraus den Ort. Der vierte gleicht die ungenaue Uhr im Gerät aus."
+],
+"Was ist Inflation?": [
+"Das allgemeine Preisniveau steigt, und Geld verliert an Kaufkraft.",
+"Was ist Inflation?",
+"Die Preise steigen über längere Zeit und im Durchschnitt. Für dasselbe Geld bekommst du also weniger."
+],
+"Wie findest du ohne Kompass grob nach Süden (Nordhalbkugel)?": [
+"Die Sonne steht mittags etwa im Süden. Nachts zeigt der Polarstern nach Norden, Süden liegt gegenüber.",
+"Wie findest du in Europa ohne Kompass grob nach Süden?",
+"Die Sonne steht mittags etwa im Süden, in Deutschland zur Sommerzeit gegen 13 Uhr. Nachts zeigt der Polarstern nach Norden, Süden liegt gegenüber."
+],
+"Wie machst du Wasser im Notfall keimfrei?": [
+"Mindestens eine Minute sprudelnd kochen, über 2.000 Metern drei Minuten. Gegen Chemikalien hilft das nicht.",
+"Wie tötest du im Notfall Keime im Trinkwasser ab?",
+"Klares Wasser mindestens eine Minute sprudelnd kochen, über 2.000 Metern drei Minuten, dann abkühlen lassen. Gegen Chemikalien hilft das nicht."
+]
+};
 /* Denkfragen nur für Karten, bei denen Weiterdenken etwas bringt, nicht bei reinen Fakten */
 const TQ={
 "Warum löschst du brennendes Fett nie mit Wasser?": "Warum erstickt der Deckel das Feuer?",
@@ -597,14 +731,13 @@ const TQ={
 "Was ist Photosynthese?": "Wie viel von deinem letzten Essen geht letztlich auf Sonnenlicht zurück?",
 "Was ist ein Ökosystem?": "Was könnte passieren, wenn eine einzige Art daraus verschwindet?",
 "Was bedeutet Artenvielfalt für uns?": "Warum ist ein Feld mit nur einer Pflanzenart anfälliger?",
-"Was ist der Unterschied zwischen Korrelation und Ursache?": "Welche Schlagzeile aus letzter Zeit verwechselt beides?",
+"Was ist der Unterschied zwischen Korrelation und Ursache?": "Eisverkauf und Sonnenbrände steigen gemeinsam. Was steckt dahinter?",
 "Was ist exponentielles Wachstum?": "Warum unterschätzen wir es so leicht?",
 "Was ist der Unterschied zwischen Durchschnitt und Median?": "Welcher Wert beschreibt Einkommen besser, und warum?",
 "Wie funktioniert die wissenschaftliche Methode?": "Woran erkennst du eine Behauptung, die sich gar nicht prüfen lässt?",
 "Was ist der Bestätigungsfehler?": "Bei welcher deiner Überzeugungen könnte er gerade wirken?",
 "Wie prüfst du, ob eine Nachricht stimmt?": "Welche Nachricht hast du zuletzt ungeprüft geglaubt?",
-"Was ist der Unterschied zwischen Prozent und Prozentpunkten?": "Wer hat etwas davon, beides zu verwechseln?",
-"Was veränderte die Landwirtschaft vor rund 12.000 Jahren?": "Was ging für die Menschen dabei vielleicht auch verloren?",
+"Was ist der Unterschied zwischen Prozent und Prozentpunkten?": "Was klingt bei 10 % auf 15 % dramatischer, und wer würde diese Angabe wählen?",
 "Warum war der Buchdruck so folgenreich?": "Worin ähnelt das Internet dem Buchdruck, worin nicht?",
 "Was war die Aufklärung?": "Welche ihrer Ideen hältst du heute für selbstverständlich?",
 "Was war die Industrielle Revolution?": "Welche Umwälzung heute ist damit vergleichbar?",
@@ -618,14 +751,16 @@ const TQ={
 "Was ist ein Algorithmus?": "Welchen Ablauf in deinem Alltag könntest du als Algorithmus aufschreiben?",
 "Was tut Verschlüsselung?": "Wo hast du sie heute schon benutzt, ohne es zu merken?",
 "Was macht maschinelles Lernen?": "Warum kann ein System unfair werden, obwohl niemand das wollte?",
-"Warum bestimmt GPS deine Position?": "Warum reichen drei Satelliten in der Praxis nicht?",
-"Was ist der Zinseszins?": "Warum macht früh anfangen mehr aus als viel einzahlen?",
+"Was ist der Zinseszins?": "Warum lohnt es sich besonders, früh mit dem Sparen anzufangen?",
 "Was ist Inflation?": "Wem nützt sie, und wem schadet sie?",
 "Wie bestimmen Angebot und Nachfrage den Preis?": "Wo funktioniert das deiner Meinung nach schlecht?",
 "Was bedeutet Diversifikation?": "Wo außer beim Geld ist das ein guter Rat?",
 "Was ist aktives Zuhören?": "Wem könntest du beim nächsten Gespräch so zuhören?",
 "Was ist die Goldene Regel?": "Wann passt sie nicht, weil andere etwas anderes wollen als du?",
-"Wie entschuldigst du dich gut?": "Warum macht ein „aber“ die Entschuldigung kaputt?"
+"Wie entschuldigst du dich gut?": "Warum macht ein „aber“ die Entschuldigung kaputt?",
+"Wie veränderte die Landwirtschaft ab vor rund 12.000 Jahren das Leben der Menschen?": "Was ging für die Menschen dabei vielleicht auch verloren?",
+"Wie bestimmt GPS deine Position?": "Warum funktioniert GPS im Tunnel nicht?",
+"Wie hängen Spannung, Strom und Widerstand zusammen?": "Was passiert mit dem Strom, wenn du den Widerstand verdoppelst?"
 },DMAX=5;
 const denk=c=>c.t!=null?c.t:TQ[c.q]||'';
 let kT=null;
