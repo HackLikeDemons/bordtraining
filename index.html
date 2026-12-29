@@ -82,7 +82,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 13px;border-r
  <input type="file" id="bfile" accept=".json,.txt,application/json,text/plain" hidden aria-label="Sicherungsdatei wählen">
  <div id="bask" aria-live="polite"></div><p id="bmsg" aria-live="polite"></p>
  <details id="btxt" class="how"><summary>Lieber als Text</summary><label>Sicherungstext<textarea id="bak"></textarea></label><div class="row"><button id="bout">Text erstellen und kopieren</button><button id="bin">Aus Text laden</button></div></details></details>
- <p class="soft" style="font-size:14px">Version 2.5</p>
+ <p class="soft" style="font-size:14px">Version 2.6</p>
 </section>
 
 <section id="s-test" hidden>
@@ -568,7 +568,7 @@ const PK=[
 ["Wie bestimmen Angebot und Nachfrage den Preis?", "Wollen viele etwas Knappes, steigt der Preis. Gibt es viel davon und wenige wollen es, sinkt er."],
 ["Jemand ist bewusstlos, atmet aber normal. Was tust du?", "In die stabile Seitenlage bringen, 112 rufen und die Atmung weiter kontrollieren."],
 ["Wie funktioniert eine Impfung?", "Sie macht das Immunsystem mit einem Erreger bekannt, etwa durch abgeschwächte Erreger, Teile davon oder deren Bauplan. Bei echtem Kontakt reagiert es dann schneller."],
-["Was ist Schwerkraft?", "Massen ziehen einander an. Nach Einstein, weil Masse und Energie die Raumzeit krümmen."],
+["Was ist Schwerkraft?", "Die Anziehung zwischen Massen: Je mehr Masse und je näher, desto stärker. Einstein erklärt sie so: Masse und Energie krümmen die Raumzeit, und Körper folgen dieser Krümmung."],
 ["Wie heißen die acht Planeten, von innen nach außen?", "Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus, Neptun."],
 ["Was ist eine Zelle?", "Die kleinste lebende Einheit. Alle bekannten Lebewesen bestehen aus einer oder mehreren Zellen."],
 ["Was ist Pi?", "Das Verhältnis von Umfang zu Durchmesser jedes Kreises, etwa 3,14159."],
@@ -638,6 +638,7 @@ const PK=[
 ["Wie entschuldigst du dich gut?", "Sag, was du falsch gemacht hast, ohne „aber“, erkenne die Folgen an und mach es wieder gut."]];
 /* Überarbeitete Karten: alte Frage -> [alte Antwort, neue Frage, neue Antwort]. Unveränderte Paketkarten werden beim Laden ersetzt, der Lernstand bleibt. */
 const PNEU={
+"Was ist Schwerkraft?": ["Massen ziehen einander an. Nach Einstein, weil Masse und Energie die Raumzeit krümmen.", "Was ist Schwerkraft?", "Die Anziehung zwischen Massen: Je mehr Masse und je näher, desto stärker. Einstein erklärt sie so: Masse und Energie krümmen die Raumzeit, und Körper folgen dieser Krümmung."],
 "Was tust du bei einer kleinen Verbrennung?": [
 "Sofort unter fließendem, kühlem Wasser kühlen, am besten 20 Minuten. Kein Eis, keine Butter.",
 "Was tust du bei einer kleinen Verbrennung?",
