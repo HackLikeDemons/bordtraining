@@ -82,7 +82,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 13px;border-r
  <input type="file" id="bfile" accept=".json,.txt,application/json,text/plain" hidden aria-label="Sicherungsdatei wählen">
  <div id="bask" aria-live="polite"></div><p id="bmsg" aria-live="polite"></p>
  <details id="btxt" class="how"><summary>Lieber als Text</summary><label>Sicherungstext<textarea id="bak"></textarea></label><div class="row"><button id="bout">Text erstellen und kopieren</button><button id="bin">Aus Text laden</button></div></details></details>
- <p class="soft" style="font-size:14px">Version 2.3</p>
+ <p class="soft" style="font-size:14px">Version 2.4</p>
 </section>
 
 <section id="s-test" hidden>
@@ -145,6 +145,7 @@ main>section:not(#s-heute){padding-top:26px}
 #non{display:grid;max-width:460px;gap:2px;margin-bottom:12px}#non span{font-size:14px;line-height:1.1;display:flex;align-items:center;justify-content:flex-end;gap:5px;padding:2px 5px}#non span.t{flex-direction:column;gap:0}#non .ok{color:var(--hot)}
 #non button{aspect-ratio:1;min-height:0;padding:0;border-radius:3px;background:var(--up)}#non .f{background:var(--ice)}
 </style>
+ <p class="soft">Jeden Tag neu. Deine Schwierigkeit und erreichte Stufen bleiben.</p>
  <div id="foc-r"></div>
  <div class="ex" data-x="sud"><h2>Sudoku</h2><p class="soft">Immer neu erzeugt, immer mit genau einer Lösung.</p>
  <details class="how"><summary>So geht Sudoku</summary>
@@ -258,7 +259,7 @@ const SUR=[
  fertig:s=>s.p==s.e?`Geschafft mit ${s.n} ${s.n==1?'Schub':'Schüben'}${s.n==s.min?', besser geht es nicht!':'.'}${s.l<10?` „Neues Spiel“ bringt dich zu Stufe ${s.l+1}.`:''}`:''}];
 /* Tagesziele der Übungen: Anzahl und Einheit. Das erste erreichte hakt „Übung der Woche“ ab. */
 const TZ={math:[20,'richtigen Aufgaben'],span:[10,'Durchgängen'],pal:[1,'geprüften Liste'],story:[3,'Geschichten'],tempo:[20,'Runden']};
-const KEY='bordtraining-v1',base=()=>({start:key(),project:'',rules:'',think:'',log:{},rt:[],math:1,mrun:0,span:4,bw:false,pn:6,pal:null,sud:null,non:null,x:{},cards:[],nd:{d:'',n:0},dr:{q:'',a:''},bk:'',hab:[],off:[],goals:[],tr:{d:''},dk:true,dn:{d:'',n:0},tp:{ms:500,l:1,run:0,h:[]}});
+const KEY='bordtraining-v1',base=()=>({start:key(),project:'',rules:'',think:'',log:{},rt:[],math:1,mrun:0,span:4,bw:false,pn:6,pal:null,sud:null,non:null,x:{},cards:[],nd:{d:'',n:0},dr:{q:'',a:''},bk:'',hab:[],off:[],goals:[],tr:{d:''},rd:'',dk:true,dn:{d:'',n:0},tp:{ms:500,l:1,run:0,h:[]}});
 let S=base();
 const isO=x=>x&&typeof x=='object'&&!Array.isArray(x),isD=k=>/^\d{4}-\d\d-\d\d$/.test(k),num=(x,a,b,d)=>Number.isFinite(x)?Math.min(b,Math.max(a,x)):d;
 function clean(o){const s=base();if(!isO(o))return s;
@@ -278,6 +279,7 @@ function clean(o){const s=base();if(!isO(o))return s;
  if(isO(o.nd)&&isD(o.nd.d))s.nd={d:o.nd.d,n:num(o.nd.n,0,999,0)};
  if(isD(o.bk))s.bk=o.bk;
  if(Array.isArray(o.hab))s.hab=o.hab.filter(h=>isO(h)&&/^[a-z0-9]{1,20}$/.test(h.id)&&typeof h.n=='string'&&h.n.trim()).slice(0,10).map(h=>({id:h.id,n:h.n.slice(0,60)}));
+ if(isD(o.rd))s.rd=o.rd;
  if(isO(o.tr)&&isD(o.tr.d)){s.tr={d:o.tr.d};for(const k in TZ)s.tr[k]=Math.round(num(o.tr[k],0,9999,0))}
  if(Array.isArray(o.goals))s.goals=o.goals.filter(g=>isO(g)&&typeof g.n=='string'&&g.n.trim()&&isD(g.d)&&isD(g.s)).slice(0,20).map((g,i)=>({id:i+1,n:g.n.slice(0,60),d:g.d,s:g.s}));
  if(Array.isArray(o.off))s.off=o.off.filter(x=>typeof x=='string');
@@ -832,14 +834,21 @@ $('bfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
 $('bout').onclick=async()=>{$('bak').value=pack();try{await navigator.clipboard.writeText($('bak').value);bDone('Text kopiert. Füge ihn jetzt in eine Notiz ein.')}catch{$('bak').select();$('bmsg').textContent='Bitte den markierten Text kopieren.'}};
 $('bin').onclick=()=>{bAsk($('bak').value);$('bmsg').scrollIntoView({block:'center'})};
 
+/* Neuer Tag: alle Rätsel frisch, Schwierigkeit und erreichte Stufen bleiben. Die Gedächtnisliste bleibt absichtlich stehen. */
+function neuTag(){if(S.rd==key())return;S.rd=key();
+ if(S.sud){const n=S.sud.g.filter(x=>x).length;sudNew(n>35?40:n>29?32:27)}
+ if(S.non)nonNew(S.non.n);
+ for(const g of SUR)if(S.x[g.id])S.x[g.id]=g.neu(S.x[g.id]);
+ placed='';save()}
+
 /* Start */
-function all(){$('start').value=S.start;habL();$('hmsg').textContent='';gForm();$('gmsg').textContent='';$('old').hidden=!oldT();sel=-1;und=[];placed='';today();rtShow();mNew();nLv();pal();story();S.sud?(sud(),sStat()):sudNew(40);S.non?nonS():nonNew(8);kQ=[];kOpen=false;kT=null;$('dk').checked=S.dk;$('kund').textContent='';kForm();kDraw()}
+function all(){$('start').value=S.start;habL();$('hmsg').textContent='';gForm();$('gmsg').textContent='';$('old').hidden=!oldT();sel=-1;und=[];placed='';neuTag();today();rtShow();mNew();nLv();pal();story();S.sud?(sud(),sStat()):sudNew(40);S.non?nonS():nonNew(8);kQ=[];kOpen=false;kT=null;$('dk').checked=S.dk;$('kund').textContent='';kForm();kDraw()}
 function route(){const v=['heute','test','training','raetsel','lernen'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'heute';rtStop();nStop();tpStop();
  for(const x of v)$('s-'+x).hidden=x!=h;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h=='heute')today();kT=null;if(h=='lernen')kDraw();scrollTo(0,0)}
 try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
 window.claude?.hot?.snapshot?.(()=>S);
 const boot=d=>{if(isO(d)&&isO(d.log))S=clean(d);all();route();addEventListener('hashchange',route);
- let seen=key();document.addEventListener('visibilitychange',()=>{if(document.hidden&&tp)tpStop('Pause. Dein Stand ist gespeichert.');if(!document.hidden&&key()!=seen){seen=key();today();kDraw()}})};
+ let seen=key();document.addEventListener('visibilitychange',()=>{if(document.hidden&&tp)tpStop('Pause. Dein Stand ist gespeichert.');if(!document.hidden&&key()!=seen){seen=key();neuTag();today();kDraw()}})};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.()</script></body></html>
